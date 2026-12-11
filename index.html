@@ -29,9 +29,34 @@
     <div id="root">
       <!-- Conteúdo estático para motores de busca e para o instante antes de a aplicação montar.
            O React substitui-o ao arrancar. O texto é o mesmo do topo do site. -->
-      <main style="min-height:100vh;display:grid;place-content:center;gap:12px;padding:24px;background:#0d0c0b;color:#fbf6ee;font-family:Figtree,system-ui,sans-serif;text-align:center">
+      <main style="min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;background:#0d0c0b;color:#fbf6ee;font-family:Figtree,system-ui,sans-serif;text-align:center">
         <h1 style="margin:0;font-size:clamp(2.5rem,9vw,5rem);line-height:0.9;text-transform:uppercase">Best Pizza &amp; Kebab</h1>
-        <p style="margin:0;max-width:34rem">Kebab e pizza em São Roque da Lameira, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway.</p>
+        <p style="margin:0 auto;max-width:34rem">Kebab e pizza em São Roque da Lameira, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway. 4,9★ em 179 avaliações no Google.</p>
+        <section aria-label="Menu em destaque">
+          <h2 style="margin:8px 0">Menu em destaque</h2>
+          <ul style="list-style:none;margin:0;padding:0;display:grid;gap:6px">
+            <li>Durum kebab — 4,50 €</li>
+            <li>Menus family — desde 15 €</li>
+            <li>Pizza Margherita — Pequena 6 € · Grande 8,99 €</li>
+            <li>Pizza Kebab — Pequena 6,99 € · Grande 9,99 €</li>
+            <li>Pizza de Frango — Pequena 7,99 € · Grande 10,99 €</li>
+            <li>Pizza Vegetariana — Pequena 6,99 € · Grande 9,99 €</li>
+          </ul>
+          <p style="margin:8px 0 0">Também há doner, falafel, pratos de kebab, hambúrgueres, frango e comida indiana. Opções halal assinaladas no menu.</p>
+        </section>
+        <section aria-label="Horário e contacto">
+          <h2 style="margin:8px 0">Horário e contacto</h2>
+          <p style="margin:0">Sábado a quinta: 11:00–00:00 · Sexta: 15:30–00:00</p>
+          <p style="margin:0">Rua de São Roque da Lameira 2346, 4350-307 Porto (Campanhã)</p>
+          <p style="margin:0">Telefone: <a href="tel:+351920163613" style="color:inherit">920 163 613</a> · <a href="https://wa.me/351920163613" style="color:inherit">WhatsApp</a></p>
+          <p style="margin:0">Takeaway com pedido pelo site para confirmação do restaurante; entrega pelas plataformas parceiras (Bolt Food e Uber Eats).</p>
+        </section>
+        <nav aria-label="Páginas do menu">
+          <a href="/kebab-porto/" style="color:inherit">Kebab no Porto</a> ·
+          <a href="/pizza-campanha/" style="color:inherit">Pizza em Campanhã</a> ·
+          <a href="/menus-family-campanha/" style="color:inherit">Menus family</a> ·
+          <a href="/takeaway-campanha/" style="color:inherit">Takeaway em Campanhã</a>
+        </nav>
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
