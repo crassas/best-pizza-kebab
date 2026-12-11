@@ -26,7 +26,7 @@
     .strip{padding:0 20px 30px}.strip-inner{display:flex;flex-wrap:wrap;gap:8px}.tag{border:2px solid #000;background:#211b17;border-radius:999px;padding:8px 11px;font-size:11px;font-weight:900;color:#e6dbcf}
     .proof{padding:2px 20px 30px}.proofbox{border:3px solid #000;background:#211b17;border-radius:14px;padding:20px;box-shadow:5px 5px 0 #000}.proofbox h2{margin:0 0 8px;font-size:28px;text-transform:uppercase}.proofbox p{margin:0;color:var(--muted);line-height:1.65}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:8px 20px 34px}.card{background:var(--panel);border:4px solid #000;border-radius:16px;padding:22px;box-shadow:5px 5px 0 #000}.card h2{margin:0 0 12px;font-size:28px;text-transform:uppercase}.card p{margin:0;color:var(--muted);line-height:1.65;font-size:14px}.facts{display:grid;gap:10px;margin-top:16px}.fact{border-top:1px solid var(--line);padding-top:10px}.label{display:block;color:var(--yellow);font-size:10px;font-weight:900;text-transform:uppercase;letter-spacing:.12em;margin-bottom:4px}.value{font-weight:800;line-height:1.45}
-    .faq{padding:6px 20px 46px}.faq h2{font-size:32px;text-transform:uppercase;margin:0 0 14px}.faq details{border-top:1px solid var(--line);padding:15px 0}.faq summary{cursor:pointer;font-weight:900}.faq p{color:var(--muted);line-height:1.65;font-size:14px}.note{margin-top:12px;color:#8f857c;font-size:11px;line-height:1.5}
+    .faq{padding:6px 20px 46px}.faq h2{font-size:32px;text-transform:uppercase;margin:0 0 14px}.faq details{border-top:1px solid var(--line);padding:15px 0}.faq summary{cursor:pointer;font-weight:900}.faq summary h3{display:inline;margin:0;font-size:inherit}.card h3{margin:18px 0 6px;font-size:19px;text-transform:uppercase;color:var(--yellow)}.faq p{color:var(--muted);line-height:1.65;font-size:14px}.note{margin-top:12px;color:#8f857c;font-size:11px;line-height:1.5}
     footer{border-top:4px solid #000;padding:28px 20px 90px;color:var(--muted);font-size:12px;text-align:center}
     @media(max-width:760px){.grid{grid-template-columns:1fr}.hero{padding-top:34px}.nav{padding:14px 16px}.grid,.strip,.faq,.proof{padding-left:16px;padding-right:16px}.actions{display:grid}.btn{width:100%}}
   
@@ -124,7 +124,7 @@
     <section class="hero">
       <div class="hero-inner">
         <span class="eyebrow">Kebab · Porto · Campanhã</span>
-        <h1>Kebab no Porto — Campanhã, São Roque da Lameira</h1>
+        <h1>Kebab no Porto, em Campanhã — Durum 4,50 € | Best Pizza &amp; Kebab</h1>
         <p class="lead">Doner, durum, falafel, caixas e pratos de kebab na Rua de São Roque da Lameira 2346, Campanhã, Porto. Durum a 4,50€, menus family desde 15€, opções halal assinaladas no menu. 4,9★ em 179 avaliações no Google. Pede takeaway pelo site ou entrega nas plataformas parceiras.</p>
         <div class="actions">
           <a class="btn primary" href="/#menu-quick">Ver menu e preços</a>
@@ -151,10 +151,18 @@
       <article class="card">
         <h2>Kebab no Porto: o que há no menu</h2>
         <p>O menu inclui doner, durum, falafel, caixas, menus com batatas e bebida, pratos de kebab e outras opções. Também há pizzas, hambúrgueres, frango e comida indiana para grupos com gostos diferentes.</p>
+        <h3>Doner Kebab</h3>
+        <p>Doner kebab, doner box e pratos de kebab.</p>
+        <h3>Durum — 4,50 €</h3>
+        <p>Durum a 4,50€, para takeaway ou entrega.</p>
+        <h3>Falafel</h3>
+        <p>Falafel em durum e em prato, com as opções vegetarianas do menu.</p>
+        <h3>Menus family — desde 15 €</h3>
+        <p>Menus family desde 15€, com batatas e bebida.</p>
+        <h3>Opções Halal</h3>
+        <p>O restaurante assinala opções Halal; confirma no balcão os artigos abrangidos e detalhes de fornecedor ou certificação.</p>
         <div class="facts">
-          <div class="fact"><span class="label">Kebab</span><div class="value">Doner · Durum · Falafel · Doner Box · Pratos</div></div>
           <div class="fact"><span class="label">Pedido</span><div class="value">Menu no site · pedido para confirmação · Bolt Food · Uber Eats</div></div>
-          <div class="fact"><span class="label">Opções Halal</span><div class="value">O restaurante assinala opções Halal; confirma no balcão os artigos abrangidos e detalhes de fornecedor ou certificação.</div></div>
         </div>
       </article>
 
@@ -202,19 +210,19 @@
     <section class="faq">
       <h2>Perguntas sobre kebab no Porto</h2>
       <details>
-        <summary>Qual é o melhor kebab no Porto?</summary>
+        <summary><h3>Qual é o melhor kebab no Porto?</h3></summary>
         <p>Não há uma resposta objetiva que sirva para toda a gente. Se estás a comparar opções, consulta o menu, avaliações recentes, localização e horário. O Best Pizza &amp; Kebab é uma opção em Campanhã que podes verificar diretamente nesta página e no Google.</p>
       </details>
       <details>
-        <summary>Onde comer kebab em Campanhã?</summary>
+        <summary><h3>Onde comer kebab em Campanhã?</h3></summary>
         <p>O Best Pizza &amp; Kebab fica na Rua de São Roque da Lameira 2346, em Campanhã, Porto.</p>
       </details>
       <details>
-        <summary>Há doner, durum e falafel?</summary>
+        <summary><h3>Há doner, durum e falafel?</h3></summary>
         <p>Sim. O menu inclui doner kebab, durum, falafel, menus, caixas e pratos. Consulta o menu rápido para ver as opções atuais.</p>
       </details>
       <details>
-        <summary>Posso ver avaliações antes de ir?</summary>
+        <summary><h3>Posso ver avaliações antes de ir?</h3></summary>
         <p>Sim. Usa o botão “Ver avaliações no Google” no início desta página para abrir o perfil público e consultar classificações e comentários atualizados.</p>
       </details>
     </section>
