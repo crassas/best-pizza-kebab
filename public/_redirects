@@ -1,0 +1,5 @@
+# Rota de administração da SPA: continua a servir a shell da app em acesso
+# direto/refresh. Todo o resto sem asset correspondente devolve 404.html
+# (not_found_handling: "404-page" no wrangler.jsonc).
+/manage /index.html 200
+/manage/* /index.html 200
