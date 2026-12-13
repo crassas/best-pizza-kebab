@@ -156,7 +156,7 @@ export function MenuSection() {
           {showCategoryOverview ? (
             <div>
               <motion.div
-                className="grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3"
+                className="cat-rail grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3"
                 variants={categoryGridVariants}
                 initial={reduceMotion ? false : "hidden"}
                 whileInView="show"
@@ -195,7 +195,7 @@ export function MenuSection() {
                       <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/55 to-black/10" />
                       <div className="relative z-10 flex h-full min-h-[104px] items-end justify-between gap-2 p-3 sm:min-h-28 sm:items-center sm:gap-3 sm:p-4">
                         <div className="min-w-0">
-                          <h4 className="font-display text-xl uppercase leading-none text-white sm:text-2xl break-words">
+                          <h4 className="font-display text-xl uppercase leading-none text-white sm:text-2xl [overflow-wrap:normal] [word-break:keep-all] [hyphens:none]">
                             {t(category.label)}
                           </h4>
                           <p className="mt-1 text-[11px] font-bold text-brand-yellow">

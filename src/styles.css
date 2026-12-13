@@ -335,3 +335,26 @@ main .as-link:active{transform:none}
   background-color:rgba(30,27,24,.22)!important;
   backdrop-filter:blur(6px) saturate(1.2);-webkit-backdrop-filter:blur(6px) saturate(1.2)}
 :is(.family-billboard,#family-menus .group,#menu-quick .group,#destaques .fastfood-card) img{opacity:.86}
+
+/* Preços nos botões dourados: números cravados na massa e centrados pela altura das maiúsculas */
+.badge-stamp:is(.bg-brand-red,.bg-brand-yellow){text-shadow:none!important}
+.badge-stamp:is(.bg-brand-red,.bg-brand-yellow) .price{align-items:flex-start}
+.badge-stamp:is(.bg-brand-red,.bg-brand-yellow) :is(.price-num,.price-cur,.price-pre){text-box:trim-both cap alphabetic;margin-top:0!important}
+.badge-stamp:is(.bg-brand-red,.bg-brand-yellow) :is(.price-num,.price-cur,.price-pre){
+  background:linear-gradient(180deg,#1f1003 0%,#3a210a 55%,#5e3a14 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent!important;
+  filter:drop-shadow(0 1px 0 rgba(255,238,200,.72)) drop-shadow(0 -.5px 0 rgba(20,8,0,.45))}
+.badge-stamp:is(.bg-brand-red,.bg-brand-yellow) .price-pre{align-self:center}
+#family-menus .family-billboard .badge-stamp{padding:.85rem calc(1.3rem + .75px) .85rem calc(1.3rem - .75px)!important;font-size:2.15rem!important}
+#family-menus .group .badge-stamp:is(.bg-brand-red,.bg-brand-yellow){padding:.55rem .8rem!important}
+.badge-stamp:is(.bg-brand-red,.bg-brand-yellow) .price-num{padding-bottom:.22em;margin-bottom:-.22em;background-size:100% calc(100% - .22em);background-repeat:no-repeat;background-color:#5e3a14}
+
+/* Telemóvel: categorias em carrossel lateral, 2 linhas, 4 à vista e a coluna seguinte a espreitar */
+@media (max-width:767px){
+  .cat-rail{grid-template-columns:none!important;grid-template-rows:repeat(2,auto);grid-auto-flow:column;grid-auto-columns:calc((100% - .625rem) / 2.25);
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:1rem;
+    margin-inline:-1rem;padding:.25rem 1rem .5rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .cat-rail::-webkit-scrollbar{display:none}
+  .cat-rail>*{scroll-snap-align:start}
+  .cat-rail h4{font-size:1.15rem!important}
+}
