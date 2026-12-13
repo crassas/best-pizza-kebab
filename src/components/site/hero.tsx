@@ -124,7 +124,7 @@ export function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:gap-4">
+              <div className="flex w-full flex-col items-end gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
                   href="#menu-quick"
                   onClick={(e) => {
@@ -132,7 +132,7 @@ export function Hero() {
                     trackEvent("menu_view", { from: "hero_cta" });
                     scrollToElement("menu-quick", 128);
                   }}
-                  className="flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-4 [&>svg]:-translate-y-px text-base sm:text-lg font-bold tracking-wide text-white shadow-fastfood hover:bg-brand-red-dark"
+                  className="flex items-center justify-center gap-2 rounded-full bg-brand-red px-6 py-3 [&>svg]:-translate-y-px text-base sm:text-lg font-bold tracking-wide text-white shadow-fastfood hover:bg-brand-red-dark"
                 >
                   <UtensilsCrossed className="size-5" />
                   {isPt ? "Ver o menu e pedir" : "See the menu and order"}

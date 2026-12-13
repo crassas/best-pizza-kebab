@@ -26,7 +26,7 @@ export function BoltNotice() {
         <div className="relative overflow-hidden rounded-xl border-3 border-black bg-surface-card p-5 sm:p-7 shadow-fastfood voucher-ticket">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-center md:text-left">
-              <div className="flex size-16 sm:size-20 shrink-0 flex-col items-center justify-center rounded-xl border-3 border-black bg-bolt text-black font-display font-black shadow-fastfood">
+              <div className="tex-bolt flex size-14 sm:size-20 shrink-0 flex-col items-center justify-center rounded-2xl font-display font-black">
                 <span className="text-2xl sm:text-3xl leading-none">30%</span><span className="text-[10px] sm:text-xs font-black uppercase tracking-wider">OFF</span>
               </div>
               <div>
@@ -36,7 +36,7 @@ export function BoltNotice() {
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 w-full md:w-auto shrink-0">
-              <a href={boltFood.storeUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("bolt_food_click", { from: "promo_banner" })} className="flex items-center gap-2 rounded-md border-3 border-black bg-bolt hover:bg-emerald-500 px-6 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-black shadow-fastfood active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer"><span>{isPt ? "Pedir com -30% Desconto" : "Order with -30% Off"}</span><ExternalLink className="size-4" /></a>
+              <a href={boltFood.storeUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("bolt_food_click", { from: "promo_banner" })} className="tex-bolt flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider cursor-pointer"><span>{isPt ? "Pedir com -30% Desconto" : "Order with -30% Off"}</span><ExternalLink className="size-4" /></a>
               <a href={uberEats.storeUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("uber_eats_click", { from: "promo_banner" })} className="flex items-center gap-2 rounded-md border-3 border-black bg-surface hover:bg-raised px-5 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-fastfood active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer border-uber/60"><span className="size-2.5 rounded-full bg-uber" /><span>Uber Eats</span><ExternalLink className="size-3.5 text-muted" /></a>
             </div>
           </div>
