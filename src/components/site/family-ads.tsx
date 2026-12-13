@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Price } from "@/components/site/price";
-import { ArrowRight, Users, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, UtensilsCrossed } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useI18n } from "@/lib/i18n";
 import { scrollToElement } from "@/lib/scroll";
@@ -147,7 +147,7 @@ const TOP_TICKER = [
 
 export function FamilyAds() {
   const { lang } = useI18n();
-  const slides = GENERAL_SLIDES;
+  const slides = GENERAL_SLIDES.filter((slide) => slide.lang === lang);
   const [active, setActive] = useState(0);
   const current = slides[active] ?? slides[0]!;
   const isPt = lang === "pt";
@@ -194,7 +194,7 @@ export function FamilyAds() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
-        <div className="relative min-h-[360px] overflow-hidden rounded-3xl border-4 border-black bg-black shadow-fastfood sm:min-h-[520px]">
+        <div className="family-billboard relative min-h-[360px] overflow-hidden rounded-3xl bg-[#1d1a17] sm:min-h-[520px]">
           <AnimatePresence initial={false} mode="sync">
             <motion.img
               key={current.id + "-image"}
@@ -222,15 +222,7 @@ export function FamilyAds() {
                   exit={{ opacity: 0, y: -12, filter: "blur(7px)" }}
                   transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border-2 border-black bg-brand-yellow px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.16em] text-black shadow-fastfood sm:text-xs">
-                    <Users className="size-3.5" />
-                    {current.eyebrow}
-                    <span className="rounded-full bg-black px-2 py-0.5 text-[9px] text-white">
-                      {current.lang.toUpperCase()}
-                    </span>
-                  </div>
-
-                  <h2 className="mt-4 max-w-2xl font-display text-5xl uppercase leading-[0.84] tracking-tight text-white sm:text-7xl lg:text-8xl">
+                  <h2 className="max-w-2xl font-display text-5xl uppercase leading-[0.84] tracking-tight text-white sm:text-7xl lg:text-8xl">
                     {current.title}
                   </h2>
 

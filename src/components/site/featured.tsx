@@ -36,8 +36,8 @@ export function Featured() {
           </div>
           <p className="max-w-md text-xs sm:text-sm text-cream/80">
             {isPt
-              ? "Quatro das nossas opções mais consagradas. Clique em qualquer prato para saltar diretamente para a respetiva categoria no menu."
-              : "Four of our most famous options. Click any card to jump directly to its category on the menu."}
+              ? "Os quatro que mais se pedem. Toca num e vais direto a ele no menu."
+              : "The four people order most. Tap one to jump to it in the menu."}
           </p>
         </div>
 

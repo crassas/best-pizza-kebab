@@ -129,7 +129,7 @@ export function MenuSection() {
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10">
         <div className="inline-block rounded-xs bg-brand-red px-2.5 py-1 text-xs font-black uppercase tracking-widest text-white mb-2 shadow-xs">{isPt ? "CARDÁPIO OFICIAL" : "OFFICIAL MENU"} </div>
         <h2 className="font-display text-4xl sm:text-6xl uppercase tracking-tight text-white leading-none">{isPt ? "Kebab no Porto, pizza em Campanhã" : "Kebab in Porto, pizza in Campanhã"}</h2>
-        <p className="mt-2 text-sm sm:text-base text-muted max-w-2xl">{isPt ? "Escolhe primeiro a categoria e chega logo aos produtos. A pesquisa, o filtro vegetariano e os alergénios ficam logo a seguir." : "Choose a category first and go straight to the products. Search, vegetarian filter and allergen information follow immediately after."}</p>
+        <p className="mt-2 text-sm sm:text-base text-muted max-w-2xl">{isPt ? "Escolhe a categoria e vais direto aos pratos. Logo abaixo tens a pesquisa, o filtro vegetariano e os alergénios." : "Pick a category and go straight to the dishes. Search, the vegetarian filter and allergens are right below."}</p>
       </div>
 
       <div id="menu-quick" className="scroll-mt-[calc(8rem+env(safe-area-inset-top))]">

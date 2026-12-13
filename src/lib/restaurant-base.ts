@@ -357,8 +357,8 @@ export const copy = {
   reviewsKicker: L("Avaliações no Google", "Google Reviews"),
   reviewsTitle: L("Avaliações no Google Maps", "Google Maps Reviews"),
   reviewsLead: L(
-    "Consulte as avaliações e opiniões reais dos nossos clientes diretamente no Google.",
-    "Read real customer reviews and ratings directly on Google.",
+    "Lê no Google o que os nossos clientes escreveram.",
+    "Read what our customers wrote on Google.",
   ),
   googleRatingLabel: L("Avaliações verificadas", "Verified reviews"),
   readOnGoogle: L("Ver no Google", "Open on Google"),
@@ -383,28 +383,28 @@ export const featured: FeaturedDish[] = [
     categoryId: "pizza",
     title: L("Pizza Kebab Special", "Pizza Kebab Special"),
     image: "/images/uploaded/pizza_kebab_special.png",
-    alt: L("Pizza Kebab Special da Best Kebab & Pizza", "Best Kebab & Pizza Pizza Kebab Special"),
+    alt: L("Pizza Kebab Special do Best Kebab & Pizza", "Best Kebab & Pizza Pizza Kebab Special"),
   },
   {
     id: "menu-doner",
     categoryId: "kebabs",
     title: L("Menu Döner", "Döner Menu"),
     image: "/images/uploaded/menu_doner.png",
-    alt: L("Menu Döner da Best Kebab & Pizza", "Best Kebab & Pizza Döner Menu"),
+    alt: L("Menu Döner do Best Kebab & Pizza", "Best Kebab & Pizza Döner Menu"),
   },
   {
     id: "durum-kebab",
     categoryId: "kebabs",
     title: L("Durum Kebab", "Durum Kebab"),
     image: "/images/uploaded/durum_kebab.png",
-    alt: L("Durum Kebab da Best Kebab & Pizza", "Best Kebab & Pizza Durum Kebab"),
+    alt: L("Durum Kebab do Best Kebab & Pizza", "Best Kebab & Pizza Durum Kebab"),
   },
   {
     id: "menu-falafel",
     categoryId: "kebabs",
     title: L("Menu Dürüm de Falafel", "Falafel Dürüm Menu"),
     image: "/images/uploaded/menu_durum_de_falafel.png",
-    alt: L("Menu Dürüm de Falafel da Best Kebab & Pizza", "Best Kebab & Pizza Falafel Dürüm Menu"),
+    alt: L("Menu Dürüm de Falafel do Best Kebab & Pizza", "Best Kebab & Pizza Falafel Dürüm Menu"),
   },
 ];
 
@@ -420,7 +420,7 @@ export const menu: MenuCategory[] = [
     id: "kebabs",
     label: L("Kebabs", "Kebabs"),
     items: [
-      { id: "durum", name: L("Durum (1 peça)", "Durum (1 pc)"), description: L("Durum com carne de kebab assada no espeto, vegetais e molho.", "Durum with spit-roasted kebab meat, vegetables and sauce."), price: 4.99, image: "/images/uploaded/durum_kebab.png", imageAlt: L("Durum da Best Kebab & Pizza", "Best Kebab & Pizza Durum") },
+      { id: "durum", name: L("Durum (1 peça)", "Durum (1 pc)"), description: L("Durum com carne de kebab assada no espeto, vegetais e molho.", "Durum with spit-roasted kebab meat, vegetables and sauce."), price: 4.99, image: "/images/uploaded/durum_kebab.png", imageAlt: L("Durum do Best Kebab & Pizza", "Best Kebab & Pizza Durum") },
       { id: "doner", name: L("Doner Kebab (1 peça)", "Doner Kebab (1 pc)"), description: L("Carne grelhada no espeto com vegetais em pão pita.", "Kebab sandwich with sliced spit-roasted meat."), price: 4.50, image: "/images/real/real-doner.webp", imageAlt: L("Doner Kebab servido no Best Kebab & Pizza, em Campanhã", "Doner Kebab served at Best Kebab & Pizza, Campanhã") },
       { id: "doner-mix-box", name: L("Doner Mix Box", "Doner Mix Box"), price: 7.50 },
       {
@@ -430,7 +430,7 @@ export const menu: MenuCategory[] = [
         vegetarian: true,
         price: 4.50,
         image: "/images/optimized/08_falafel.webp",
-        imageAlt: L("Falafel da Best Kebab & Pizza", "Best Kebab & Pizza Falafel"),
+        imageAlt: L("Falafel do Best Kebab & Pizza", "Best Kebab & Pizza Falafel"),
       },
       {
         id: "doner-kebab-menu",
@@ -438,7 +438,7 @@ export const menu: MenuCategory[] = [
         servedWith: withFriesDrink,
         price: 7.99,
         image: "/images/uploaded/menu_doner.png",
-        imageAlt: L("Menu Döner da Best Kebab & Pizza", "Best Kebab & Pizza Döner Menu"),
+        imageAlt: L("Menu Döner do Best Kebab & Pizza", "Best Kebab & Pizza Döner Menu"),
       },
       {
         id: "durum-menu",
@@ -446,7 +446,7 @@ export const menu: MenuCategory[] = [
         servedWith: withFriesDrink,
         price: 8.99,
         image: "/images/uploaded/durum_kebab.png",
-        imageAlt: L("Durum Kebab da Best Kebab & Pizza", "Best Kebab & Pizza Durum Kebab"),
+        imageAlt: L("Durum Kebab do Best Kebab & Pizza", "Best Kebab & Pizza Durum Kebab"),
       },
       {
         id: "doner-box",
@@ -454,7 +454,7 @@ export const menu: MenuCategory[] = [
         servedWith: withFriesDrink,
         price: 7.99,
         image: "/images/uploaded/doner_box.webp",
-        imageAlt: L("Döner Box da Best Kebab & Pizza", "Best Kebab & Pizza Döner Box"),
+        imageAlt: L("Döner Box do Best Kebab & Pizza", "Best Kebab & Pizza Döner Box"),
       },
       {
         id: "doner-box-single",
@@ -469,7 +469,7 @@ export const menu: MenuCategory[] = [
         servedWith: withFriesDrink,
         price: 7.99,
         image: "/images/uploaded/menu_durum_de_falafel.png",
-        imageAlt: L("Menu Dürüm de Falafel da Best Kebab & Pizza", "Best Kebab & Pizza Falafel Dürüm Menu"),
+        imageAlt: L("Menu Dürüm de Falafel do Best Kebab & Pizza", "Best Kebab & Pizza Falafel Dürüm Menu"),
       },
       {
         id: "durum-falafel-menu",
@@ -516,7 +516,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("batata frita e bebida", "fries and a drink"),
         price: 8.50,
         image: "/images/uploaded/hmm_burger.webp",
-        imageAlt: L("Hambúrguer da Best Kebab & Pizza", "Best Kebab & Pizza Hamburger"),
+        imageAlt: L("Hambúrguer do Best Kebab & Pizza", "Best Kebab & Pizza Hamburger"),
       },
       {
         id: "double-hamburger-menu",
@@ -525,7 +525,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("batata frita e bebida", "fries and a drink"),
         price: 11.00,
         image: "/images/uploaded/imagens_menu_10_organizadas/hamburguer_duplo.png",
-        imageAlt: L("Hambúrguer Duplo da Best Kebab & Pizza", "Best Kebab & Pizza Double Hamburger"),
+        imageAlt: L("Hambúrguer Duplo do Best Kebab & Pizza", "Best Kebab & Pizza Double Hamburger"),
       },
       {
         id: "egg-burger-menu",
@@ -534,7 +534,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("batata frita e bebida", "fries and a drink"),
         price: 8.99,
         image: "/images/uploaded/imagens_menu_10_organizadas/egg_burger.png",
-        imageAlt: L("Egg Burger da Best Kebab & Pizza", "Best Kebab & Pizza Egg Burger"),
+        imageAlt: L("Egg Burger do Best Kebab & Pizza", "Best Kebab & Pizza Egg Burger"),
       },
       {
         id: "crispy-chicken-burger",
@@ -543,7 +543,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("batata frita e bebida", "fries and a drink"),
         price: 8.50,
         image: "/images/uploaded/crispy_chicken_burger.webp",
-        imageAlt: L("Crispy Chicken Burger da Best Kebab & Pizza", "Best Kebab & Pizza Crispy Chicken Burger"),
+        imageAlt: L("Crispy Chicken Burger do Best Kebab & Pizza", "Best Kebab & Pizza Crispy Chicken Burger"),
       },
       {
         id: "cheese-burger-menu",
@@ -552,7 +552,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("batata frita e bebida", "fries and a drink"),
         price: 8.50,
         image: "/images/uploaded/hmm_burger.webp",
-        imageAlt: L("Cheeseburger Menu da Best Kebab & Pizza", "Best Kebab & Pizza Cheeseburger Menu"),
+        imageAlt: L("Cheeseburger Menu do Best Kebab & Pizza", "Best Kebab & Pizza Cheeseburger Menu"),
       },
       {
         id: "chicken-burgers-single",
@@ -585,7 +585,7 @@ export const menu: MenuCategory[] = [
         servedWith: withFriesDrink,
         price: 7.99,
         image: "/images/uploaded/palitos_de_frango_com_fritas_e_refrigerante.webp",
-        imageAlt: L("Palitos de Frango com Fritas e Refrigerante da Best Kebab & Pizza", "Best Kebab & Pizza Chicken Strips with Fries and Drink"),
+        imageAlt: L("Palitos de Frango com Fritas e Refrigerante do Best Kebab & Pizza", "Best Kebab & Pizza Chicken Strips with Fries and Drink"),
       },
       {
         id: "chicken-nugget-menu",
@@ -594,7 +594,7 @@ export const menu: MenuCategory[] = [
         servedWith: withFriesDrink,
         price: 7.99,
         image: "/images/uploaded/menu_de_chicken_nuggets.webp",
-        imageAlt: L("Menu de Chicken Nuggets da Best Kebab & Pizza", "Best Kebab & Pizza Chicken Nuggets Menu"),
+        imageAlt: L("Menu de Chicken Nuggets do Best Kebab & Pizza", "Best Kebab & Pizza Chicken Nuggets Menu"),
       },
       {
         id: "chicken-wings-menu",
@@ -603,7 +603,7 @@ export const menu: MenuCategory[] = [
         servedWith: withFriesDrink,
         price: 7.99,
         image: "/images/uploaded/imagens_menu_10_organizadas/asas_de_frango.png",
-        imageAlt: L("Asinhas de Frango Menu da Best Kebab & Pizza", "Best Kebab & Pizza Chicken Wings Menu"),
+        imageAlt: L("Asinhas de Frango Menu do Best Kebab & Pizza", "Best Kebab & Pizza Chicken Wings Menu"),
       },
       {
         id: "chicken-mix-box",
@@ -614,7 +614,7 @@ export const menu: MenuCategory[] = [
         ),
         price: 12.50,
         image: "/images/uploaded/imagens_menu_10_organizadas/chicken_mix_box.png",
-        imageAlt: L("Chicken Mix Box da Best Kebab & Pizza", "Best Kebab & Pizza Chicken Mix Box"),
+        imageAlt: L("Chicken Mix Box do Best Kebab & Pizza", "Best Kebab & Pizza Chicken Mix Box"),
       },
       {
         id: "chicken-strips-single",
@@ -634,7 +634,7 @@ export const menu: MenuCategory[] = [
         description: L("Asas de frango temperadas e grelhadas.", "4 seasoned grilled chicken wings."),
         price: 5.00,
         image: "/images/uploaded/imagens_menu_10_organizadas/asas_de_frango.png",
-        imageAlt: L("Chicken Wings da Best Kebab & Pizza", "Best Kebab & Pizza Chicken Wings"),
+        imageAlt: L("Chicken Wings do Best Kebab & Pizza", "Best Kebab & Pizza Chicken Wings"),
       },
       {
         id: "chamuca",
@@ -642,7 +642,7 @@ export const menu: MenuCategory[] = [
         description: L("Chamuça frita e estaladiça.", "Crispy fried samosa."),
         price: 1.50,
         image: "/images/uploaded/samosa_simple.jpg",
-        imageAlt: L("Chamuça da Best Kebab & Pizza", "Best Kebab & Pizza Samosa"),
+        imageAlt: L("Chamuça do Best Kebab & Pizza", "Best Kebab & Pizza Samosa"),
       },
     ],
   },
@@ -657,7 +657,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("água", "water"),
         price: 5.99,
         image: "/images/optimized/07_kebab_prato_agua.webp",
-        imageAlt: L("Salada com Kebab da Best Kebab & Pizza", "Best Kebab & Pizza Kebab Salad"),
+        imageAlt: L("Salada com Kebab do Best Kebab & Pizza", "Best Kebab & Pizza Kebab Salad"),
       },
       {
         id: "prato-kebab",
@@ -666,7 +666,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("bebida", "a drink"),
         price: 8.99,
         image: "/images/uploaded/prato_kebab_com_bebida.webp",
-        imageAlt: L("Prato Kebab com Bebida da Best Kebab & Pizza", "Best Kebab & Pizza Kebab Plate with Drink"),
+        imageAlt: L("Prato Kebab com Bebida do Best Kebab & Pizza", "Best Kebab & Pizza Kebab Plate with Drink"),
       },
       {
         id: "prato-falafel",
@@ -676,7 +676,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("bebida", "a drink"),
         price: 8.99,
         image: "/images/uploaded/menu_prato_de_falafel.webp",
-        imageAlt: L("Menu Prato de Falafel da Best Kebab & Pizza", "Best Kebab & Pizza Falafel Plate Menu"),
+        imageAlt: L("Menu Prato de Falafel do Best Kebab & Pizza", "Best Kebab & Pizza Falafel Plate Menu"),
       },
       {
         id: "prato-kebab-rice",
@@ -685,7 +685,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("bebida", "a drink"),
         price: 9.99,
         image: "/images/uploaded/kebab_prato_com_arroz.webp",
-        imageAlt: L("Prato Kebab com Arroz da Best Kebab & Pizza", "Best Kebab & Pizza Kebab Plate with Rice"),
+        imageAlt: L("Prato Kebab com Arroz do Best Kebab & Pizza", "Best Kebab & Pizza Kebab Plate with Rice"),
       },
       {
         id: "prato-special",
@@ -694,7 +694,7 @@ export const menu: MenuCategory[] = [
         servedWith: L("bebida", "a drink"),
         price: 10.50,
         image: "/images/uploaded/prato_kebab_com_bebida.webp",
-        imageAlt: L("Prato Especial da Best Kebab & Pizza", "Best Kebab & Pizza Special Plate"),
+        imageAlt: L("Prato Especial do Best Kebab & Pizza", "Best Kebab & Pizza Special Plate"),
       },
     ],
   },
@@ -714,7 +714,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande (Big)", "Large (Big)"), price: 9.99 },
         ],
         image: "/images/uploaded/imagens_menu_10_organizadas/margherita.png",
-        imageAlt: L("Pizza Margherita da Best Kebab & Pizza", "Best Kebab & Pizza Margherita Pizza"),
+        imageAlt: L("Pizza Margherita do Best Kebab & Pizza", "Best Kebab & Pizza Margherita Pizza"),
       },
       {
         id: "tuna",
@@ -729,7 +729,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande (Big)", "Large (Big)"), price: 10.50 },
         ],
         image: "/images/uploaded/imagens_menu_10_organizadas/atum.png",
-        imageAlt: L("Pizza de Atum da Best Kebab & Pizza", "Best Kebab & Pizza Tuna Pizza"),
+        imageAlt: L("Pizza de Atum do Best Kebab & Pizza", "Best Kebab & Pizza Tuna Pizza"),
       },
       {
         id: "special-kebab",
@@ -744,7 +744,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande (Big)", "Large (Big)"), price: 10.99 },
         ],
         image: "/images/uploaded/pizza_kebab_special.png",
-        imageAlt: L("Pizza Kebab Special da Best Kebab & Pizza", "Best Kebab & Pizza Pizza Kebab Special"),
+        imageAlt: L("Pizza Kebab Special do Best Kebab & Pizza", "Best Kebab & Pizza Pizza Kebab Special"),
       },
       {
         id: "chicken-pizza",
@@ -759,7 +759,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande", "Large"), price: 12.50 },
         ],
         image: "/images/uploaded/chicken_pizza_simple.jpg",
-        imageAlt: L("Pizza de Frango da Best Kebab & Pizza", "Best Kebab & Pizza Chicken Pizza"),
+        imageAlt: L("Pizza de Frango do Best Kebab & Pizza", "Best Kebab & Pizza Chicken Pizza"),
       },
       {
         id: "vegetarian",
@@ -775,7 +775,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande (Big)", "Large (Big)"), price: 10.50 },
         ],
         image: "/images/uploaded/vegetarian_pizza_simple.jpg",
-        imageAlt: L("Pizza Vegetariana da Best Kebab & Pizza", "Best Kebab & Pizza Vegetarian Pizza"),
+        imageAlt: L("Pizza Vegetariana do Best Kebab & Pizza", "Best Kebab & Pizza Vegetarian Pizza"),
       },
       {
         id: "doner-chicken",
@@ -790,7 +790,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande (Big)", "Large (Big)"), price: 10.99 },
         ],
         image: "/images/uploaded/imagens_menu_10_organizadas/doner_chicken.png",
-        imageAlt: L("Pizza Döner da Best Kebab & Pizza", "Best Kebab & Pizza Doner Pizza"),
+        imageAlt: L("Pizza Döner do Best Kebab & Pizza", "Best Kebab & Pizza Doner Pizza"),
       },
       {
         id: "onion-pizza",
@@ -803,7 +803,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande", "Large"), price: 10.99 },
         ],
         image: "/images/uploaded/imagens_menu_10_organizadas/cebola.png",
-        imageAlt: L("Pizza de Cebola da Best Kebab & Pizza", "Best Kebab & Pizza Onion Pizza"),
+        imageAlt: L("Pizza de Cebola do Best Kebab & Pizza", "Best Kebab & Pizza Onion Pizza"),
       },
       {
         id: "pepperoni-lover",
@@ -818,7 +818,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande (Big)", "Large (Big)"), price: 10.99 },
         ],
         image: "/images/uploaded/imagens_menu_10_organizadas/pepperoni.png",
-        imageAlt: L("Pizza Pepperoni Lover da Best Kebab & Pizza", "Best Kebab & Pizza Pepperoni Lover Pizza"),
+        imageAlt: L("Pizza Pepperoni Lover do Best Kebab & Pizza", "Best Kebab & Pizza Pepperoni Lover Pizza"),
       },
       {
         id: "frutti-di-mare",
@@ -830,7 +830,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande", "Large"), price: 14.99 },
         ],
         image: "/images/uploaded/imagens_menu_10_organizadas/frutti_di_mare.png",
-        imageAlt: L("Pizza Frutti Di Mare da Best Kebab & Pizza", "Best Kebab & Pizza Frutti Di Mare Pizza"),
+        imageAlt: L("Pizza Frutti Di Mare do Best Kebab & Pizza", "Best Kebab & Pizza Frutti Di Mare Pizza"),
       },
       {
         id: "pizza-salmao",
@@ -842,7 +842,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande", "Large"), price: 14.99 },
         ],
         image: "/images/uploaded/salmon_pizza_simple.jpg",
-        imageAlt: L("Pizza Salmão da Best Kebab & Pizza", "Best Kebab & Pizza Salmon Pizza"),
+        imageAlt: L("Pizza Salmão do Best Kebab & Pizza", "Best Kebab & Pizza Salmon Pizza"),
       },
       {
         id: "pizza-salami",
@@ -854,7 +854,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande (Big)", "Large (Big)"), price: 10.99 },
         ],
         image: "/images/uploaded/imagens_menu_10_organizadas/pepperoni.png",
-        imageAlt: L("Pizza Salame da Best Kebab & Pizza", "Best Kebab & Pizza Salami Pizza"),
+        imageAlt: L("Pizza Salame do Best Kebab & Pizza", "Best Kebab & Pizza Salami Pizza"),
       },
       {
         id: "pizza-4-cheese",
@@ -867,7 +867,7 @@ export const menu: MenuCategory[] = [
           { id: "large", label: L("Grande", "Large"), price: 13.99 },
         ],
         image: "/images/uploaded/four_cheese_pizza_simple.jpg",
-        imageAlt: L("Pizza 4 Queijos da Best Kebab & Pizza", "Best Kebab & Pizza 4 Cheese Pizza"),
+        imageAlt: L("Pizza 4 Queijos do Best Kebab & Pizza", "Best Kebab & Pizza 4 Cheese Pizza"),
       },
     ],
   },

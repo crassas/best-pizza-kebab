@@ -327,3 +327,5 @@ main .as-link:active{transform:none}
   html.strip-on .menu-strip{box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
 }
 @media (prefers-reduced-motion:reduce){header,.menu-strip{transition:none!important}}
+/* Cartão grande dos menus family: sem moldura preta nem sombra dura, borda de vidro como o resto */
+.family-billboard{border:1px solid rgba(255,244,226,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 26px 50px -26px rgba(0,0,0,.7)}
