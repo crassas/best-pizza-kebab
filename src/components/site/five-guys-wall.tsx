@@ -32,13 +32,25 @@ export function FiveGuysWall() {
   const touchStartX = useRef<number | null>(null);
 
   // Auto-advance: one timer per slide, cleared on change, pause, or unmount.
+  // só começa a rodar quando a secção aparece no ecrã (assim a primeira avaliação também se lê)
+  const boxRef = useRef<HTMLElement | null>(null);
+  const [inView, setInView] = useState(false);
   useEffect(() => {
-    if (count < 2 || paused || reducedMotion) return;
+    const el = boxRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Com "reduzir movimento" continua a rodar, mas só com um fade (sem desfocar nem mexer) e mais devagar.
+  useEffect(() => {
+    if (count < 2 || paused || !inView) return;
     const id = window.setTimeout(() => {
       setIndex((i) => (i + 1) % count);
-    }, AUTO_ADVANCE_MS);
+    }, reducedMotion ? AUTO_ADVANCE_MS + 2500 : AUTO_ADVANCE_MS);
     return () => window.clearTimeout(id);
-  }, [index, count, paused, reducedMotion]);
+  }, [index, count, paused, reducedMotion, inView]);
 
   const onTouchStart = (e: TouchEvent) => {
     touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -55,6 +67,7 @@ export function FiveGuysWall() {
   return (
     <section
       id="avaliacoes"
+      ref={boxRef}
       className="av-section relative overflow-hidden py-10 sm:py-12 [content-visibility:auto] [contain-intrinsic-size:420px]"
     >
       <div className="absolute inset-x-0 top-0">
@@ -81,8 +94,8 @@ export function FiveGuysWall() {
 
           <div
             className="av-card mt-6 w-full px-5 py-6 sm:px-8 sm:py-7"
-            onPointerEnter={() => setPaused(true)}
-            onPointerLeave={() => setPaused(false)}
+            onPointerEnter={(e) => { if (e.pointerType === "mouse") setPaused(true); }}
+            onPointerLeave={(e) => { if (e.pointerType === "mouse") setPaused(false); }}
             onTouchStart={onTouchStart}
             onTouchEnd={onTouchEnd}
           >
@@ -101,7 +114,7 @@ export function FiveGuysWall() {
                       ))}
                     </div>
                     <blockquote className="av-quote mt-3">
-                      <p>“{review.text}”</p>
+                      <p>“{isPt ? review.text : review.textEn}”</p>
                     </blockquote>
                     <figcaption className="av-author mt-4">
                       — {review.author}, Google

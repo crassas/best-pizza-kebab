@@ -167,8 +167,9 @@
 @media (prefers-reduced-motion: reduce) {
   #avaliacoes .av-slide,
   #avaliacoes .av-dot {
-    transition-duration: 1ms !important;
-    filter: none;
+    transition: opacity 900ms ease !important;
+    filter: none !important;
+    transform: none !important;
   }
 }
 #avaliacoes::after{display:none!important;content:none!important}

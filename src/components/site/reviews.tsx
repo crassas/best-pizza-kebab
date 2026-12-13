@@ -7,11 +7,13 @@ export const SITE_REVIEWS = [
     {
       id: "hugo",
       text: "Comida e atendimento excelentes. O dono é muito gentil e simpático.",
+      textEn: "Excellent food and service. The owner is very kind and friendly.",
       author: "Hugo Nicha",
     },
     {
       id: "tetyana",
       text: "Excelente lugar para jantares saborosos e batatas fritas bem temperadas. Atendimento muito simpático, bons preços, ótimo para crianças.",
+      textEn: "A great place for tasty dinners and well-seasoned fries. Very friendly service, good prices, great for kids.",
       author: "Tetyana Bilyachenko",
     },
 ];

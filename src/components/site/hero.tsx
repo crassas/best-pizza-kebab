@@ -197,7 +197,7 @@ export function Hero() {
                   ))}
                 </div>
                 <blockquote className="min-w-0 text-sm leading-snug text-cream/85">
-                  <p>&ldquo;{SITE_REVIEWS[1].text}&rdquo;</p>
+                  <p>&ldquo;{lang === "pt" ? SITE_REVIEWS[1].text : SITE_REVIEWS[1].textEn}&rdquo;</p>
                   <figcaption className="mt-1 text-xs font-bold text-muted">— {SITE_REVIEWS[1].author}, Google</figcaption>
                 </blockquote>
               </figure>
