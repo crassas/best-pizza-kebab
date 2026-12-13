@@ -74,3 +74,32 @@ main section{border-top-width:0!important;border-bottom-width:0!important}
 main :is(a,button).bg-white:not(.rounded-full){background:radial-gradient(140% 160% at 50% 130%,rgba(227,120,40,.42),transparent 60%),#2E2925!important;color:#F3E8D2!important;
   border:1px solid rgba(231,205,160,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 4px rgba(0,0,0,.45),0 10px 24px -8px rgba(0,0,0,.6)!important;text-shadow:0 -1px 0 rgba(0,0,0,.65)}
 main :is(a,button).bg-white:not(.rounded-full) svg{color:#E3A833!important}
+
+/* ===== Família de botões "grelha" (13/12/2026) =====
+   Mesma receita do pão grelhado; cada secção muda só o tom, para se sentir o avanço:
+   topo = pita dourada · menu = pita tostada · family = brasa terracota · zona = massa clara. */
+:root{--g1:#F6D58A;--g2:#E3A833;--g3:#C9871F;--gt:#2A1C0E;--gl:rgba(255,236,190,.55);--gd:rgba(90,45,5,.25);--gb:rgba(90,48,8,.45)}
+#menu{--g1:#F0C47A;--g2:#D29544;--g3:#A86B26;--gt:#2A1A0A;--gl:rgba(255,226,170,.5);--gd:rgba(80,40,5,.3);--gb:rgba(80,40,8,.5)}
+#family-menus{--g1:#EFA982;--g2:#C96A42;--g3:#9A4826;--gt:#FFF3E6;--gl:rgba(255,220,190,.25);--gd:rgba(70,22,6,.55);--gb:rgba(80,24,6,.55)}
+#zona,#local,footer{--g1:#FBF0D8;--g2:#EAD9B5;--g3:#CDB58A;--gt:#2A1C0E;--gl:rgba(255,250,236,.8);--gd:rgba(110,80,40,.2);--gb:rgba(110,80,40,.35)}
+:is(button,a).bg-brand-red:not(.badge-stamp),:is(button,a).bg-brand-yellow:not(.badge-stamp){
+  background:repeating-linear-gradient(-28deg,transparent 0 18px,rgba(60,30,5,.18) 18px 21px,transparent 21px 34px),
+             radial-gradient(120% 140% at 30% 0%,var(--g1),var(--g2) 45%,var(--g3) 100%)!important;
+  color:var(--gt)!important;border:1px solid var(--gb)!important;
+  box-shadow:inset 0 2px 0 var(--gl),inset 0 -3px 6px rgba(60,30,5,.32),0 10px 24px -8px rgba(0,0,0,.55)!important;
+  text-shadow:0 1px 0 var(--gl),0 -1px 0 var(--gd)}
+:is(button,a).bg-brand-red:not(.badge-stamp) svg,:is(button,a).bg-brand-yellow:not(.badge-stamp) svg{color:var(--gt)!important;filter:drop-shadow(0 1px 0 var(--gl))}
+:is(button,a):is(.bg-brand-red,.bg-brand-yellow):not(.badge-stamp):not(:disabled):active{box-shadow:inset 0 3px 8px rgba(60,30,5,.45),0 3px 8px -2px rgba(0,0,0,.5)!important}
+/* Etiquetas de preço: o mesmo tom da secção, sem riscas, como um selo prensado. */
+.badge-stamp.bg-brand-red,.badge-stamp.bg-brand-yellow{background:radial-gradient(120% 140% at 30% 0%,var(--g1),var(--g2) 55%,var(--g3))!important;color:var(--gt)!important;
+  border:1px solid var(--gb)!important;box-shadow:inset 0 1px 0 var(--gl),0 6px 14px -6px rgba(0,0,0,.5)!important;text-shadow:0 1px 0 var(--gl)}
+/* Botões secundários do menu (separadores, Vegetariano, Ver todas): borracha escura com o texto gravado. */
+#menu :is(button,a):is(.bg-surface,.bg-surface-card):not(.group){background:linear-gradient(#34302B,#2A2622)!important;color:#EAD9B5!important;
+  border:1px solid rgba(231,205,160,.14)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),inset 0 -2px 3px rgba(0,0,0,.4),0 6px 14px -8px rgba(0,0,0,.6)!important;text-shadow:0 -1px 0 rgba(0,0,0,.6)}
+#menu input[type="search"],#menu input[type="text"]{background:#1C1A18!important;border:1px solid rgba(231,205,160,.14)!important;box-shadow:inset 0 2px 5px rgba(0,0,0,.5)!important}
+/* Cartões dos pratos: prato iluminado num balcão escuro. */
+[id^="dish-"]{background:linear-gradient(180deg,#322D28 0%,#2A2622 60%,#25211E 100%)!important;border:1px solid rgba(231,205,160,.10)!important;border-radius:1.5rem!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 18px 36px -18px rgba(0,0,0,.7)!important}
+[id^="dish-"] :has(> img){background:radial-gradient(70% 70% at 50% 45%,#4A3F33 0%,#2A2520 70%,#1F1C19 100%)!important;border:0!important;border-radius:1.1rem!important}
+#menu section,#menu{background-image:radial-gradient(90% 30% at 50% 0%,rgba(210,149,68,.12),transparent 70%)}
+#family-menus{background-image:radial-gradient(90% 35% at 20% 10%,rgba(201,106,66,.14),transparent 70%)}
