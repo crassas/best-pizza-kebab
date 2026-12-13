@@ -315,3 +315,15 @@ main .as-link:active{transform:none}
 .zona-fusao .as-link{color:#FFF4DC!important;text-shadow:0 1px 3px rgba(14,11,9,.85),0 0 14px rgba(14,11,9,.6)!important;text-decoration-color:rgba(255,244,220,.55)}
 .zona-fusao p,.zona-fusao li{color:#F3E8D2!important}
 .bg-diner-dots{display:none!important}
+
+/* Telemóvel: ao descer, o topo grande esconde-se e fica só a faixa fina com a miniatura do logótipo */
+@media (max-width:767px){
+  header{transition:transform 320ms cubic-bezier(.23,1,.32,1)}
+  html.strip-on header{transform:translateY(-105%)}
+  .menu-strip{transition:transform 320ms cubic-bezier(.23,1,.32,1),opacity 320ms cubic-bezier(.23,1,.32,1),top 320ms cubic-bezier(.23,1,.32,1);
+    padding-top:env(safe-area-inset-top,0px);height:calc(46px + env(safe-area-inset-top,0px))}
+  .menu-strip img{width:30px;height:30px;border-radius:6px}
+  html.strip-on main section[id],html.strip-on main [id^="dish-"],html.strip-on #menu [id],html.strip-on #menu-quick{scroll-margin-top:60px!important}
+  html.strip-on .menu-strip{box-shadow:0 10px 24px -14px rgba(0,0,0,.6)}
+}
+@media (prefers-reduced-motion:reduce){header,.menu-strip{transition:none!important}}

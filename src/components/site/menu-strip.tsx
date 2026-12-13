@@ -33,6 +33,9 @@ export function MenuStrip() {
       const title = document.querySelector("#topo h1");
       const titleGone = title ? title.getBoundingClientRect().bottom < h : window.scrollY > 300;
       setOn(titleGone);
+      // no telemóvel, a faixa substitui o topo: o topo grande sobe e esconde-se enquanto a faixa está visível
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      document.documentElement.classList.toggle("strip-on", titleGone && mobile);
       const line = h + 90;
       let current = "";
       for (const s of SECTIONS) {
@@ -59,6 +62,7 @@ export function MenuStrip() {
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      document.documentElement.classList.remove("strip-on");
     };
   }, []);
 
@@ -67,7 +71,7 @@ export function MenuStrip() {
   const label = sec ? (isPt ? sec.pt : sec.en) : where === "footer" ? (isPt ? "Contactos" : "Contact") : isPt ? "Especialidades" : "Specialties";
 
   return (
-    <div className={`menu-strip md:hidden${on ? " on" : ""}`} style={{ top }} aria-hidden={!on}>
+    <div className={`menu-strip md:hidden${on ? " on" : ""}`} style={{ top: on ? 0 : top }} aria-hidden={!on}>
       <img src="/images/hero-logo.webp" alt="" width={34} height={34} />
       <div className="ms-txt">
         <span className="ms-t">Best Kebab &amp; Pizza</span>
