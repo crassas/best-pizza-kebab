@@ -80,9 +80,10 @@ export function DurumFilm() {
     };
 
     const target = () => {
-      // o papel abre ao longo dos primeiros ~2,2 ecrãs de scroll e fica aberto daí para a frente
-      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 2.2)));
-      const eased = p * p * (3 - 2 * p);
+      // o papel começa a abrir logo no primeiro toque de scroll (ainda com o título à vista)
+      // e fica aberto ao fim de ~1,5 ecrãs; curva rápida no início, suave no fim
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 1.5)));
+      const eased = 1 - Math.pow(1 - p, 1.7);
       return eased * (n - 1);
     };
 
@@ -97,7 +98,7 @@ export function DurumFilm() {
       if (!n) return;
       const goal = target();
       if (reduce) t = goal;
-      else t += (goal - t) * (1 - Math.exp(-dt * 7));
+      else t += (goal - t) * (1 - Math.exp(-dt * 10));
       box.style.setProperty("--open", (t / (n - 1)).toFixed(3));
       const i = Math.floor(t);
       const f = t - i;
