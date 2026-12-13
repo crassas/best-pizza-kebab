@@ -376,3 +376,6 @@ main .as-link:active{transform:none}
 main section > div > p.text-muted,#menu > div > p,#menu-quick p.text-muted{
   color:rgba(243,232,210,.94)!important;
   text-shadow:0 1px 2px rgba(14,11,9,.8),0 0 14px rgba(14,11,9,.65),0 0 28px rgba(14,11,9,.45)!important}
+/* Fotos verdadeiras: enquadrar no que interessa */
+img[src*="real-doner-menu"]{object-position:62% 40%!important}
+img[src*="real-falafel"]{object-position:45% 62%!important}
