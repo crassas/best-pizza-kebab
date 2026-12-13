@@ -94,4 +94,14 @@ export const localFaq = [
       "The restaurant indicates Halal options. Ask at the counter which items are covered and for any supplier or certification details.",
     ),
   },
+  {
+    question: L(
+      "O que quer dizer halal?",
+      "What does halal mean?",
+    ),
+    answer: L(
+      "Halal é uma palavra árabe que quer dizer «permitido». Na comida, significa que a carne vem de animais abatidos segundo as regras islâmicas e que o prato não leva carne de porco nem álcool. No Best Kebab & Pizza, os pratos halal estão assinalados no menu; para confirmar o fornecedor ou a certificação, pergunta ao balcão.",
+      "Halal is an Arabic word meaning “permitted”. For food, it means the meat comes from animals slaughtered according to Islamic rules and the dish contains no pork or alcohol. At Best Kebab & Pizza, halal dishes are marked on the menu; ask at the counter to confirm the supplier or certification.",
+    ),
+  },
 ] as const;
