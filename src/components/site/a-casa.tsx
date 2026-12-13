@@ -34,7 +34,7 @@ export function ACasa() {
                 alt={isPt ? p.altPt : p.altEn}
                 width={1122}
                 height={1402}
-                loading={i === 0 ? "eager" : "lazy"}
+                loading="lazy"
                 decoding="async"
                 className="aspect-[4/5] w-full object-cover"
               />

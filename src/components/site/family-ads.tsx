@@ -201,6 +201,8 @@ export function FamilyAds() {
               src={current.image}
               alt=""
               aria-hidden="true"
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover"
               initial={{ opacity: 0, scale: 1.035 }}
               animate={{ opacity: 1, scale: 1.075 }}

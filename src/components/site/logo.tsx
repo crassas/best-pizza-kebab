@@ -10,12 +10,14 @@ export function Mark({ className }: { className?: string }) {
   );
 }
 
-export function Wordmark({ compact = false }: { compact?: boolean }) {
+export function Wordmark({ compact = false, lazy = false }: { compact?: boolean; lazy?: boolean }) {
   return (
     <picture className="flex items-center">
       <source srcSet="/images/hero-logo.webp" type="image/webp" />
       <img
         src="/images/hero-logo.png"
+        loading={lazy ? "lazy" : undefined}
+        decoding="async"
         alt="Best Kebab & Pizza Porto"
         className={cn(
           "object-contain object-left",

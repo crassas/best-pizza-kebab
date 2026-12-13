@@ -56,7 +56,7 @@ export function Footer() {
         <div className="grid gap-6 lg:grid-cols-12">
           <section className="footer-card relative overflow-hidden p-5 sm:p-7 lg:col-span-5">
             <div className="relative">
-              <Wordmark compact />
+              <Wordmark compact lazy />
               <p className="mt-5 max-w-md font-display text-3xl sm:text-4xl uppercase leading-none text-white">
                 {isPt ? "Kebab, pizza e muito mais." : "Kebab, pizza and much more."}
               </p>
