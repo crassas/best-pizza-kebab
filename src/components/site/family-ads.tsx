@@ -194,7 +194,7 @@ export function FamilyAds() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
-        <div className="family-billboard relative min-h-[360px] overflow-hidden rounded-3xl bg-[#1d1a17] sm:min-h-[520px]">
+        <div className="family-billboard relative overflow-hidden rounded-3xl bg-[#1d1a17] sm:min-h-[520px]">
           <AnimatePresence initial={false} mode="sync">
             <motion.img
               key={current.id + "-image"}
@@ -212,7 +212,7 @@ export function FamilyAds() {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,7,6,.97)_0%,rgba(8,7,6,.84)_36%,rgba(8,7,6,.30)_66%,rgba(8,7,6,.48)_100%)] sm:bg-[linear-gradient(90deg,rgba(8,7,6,.98)_0%,rgba(8,7,6,.82)_38%,rgba(8,7,6,.18)_70%,rgba(8,7,6,.34)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/90 to-transparent" />
 
-          <div className="relative z-10 flex min-h-[360px] items-end p-5 sm:min-h-[520px] sm:p-9 lg:p-12">
+          <div className="relative z-10 flex items-end px-5 pb-5 pt-8 sm:min-h-[520px] sm:p-9 lg:p-12">
             <div className="max-w-2xl">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
