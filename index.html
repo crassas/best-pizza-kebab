@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" style="background:#22201E">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -105,9 +105,14 @@
   </head>
   <body>
     <div id="root">
-      <!-- Conteúdo estático para motores de busca e para o instante antes de a aplicação montar.
+      <!-- Conteúdo estático para motores de busca (visualmente escondido; é o mesmo texto que a aplicação mostra a seguir).
+           Enquanto a aplicação arranca, vê-se só o ecrã de entrada com o logótipo.
            O React substitui-o ao arrancar. O texto é o mesmo do topo do site. -->
-      <main style="min-height:100vh;display:grid;place-content:center;gap:16px;padding:24px;background:#0d0c0b;color:#fbf6ee;font-family:Figtree,system-ui,sans-serif;text-align:center">
+      <div aria-hidden="true" style="position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(90% 60% at 50% 40%,#2e2925,#22201E 70%)">
+        <img src="/images/hero-logo.webp" alt="" width="96" height="96" style="width:96px;height:96px;object-fit:contain;animation:bk-entrada 1.6s cubic-bezier(.23,1,.32,1) infinite alternate">
+      </div>
+      <style>@keyframes bk-entrada{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1)}}@media (prefers-reduced-motion:reduce){[style*="bk-entrada"]{animation:none!important}}</style>
+      <main style="position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:normal;border:0">
         <h1 style="margin:0;font-size:clamp(2.5rem,9vw,5rem);line-height:0.9;text-transform:uppercase">Best Kebab &amp; Pizza</h1>
         <p style="margin:0 auto;max-width:34rem">Kebab e pizza em São Roque da Lameira, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway. 4,9★ em 179 avaliações no Google.</p>
         <section aria-label="Menu em destaque">
