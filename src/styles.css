@@ -199,3 +199,46 @@ main [id^="dish-"],main .fastfood-card,main .voucher-ticket,footer :is(.bg-surfa
   .menu-strip .ms-by{font-size:.74rem}
   .action-calha ul>li>:is(a,button){min-height:46px;gap:2px}
 }
+
+/* ===== Afinação final: vidro mais leve, botões compactos (Emil Kowalski + Impeccable), fotos suaves ===== */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+/* vidro: mais transparente, o céu passa; o texto ganha sombra própria para se ler */
+main :is(.bg-surface-card,.bg-surface,.bg-raised,.bg-brand-black):is(div,article,section,aside,li,figure):not(section[id]),
+main [id^="dish-"],main .fastfood-card,main .voucher-ticket,footer :is(.bg-surface-card,.bg-surface){
+  background:linear-gradient(180deg,rgba(30,27,24,.16),rgba(30,27,24,.30))!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.35);backdrop-filter:blur(12px) saturate(1.35);
+  border:1px solid rgba(255,244,226,.16)!important}
+main :is([id^="dish-"],.fastfood-card,.voucher-ticket,.bg-surface-card) :is(h2,h3,h4,p,span,small,li){text-shadow:0 1px 8px rgba(14,11,9,.55)}
+.zona-fusao :is(.bg-white,.bg-cream){background:rgba(255,248,236,.10)!important}
+
+/* fotos: mais pequenas, cantos redondos e bordas que se dissolvem (sem "quadrado sobre retângulo") */
+.cine-photo{margin:.6rem .6rem .25rem!important;aspect-ratio:16/10!important;border-radius:1.1rem!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+.cine-soft{-webkit-mask-image:radial-gradient(130% 120% at 50% 40%,#000 60%,transparent 100%);mask-image:radial-gradient(130% 120% at 50% 40%,#000 60%,transparent 100%);border:0!important;background:transparent!important}
+
+/* botões: compactos à vista, 44px de toque (pseudo-elemento invisível), toque de 150ms com ease-out forte */
+main :is(a,button):is(.bg-brand-red,.bg-brand-yellow,.bg-white,.tex-brasa,.bg-surface,.bg-surface-card):not(.group):not(.badge-stamp):not(.absolute):not(.fixed),
+#menu-categories :is(button,a){
+  position:relative;transition-property:transform,background-color,box-shadow,color!important;transition-duration:150ms!important;transition-timing-function:var(--ease-out)!important}
+main :is(a,button):is(.bg-brand-red,.bg-brand-yellow,.bg-white,.tex-brasa,.bg-surface,.bg-surface-card):not(.group):not(.badge-stamp):not(.absolute):not(.fixed)::after,
+#menu-categories :is(button,a)::after{content:"";position:absolute;inset:-6px 0}
+:is(button,a):not(:disabled):active{transform:scale(.97)}
+@media (max-width:767px){
+  main :is(a,button):is(.bg-brand-red,.bg-brand-yellow,.bg-white,.bg-surface,.bg-surface-card):not(.group):not(.badge-stamp):not(.absolute):not(.fixed):not(.h-12){
+    min-height:0!important;padding-top:.5rem!important;padding-bottom:.5rem!important;font-size:.74rem!important;letter-spacing:.06em!important;line-height:1.2!important}
+  #topo a[href="#menu-quick"]{padding:.62rem 1.1rem!important;font-size:.92rem!important;letter-spacing:.01em!important}
+  #topo .tex-brasa{padding:.45rem .85rem!important;border-radius:1rem!important}
+  #topo .tex-brasa b{font-size:.95rem!important}
+  #topo .tex-brasa small{font-size:.68rem!important}
+  [id^="dish-"] :is(button,.badge-stamp){padding:.36rem .7rem!important;font-size:.7rem!important}
+  #menu-categories :is(button,a){height:2rem!important;padding-inline:.75rem!important;font-size:.66rem!important}
+  #menu :is(.h-12,input[type="search"]){height:2.4rem!important;font-size:.85rem!important}
+}
+
+/* transição entre secções: cada bloco entra devagar, sem saltos (só com scroll, e nunca com movimento reduzido) */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    main > section > div,main > div > section > div{animation:entra linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
+  }
+}
+@keyframes entra{from{opacity:.0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}

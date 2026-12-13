@@ -194,7 +194,7 @@ export function FamilyAds() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 sm:py-7">
-        <div className="relative min-h-[430px] overflow-hidden rounded-2xl border-4 border-black bg-black shadow-fastfood sm:min-h-[520px]">
+        <div className="relative min-h-[360px] overflow-hidden rounded-3xl border-4 border-black bg-black shadow-fastfood sm:min-h-[520px]">
           <AnimatePresence initial={false} mode="sync">
             <motion.img
               key={current.id + "-image"}
@@ -212,7 +212,7 @@ export function FamilyAds() {
           <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(8,7,6,.97)_0%,rgba(8,7,6,.84)_36%,rgba(8,7,6,.30)_66%,rgba(8,7,6,.48)_100%)] sm:bg-[linear-gradient(90deg,rgba(8,7,6,.98)_0%,rgba(8,7,6,.82)_38%,rgba(8,7,6,.18)_70%,rgba(8,7,6,.34)_100%)]" />
           <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black/90 to-transparent" />
 
-          <div className="relative z-10 flex min-h-[430px] items-end p-5 sm:min-h-[520px] sm:p-9 lg:p-12">
+          <div className="relative z-10 flex min-h-[360px] items-end p-5 sm:min-h-[520px] sm:p-9 lg:p-12">
             <div className="max-w-2xl">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
@@ -283,7 +283,7 @@ export function FamilyAds() {
                 }}
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.985 }}
-                className="group relative min-h-[255px] overflow-hidden rounded-xl border-3 border-black bg-surface-card text-left shadow-fastfood"
+                className="group relative min-h-[200px] overflow-hidden rounded-2xl border-3 border-black bg-surface-card text-left shadow-fastfood"
               >
                 <img
                   src={pack.image}
@@ -295,7 +295,7 @@ export function FamilyAds() {
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/45 to-black/15" />
-                <div className="relative z-10 flex min-h-[255px] flex-col justify-end p-4">
+                <div className="relative z-10 flex min-h-[200px] flex-col justify-end p-4">
                   <span className="mb-2 inline-flex w-fit rounded-full border-2 border-black bg-brand-yellow px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-black">
                     {copy.callout}
                   </span>

@@ -216,7 +216,7 @@ export function Hero() {
                   {signature.tag}
                 </span>
               </div>
-              <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg border-3 border-black bg-black">
+              <div className="cine-soft relative aspect-[16/10] w-full overflow-hidden rounded-2xl">
                 <AnimatePresence mode="wait">
                   <motion.img
                     key={signature.id}

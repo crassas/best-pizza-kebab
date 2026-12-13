@@ -49,7 +49,7 @@ export function Featured() {
                 onClick={(e) => handleCardClick(e, dish.categoryId, dish.id, dish.title)}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border-4 border-black bg-surface-card fastfood-card active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-black border-b-3 border-black">
+                <div className="cine-soft relative aspect-[16/10] w-full overflow-hidden">
                   <img src={dish.image} alt={t(dish.alt)} width={600} height={450} loading="lazy" decoding="async" fetchPriority="low" className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
                   <div className="absolute top-2.5 right-2.5 badge-stamp bg-brand-red text-white text-[10px] px-2 py-0.5">{isPt ? "Destaque" : "Popular"}</div>
                 </div>
