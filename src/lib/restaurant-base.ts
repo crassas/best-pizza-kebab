@@ -421,7 +421,7 @@ export const menu: MenuCategory[] = [
     label: L("Kebabs", "Kebabs"),
     items: [
       { id: "durum", name: L("Durum (1 peça)", "Durum (1 pc)"), description: L("Durum com carne de kebab assada no espeto, vegetais e molho.", "Durum with spit-roasted kebab meat, vegetables and sauce."), price: 4.99, image: "/images/uploaded/durum_kebab.png", imageAlt: L("Durum da Best Kebab & Pizza", "Best Kebab & Pizza Durum") },
-      { id: "doner", name: L("Doner Kebab (1 peça)", "Doner Kebab (1 pc)"), description: L("Carne grelhada no espeto com vegetais em pão pita.", "Kebab sandwich with sliced spit-roasted meat."), price: 4.50, image: "/images/uploaded/doner_kebab.webp", imageAlt: L("Doner Kebab da Best Kebab & Pizza", "Best Kebab & Pizza Doner Kebab") },
+      { id: "doner", name: L("Doner Kebab (1 peça)", "Doner Kebab (1 pc)"), description: L("Carne grelhada no espeto com vegetais em pão pita.", "Kebab sandwich with sliced spit-roasted meat."), price: 4.50, image: "/images/real/real-doner.webp", imageAlt: L("Doner Kebab servido no Best Kebab & Pizza, em Campanhã", "Doner Kebab served at Best Kebab & Pizza, Campanhã") },
       { id: "doner-mix-box", name: L("Doner Mix Box", "Doner Mix Box"), price: 7.50 },
       {
         id: "doner-falafel",

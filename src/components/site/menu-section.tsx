@@ -41,7 +41,7 @@ const visibleMenu = menu.filter((c) => c.items.length > 0);
 function optimizedMenuImage(src?: string) {
   if (!src) return undefined;
   if (/^https?:\/\//i.test(src)) return src;
-  if (src.startsWith("/images/optimized/") || src.startsWith("/images/menu-optimized/")) return src;
+  if (src.startsWith("/images/optimized/") || src.startsWith("/images/menu-optimized/") || src.startsWith("/images/real/")) return src;
   if (src.startsWith("/images/uploaded/")) {
     const relative = src.slice("/images/uploaded/".length).replace(/\.[^.]+$/, ".webp");
     return `/images/menu-optimized/uploaded/${relative}`;
