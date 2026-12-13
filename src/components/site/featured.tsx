@@ -26,7 +26,7 @@ export function Featured() {
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end mb-8">
           <div>
-            <div className="badge-stamp bg-brand-yellow text-black px-3 py-1 text-xs mb-2.5 -rotate-1">
+            <div className="badge-stamp bg-brand-yellow text-black px-3 py-1 text-xs mb-2.5">
               <Flame className="size-3.5 fill-black mr-1" />
               <span>{isPt ? "OS MAIS PEDIDOS" : "TOP SELLERS"}</span>
             </div>
@@ -49,11 +49,9 @@ export function Featured() {
                 onClick={(e) => handleCardClick(e, dish.categoryId, dish.id, dish.title)}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border-4 border-black bg-surface-card fastfood-card active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
               >
-                <div className="hidden md:block checker-red-white md:h-2.5 w-full border-b-2 border-black" />
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-black border-b-3 border-black">
                   <img src={dish.image} alt={t(dish.alt)} width={600} height={450} loading="lazy" decoding="async" fetchPriority="low" className="size-full object-cover transition-transform duration-300 ease-out group-hover:scale-105" />
-                  <div className="absolute top-2.5 left-2.5 flex size-8 items-center justify-center rounded-md border-2 border-black bg-brand-yellow font-display text-lg font-black text-black shadow-xs -rotate-2">0{idx + 1}</div>
-                  <div className="absolute top-2.5 right-2.5 badge-stamp bg-brand-red text-white text-[10px] px-2 py-0.5 rotate-1">★ {isPt ? "DESTAQUE" : "POPULAR"}</div>
+                  <div className="absolute top-2.5 right-2.5 badge-stamp bg-brand-red text-white text-[10px] px-2 py-0.5">{isPt ? "Destaque" : "Popular"}</div>
                 </div>
                 <div className="flex flex-col flex-1 justify-between p-4 bg-surface-card">
                   <div><h3 className="font-display text-2xl tracking-wide uppercase text-white group-hover:text-brand-yellow transition-colors leading-tight">{t(dish.title)}</h3></div>

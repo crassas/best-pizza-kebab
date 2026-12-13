@@ -55,9 +55,6 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-12">
         <div className="grid gap-6 lg:grid-cols-12">
           <section className="relative overflow-hidden rounded-xl border-4 border-black bg-brand-red p-5 sm:p-7 shadow-fastfood lg:col-span-5">
-            <div className="absolute -right-8 -bottom-14 font-display text-[13rem] leading-none text-black/10 select-none">
-              B
-            </div>
             <div className="relative">
               <Wordmark compact />
               <p className="mt-5 max-w-md font-display text-3xl sm:text-4xl uppercase leading-none text-white">
@@ -79,7 +76,7 @@ export function Footer() {
                   {isPt ? "Opções Halal" : "Halal Options"}
                 </span>
                 <span className="rounded-full border-2 border-black bg-white px-3 py-1 text-[10px] font-black uppercase tracking-wider text-black">
-                  ★ 4.9 Google Reviews
+                  4.9 Google Reviews
                 </span>
               </div>
             </div>

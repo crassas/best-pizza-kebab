@@ -26,7 +26,7 @@ export function BoltNotice() {
         <div className="relative overflow-hidden rounded-xl border-3 border-black bg-surface-card p-5 sm:p-7 shadow-fastfood voucher-ticket">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="flex items-center gap-4 text-center md:text-left">
-              <div className="flex size-16 sm:size-20 shrink-0 flex-col items-center justify-center rounded-xl border-3 border-black bg-bolt text-black font-display font-black shadow-fastfood -rotate-2">
+              <div className="flex size-16 sm:size-20 shrink-0 flex-col items-center justify-center rounded-xl border-3 border-black bg-bolt text-black font-display font-black shadow-fastfood">
                 <span className="text-2xl sm:text-3xl leading-none">30%</span><span className="text-[10px] sm:text-xs font-black uppercase tracking-wider">OFF</span>
               </div>
               <div>

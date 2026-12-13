@@ -18,7 +18,7 @@ export function FiveGuysWall() {
 
       <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <div className="badge-stamp -rotate-1 bg-brand-yellow px-4 py-1.5 text-xs text-black sm:text-sm">
+          <div className="badge-stamp bg-brand-yellow px-4 py-1.5 text-xs text-black sm:text-sm">
             <Award className="mr-1.5 size-4 fill-black text-black" />
             <span>{isPt ? "AVALIAÇÕES NO GOOGLE" : "GOOGLE REVIEWS"}</span>
           </div>

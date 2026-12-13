@@ -104,12 +104,11 @@ export function HowToOrder() {
       id="encomenda"
       className="relative overflow-hidden border-y-4 border-black bg-brand-black text-cream [content-visibility:auto] [contain-intrinsic-size:1000px]"
     >
-      <div className="checker-red-white h-1.5 sm:h-3 w-full border-b-2 border-black" />
 
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
         <div className="mb-8 sm:mb-10 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <div className="badge-stamp -rotate-1 bg-brand-yellow px-3 py-1 text-[11px] sm:text-xs text-black">
+            <div className="badge-stamp bg-brand-yellow px-3 py-1 text-[11px] sm:text-xs text-black">
               {isPt ? "COMO FAZER O PEDIDO" : "HOW TO ORDER"}
             </div>
             <h2 className="mt-3 font-display text-4xl sm:text-6xl lg:text-7xl uppercase leading-[0.9] tracking-tight text-white">
@@ -136,10 +135,7 @@ export function HowToOrder() {
         </div>
 
         <div className="grid gap-5 lg:grid-cols-5 lg:gap-6">
-          <article className="relative overflow-hidden rounded-xl border-4 border-black bg-brand-red p-5 sm:p-7 shadow-fastfood lg:col-span-3">
-            <div className="absolute -right-6 -top-8 font-display text-[9rem] sm:text-[12rem] leading-none text-black/10 select-none">
-              01
-            </div>
+          <article className="relative overflow-hidden rounded-2xl border border-line bg-surface-card p-5 sm:p-7 shadow-fastfood lg:col-span-3">
 
             <div className="relative">
               <div className="flex items-center justify-between gap-3">
@@ -245,12 +241,9 @@ export function HowToOrder() {
           </article>
 
           <article className="relative overflow-hidden rounded-xl border-4 border-black bg-surface-card p-5 sm:p-7 shadow-fastfood lg:col-span-2">
-            <div className="absolute -right-5 -top-7 font-display text-[8rem] sm:text-[10rem] leading-none text-white/5 select-none">
-              02
-            </div>
 
             <div className="relative flex h-full flex-col">
-              <div className="badge-stamp -rotate-1 self-start bg-brand-yellow px-3 py-1 text-[11px] text-black">
+              <div className="badge-stamp self-start bg-brand-yellow px-3 py-1 text-[11px] text-black">
                 {isPt ? "ENTREGA EM CASA" : "HOME DELIVERY"}
               </div>
 
@@ -308,8 +301,6 @@ export function HowToOrder() {
           </article>
         </div>
       </div>
-
-      <div className="checker-red-white h-1.5 sm:h-3 w-full border-t-2 border-black" />
     </section>
   );
 }

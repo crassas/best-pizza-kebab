@@ -175,7 +175,7 @@ export function FamilyAds() {
       className="relative overflow-hidden border-y-4 border-black bg-brand-black text-white"
       aria-label={isPt ? "Menus Family e packs para partilhar" : "Family menus and sharing packs"}
     >
-      <div className="overflow-hidden border-b-2 border-black bg-brand-yellow py-2 text-black" aria-hidden="true">
+      <div className="hidden" aria-hidden="true">
         <div className="animate-marquee-fast">
           {[0, 1, 2, 3].map((copyIndex) => (
             <div
@@ -184,7 +184,7 @@ export function FamilyAds() {
             >
               {TOP_TICKER.map((text, index) => (
                 <span key={`${copyIndex}-${index}`} className={index % 2 ? "text-brand-red" : ""}>
-                  ★ {text}
+                  {text}
                 </span>
               ))}
             </div>
@@ -242,7 +242,7 @@ export function FamilyAds() {
                   </p>
 
                   <div className="mt-6 flex flex-wrap items-center gap-3">
-                    <div className="badge-stamp -rotate-1 bg-brand-red px-4 py-2 font-display text-3xl leading-none text-white shadow-fastfood sm:text-4xl">
+                    <div className="badge-stamp bg-brand-red px-4 py-2 font-display text-3xl leading-none text-white shadow-fastfood sm:text-4xl">
                       {current.price}
                     </div>
                     <button

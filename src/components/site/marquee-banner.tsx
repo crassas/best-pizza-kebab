@@ -19,14 +19,15 @@ export function MarqueeBanner({
   const { settings, activePromotions } = useRestaurantData();
   const isPt = lang === "pt";
 
-  if (isTopBanner && settings.tickerActive === false) return null;
+  // Visual suave: só há faixa no topo, e só quando o dono tem uma promoção ativa para a faixa.
+  if (!isTopBanner || settings.tickerActive === false) return null;
 
   const promoPhrases = (activePromotions || [])
     .filter((promotion) => promotion.locations.includes("ticker"))
     .map((promotion) =>
       isPt
-        ? `⚡ ${promotion.messagePt.toUpperCase()}`
-        : `⚡ ${promotion.messageEn.toUpperCase()}`,
+        ? `${promotion.messagePt.toUpperCase()}`
+        : `${promotion.messageEn.toUpperCase()}`,
     );
 
   const customMessages = (settings.tickerMessages || [])
@@ -36,27 +37,28 @@ export function MarqueeBanner({
   const defaults = isPt
     ? [
         "🥙 DONER KEBAB • DURUM • FALAFEL",
-        "★ OPÇÕES HALAL",
+        "OPÇÕES HALAL",
         "🍕 PIZZAS • HAMBÚRGUERES • FRANGO & SNACKS",
         "🍝 MASSAS • COMIDA INDIANA • PRATOS ASIÁTICOS",
         "🍽️ PRATOS DE KEBAB • FALAFEL",
         "🍟 BATATAS • EXTRAS • BEBIDAS",
-        "⚡ TAKEAWAY • BOLT FOOD • UBER EATS",
+        "TAKEAWAY • BOLT FOOD • UBER EATS",
         "📍 SÃO ROQUE DA LAMEIRA 2346",
         `📞 ${settings.deliveryLinks.phoneDisplay || restaurant.phoneDisplay}`,
       ]
     : [
         "🥙 DONER KEBAB • DURUM • FALAFEL",
-        "★ HALAL OPTIONS",
+        "HALAL OPTIONS",
         "🍕 PIZZA • BURGERS • CHICKEN & SNACKS",
         "🍝 PASTA • INDIAN DISHES • ASIAN DISHES",
         "🍽️ KEBAB PLATES • FALAFEL",
         "🍟 FRIES • EXTRAS • DRINKS",
-        "⚡ TAKEAWAY • BOLT FOOD • UBER EATS",
+        "TAKEAWAY • BOLT FOOD • UBER EATS",
         "📍 SÃO ROQUE DA LAMEIRA 2346",
         `📞 ${settings.deliveryLinks.phoneDisplay || restaurant.phoneDisplay}`,
       ];
 
+  if (!promoPhrases.length) return null;
   const phrases = [...promoPhrases, ...(customMessages.length ? customMessages : defaults)];
   const bg = {
     red: "bg-brand-red text-white border-y-2 border-black font-extrabold tracking-wider",
@@ -95,6 +97,8 @@ export function MarqueeBanner({
 }
 
 export function CheckeredRibbon({ height = "h-1 sm:h-4" }: { height?: string }) {
+  // Visual suave: a faixa aos quadrados sai; a função fica para não partir os imports.
+  if (height) return null;
   return (
     <div
       className={`w-full ${height} checker-red-white border-y border-black/80 shadow-xs`}

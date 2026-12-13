@@ -81,9 +81,6 @@ export function Hyperlocal() {
                 className="rounded-xl border-3 border-black bg-white p-4 shadow-[4px_4px_0_#000]"
               >
                 <div className="flex items-start gap-3">
-                  <span className="flex size-8 shrink-0 items-center justify-center rounded-md border-2 border-black bg-brand-yellow font-display text-lg">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <div>
                     <h3 className="font-display text-2xl uppercase leading-none">{anchor.name}</h3>
                     <p className="mt-2 text-sm font-medium leading-relaxed text-ink/70">

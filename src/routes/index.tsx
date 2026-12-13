@@ -8,7 +8,6 @@ import { FamilyAds } from "@/components/site/family-ads";
 import { Footer } from "@/components/site/footer";
 import { Header } from "@/components/site/header";
 import { Hero } from "@/components/site/hero";
-import { HowToOrder } from "@/components/site/how-to-order";
 import { Hyperlocal } from "@/components/site/hyperlocal";
 import { JsonLd } from "@/components/site/json-ld";
 import { Location } from "@/components/site/location";
@@ -43,7 +42,7 @@ function Home() {
       <ScrollProgress />
       <Header />
       <main className="pb-16 md:pb-0 bg-brand-black">
-        <Hero /><FamilyAds /><MenuSection /><BoltNotice /><Featured /><HowToOrder /><Location /><Hyperlocal /><FiveGuysWall />
+        <Hero /><FamilyAds /><MenuSection /><BoltNotice /><Featured /><Location /><Hyperlocal /><FiveGuysWall />
       </main>
       <Footer /><ActionBar /><OrderDrawer />
     </>

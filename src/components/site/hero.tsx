@@ -92,31 +92,23 @@ export function Hero() {
         className="absolute -inset-y-24 inset-x-0 bg-diner-dots opacity-40 pointer-events-none"
       />
       <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:py-16">
-        <div className="mb-6 flex flex-wrap items-center gap-2 sm:gap-3">
-          <div className="badge-stamp bg-surface px-3.5 py-1.5 text-xs text-white">
-            <span
-              className={`mr-2 inline-block size-2.5 rounded-full ${live.isOpen ? "bg-bolt animate-beacon" : "bg-red-500"}`}
-            />
+        <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-cream/80">
+          <span className="inline-flex items-center">
+            <span className={`mr-2 inline-block size-2 rounded-full ${live.isOpen ? "bg-bolt" : "bg-red-500"}`} />
             {t(live.label)}
-          </div>
-          <div className="badge-stamp -rotate-1 bg-brand-red px-3 py-1.5 text-xs text-white">
-            <ShieldCheck className="mr-1.5 size-3.5" />
-            {isPt ? "Opções Halal" : "Halal Options"}
-          </div>
-          <div className="badge-stamp rotate-1 bg-brand-yellow px-3 py-1.5 text-xs text-black">
-            <Star className="mr-1 size-3.5 fill-black" />4.9 / 5.0 Google Reviews
-          </div>
-        </div>
+          </span>
+          <span aria-hidden="true" className="text-cream/30">·</span>
+          <span className="inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />4,9 no Google</span>
+          <span aria-hidden="true" className="text-cream/30">·</span>
+          <span className="inline-flex items-center"><ShieldCheck className="mr-1 size-3.5 text-brand-yellow" />Halal</span>
+        </p>
 
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 flex flex-col items-start">
-            <div className="badge-stamp -rotate-1 bg-brand-red px-3 py-1 text-xs sm:text-sm text-white shadow-fastfood">
-              ★ KEBAB • DURUM • PIZZA • FALAFEL ★
-            </div>
-            <h1 className="mt-3 font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] uppercase tracking-tight text-white">
+            <h1 className=" font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] uppercase tracking-tight text-white">
               BEST PIZZA
               <br />
-              <span className="mt-1 inline-block -rotate-1 border-3 border-black bg-white px-3 py-0.5 text-brand-red shadow-fastfood">
+              <span className="mt-1 inline-block text-brand-red">
                 &amp; KEBAB
               </span>
             </h1>
@@ -139,12 +131,12 @@ export function Hero() {
                     trackEvent("menu_view", { from: "hero_cta" });
                     scrollToElement("menu-quick", 128);
                   }}
-                  className="flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-md border-3 border-black bg-brand-red px-7 py-3.5 text-base sm:text-lg font-extrabold uppercase tracking-wider text-white shadow-fastfood hover:bg-brand-red-dark"
+                  className="flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-4 text-base sm:text-lg font-bold tracking-wide text-white shadow-fastfood hover:bg-brand-red-dark"
                 >
                   <UtensilsCrossed className="size-5" />
-                  {isPt ? "Escolher o meu pedido" : "Choose my order"}
+                  {isPt ? "Ver o menu e pedir" : "See the menu and order"}
                 </a>
-                <button
+                {(settings.isOnlineOrderingPaused || cartCount > 0) && <button
                   type="button"
                   disabled={settings.isOnlineOrderingPaused}
                   onClick={() => {
@@ -159,7 +151,7 @@ export function Hero() {
                     : cartCount > 0
                       ? (isPt ? `Ver pedido (${cartCount})` : `View order (${cartCount})`)
                       : (isPt ? "Ver pedido" : "View order")}
-                </button>
+                </button>}
               </div>
 
               {!settings.isOnlineOrderingPaused && (links.bolt || links.uber) && (
@@ -170,7 +162,7 @@ export function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("bolt_food_click", { from: "hero_cta" })}
-                      className="flex items-center justify-between gap-2 rounded-md border-2 border-black bg-surface px-4 py-3 shadow-fastfood transition-colors hover:border-bolt"
+                      className="flex items-center justify-between gap-2 rounded-md border border-line bg-surface px-4 py-3 transition-colors hover:border-bolt"
                     >
                       <span>
                         <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Bolt Food</b>
@@ -185,7 +177,7 @@ export function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("uber_eats_click", { from: "hero_cta" })}
-                      className="flex items-center justify-between gap-2 rounded-md border-2 border-black bg-surface px-4 py-3 shadow-fastfood transition-colors hover:border-uber"
+                      className="flex items-center justify-between gap-2 rounded-md border border-line bg-surface px-4 py-3 transition-colors hover:border-uber"
                     >
                       <span>
                         <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Uber Eats</b>
@@ -210,52 +202,16 @@ export function Hero() {
               </figure>
             </motion.div>
 
-            <div className="mt-5 w-full max-w-xl rounded-lg border-2 border-brand-yellow/70 bg-surface-card p-4 sm:p-5" aria-label={isPt ? "Perguntas rápidas pelo WhatsApp" : "Quick questions on WhatsApp"}>
-              <div className="flex items-start gap-3">
-                <WhatsAppIcon size="sm" className="mt-0.5 shrink-0 text-bolt" />
-                <div>
-                  <p className="font-display text-xl uppercase tracking-wide text-white">
-                    {isPt ? "Uma dúvida antes de pedir?" : "A question before ordering?"}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-cream/75 sm:text-sm">
-                    {isPt
-                      ? "Pergunta diretamente à equipa pelo WhatsApp — sem carrinho nem formulário."
-                      : "Ask our team on WhatsApp — no cart or form required."}
-                  </p>
-                </div>
-              </div>
-              <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                {QUICK_QUESTIONS.filter(({ topic }) => !settings.isOnlineOrderingPaused || topic !== "takeaway").map(({ topic, pt, en }) => (
-                  <a
-                    key={topic}
-                    href={getInquiryWhatsAppUrl(settings.deliveryLinks.whatsapp, lang, topic)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent("whatsapp_inquiry_click", { from: "hero", topic, lang })}
-                    className="flex min-h-12 items-center justify-center rounded-md border-2 border-black bg-brand-yellow px-3 py-2 text-center text-xs font-black uppercase tracking-wide text-black shadow-fastfood transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {isPt ? pt : en} <span className="ml-1" aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </div>
-              <p className="mt-3 text-[11px] text-cream/65">
-                {isPt
-                  ? "A mensagem fica preparada no WhatsApp. Só é enviada quando tocares em Enviar; produtos e pedidos dependem de confirmação."
-                  : "Your message opens ready to send. Tap Send yourself; availability and orders are confirmed by the restaurant."}
-              </p>
-            </div>
-
           </div>
 
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-xl border-4 border-black bg-surface-card p-4 sm:p-6 shadow-fastfood">
-              <div className="hidden sm:block checker-red-white sm:h-3.5 w-full border-b-2 border-black sm:-mt-6 sm:-mx-6 mb-4 sm:w-[calc(100%+3rem)]" />
               <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-3">
                 <span className="flex items-center gap-2 font-display text-xl uppercase tracking-wider text-white">
                   <Flame className="size-5 text-brand-red" />
                   {isPt ? "Especialidades" : "Specialties"}
                 </span>
-                <span className="badge-stamp -rotate-1 bg-brand-red px-2 py-0.5 text-[11px] text-white">
+                <span className="badge-stamp bg-brand-red px-2 py-0.5 text-[11px] text-white">
                   {signature.tag}
                 </span>
               </div>
@@ -277,8 +233,8 @@ export function Hero() {
                     transition={{ duration: 0.25 }}
                   />
                 </AnimatePresence>
-                <div className="absolute left-3 top-3 badge-stamp -rotate-2 bg-white px-2.5 py-1 text-[11px] text-brand-red">
-                  ★ {isPt ? "DESTAQUE DO MENU" : "MENU PICK"} ★
+                <div className="absolute left-3 top-3 badge-stamp bg-white px-2.5 py-1 text-[11px] text-brand-red">
+                  {isPt ? "DESTAQUE DO MENU" : "MENU PICK"} 
                 </div>
                 <div className="absolute right-3 top-3 rounded-md border-3 border-black bg-brand-red px-3.5 py-1.5 shadow-fastfood">
                   <span className="font-display text-2xl sm:text-3xl font-black text-white">
@@ -329,8 +285,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <div className="checker-red-white h-1.5 sm:h-3.5 w-full border-y-2 border-black" aria-hidden="true" />
     </section>
   );
 }
