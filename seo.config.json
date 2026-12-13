@@ -1,19 +1,19 @@
 {
   "structuredDataMode": "generate",
   "site": {
-    "name": "Best Pizza & Kebab",
+    "name": "Best Kebab & Pizza",
     "url": "https://bestpizzaandkebab.pt/",
     "lang": "pt-PT",
-    "title": "Best Pizza & Kebab Porto — Kebab e Pizza em Campanhã · 4,50€",
-    "description": "Best Pizza & Kebab no Porto: kebab, durum 4,50€, pizza desde 6€ e menus family desde 15€. 4,9★ em 179 avaliações. São Roque da Lameira 2346, Campanhã. Aberto até às 00:00.",
-    "ogTitle": "Best Pizza & Kebab Porto — Kebab e Pizza em Campanhã · 4,50€",
-    "ogDescription": "Best Pizza & Kebab no Porto: kebab, durum 4,50€, pizza desde 6€ e menus family desde 15€. 4,9★ em 179 avaliações. São Roque da Lameira 2346, Campanhã. Aberto até às 00:00.",
+    "title": "Best Kebab & Pizza Porto — Kebab e Pizza em Campanhã · 4,50€",
+    "description": "Best Kebab & Pizza no Porto: kebab, durum 4,50€, pizza desde 6€ e menus family desde 15€. 4,9★ em 179 avaliações. São Roque da Lameira 2346, Campanhã. Aberto até às 00:00.",
+    "ogTitle": "Best Kebab & Pizza Porto — Kebab e Pizza em Campanhã · 4,50€",
+    "ogDescription": "Best Kebab & Pizza no Porto: kebab, durum 4,50€, pizza desde 6€ e menus family desde 15€. 4,9★ em 179 avaliações. São Roque da Lameira 2346, Campanhã. Aberto até às 00:00.",
     "ogImage": "https://bestpizzaandkebab.pt/og.jpg",
     "ogType": "restaurant"
   },
   "business": {
     "schemaType": "Restaurant",
-    "name": "Best Pizza & Kebab",
+    "name": "Best Kebab & Pizza",
     "telephone": "+351920163613",
     "priceRange": "€",
     "aggregateRating": {

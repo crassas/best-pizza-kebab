@@ -107,10 +107,10 @@ export function Hero() {
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-6 flex flex-col items-start">
             <h1 className=" font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] uppercase tracking-tight text-white">
-              BEST PIZZA
+              BEST KEBAB
               <br />
               <span className="mt-1 inline-block text-brand-red">
-                &amp; KEBAB
+                &amp; PIZZA
               </span>
             </h1>
             <p className="mt-5 max-w-xl text-lg sm:text-xl font-medium text-cream/90 leading-snug">
@@ -277,7 +277,7 @@ export function Hero() {
                       className={`relative aspect-square overflow-hidden rounded border-2 ${activeIndex === index ? "border-brand-red ring-2 ring-brand-red scale-105" : "border-black/60 opacity-60 hover:opacity-100"}`}
                       aria-label={item.tag}
                     >
-                      <img src={item.image} alt={`${item.tag} — Best Pizza & Kebab Porto`} width={160} height={160} loading="lazy" decoding="async" fetchPriority="low" className="h-full w-full object-cover" />
+                      <img src={item.image} alt={`${item.tag} — Best Kebab & Pizza Porto`} width={160} height={160} loading="lazy" decoding="async" fetchPriority="low" className="h-full w-full object-cover" />
                     </button>
                   ))}
                 </div>

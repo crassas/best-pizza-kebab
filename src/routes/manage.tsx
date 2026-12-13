@@ -17,7 +17,7 @@ import { ShieldCheck, LogOut, Globe } from "lucide-react";
 
 export const Route = createFileRoute("/manage")({
   head: () => ({ meta: [
-    { title: "Área de gestão | Best Pizza & Kebab" },
+    { title: "Área de gestão | Best Kebab & Pizza" },
     { name: "robots", content: "noindex, nofollow, noarchive" },
   ] }),
   component: ManagePage,
@@ -35,7 +35,7 @@ function ManagePage() {
     <div className="min-h-screen bg-brand-black text-cream font-sans flex flex-col">
       <header className="sticky top-0 z-40 border-b-4 border-black bg-surface-card px-4 py-3 shadow-md">
         <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-          <button type="button" onClick={() => setCurrentTab("dashboard")} className="flex items-center gap-2 group"><div className="size-9 rounded-lg bg-brand-red border-2 border-black flex items-center justify-center text-white font-bold shadow-sm">BP</div><div className="text-left hidden sm:block"><span className="font-display font-black text-base text-white uppercase tracking-wide block leading-none">Best Kebab &amp; Pizza</span><span className="text-[10px] font-bold text-brand-yellow uppercase tracking-wider">Owner Management System</span></div></button>
+          <button type="button" onClick={() => setCurrentTab("dashboard")} className="flex items-center gap-2 group"><div className="size-9 rounded-lg bg-brand-red border-2 border-black flex items-center justify-center text-white font-bold shadow-sm">BK</div><div className="text-left hidden sm:block"><span className="font-display font-black text-base text-white uppercase tracking-wide block leading-none">Best Kebab &amp; Pizza</span><span className="text-[10px] font-bold text-brand-yellow uppercase tracking-wider">Owner Management System</span></div></button>
           <div className="flex items-center gap-2.5">
             <Link to="/" className="inline-flex items-center gap-1.5 rounded-lg border-2 border-line bg-surface px-3 py-1.5 text-xs font-bold text-cream hover:border-brand-yellow transition-colors"><Globe className="size-3.5 text-brand-yellow"/><span className="hidden md:inline">View Website</span></Link>
             <div className="hidden sm:flex items-center gap-1.5 rounded-lg bg-surface px-2.5 py-1.5 border border-line text-xs font-medium text-cream/90"><ShieldCheck className="size-4 text-brand-green"/><span className="truncate max-w-[150px]">{user.email}</span></div>

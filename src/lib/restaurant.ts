@@ -68,8 +68,8 @@ export const ALL_DISHES: DishWithCategory[] = menu.flatMap((category) =>
 export const seo = {
   ...baseSeo,
   title: {
-    pt: "Kebab e Pizza em Campanhã, Porto | Best Pizza & Kebab",
-    en: "Kebab & Pizza in São Roque da Lameira, Porto | Best Pizza & Kebab",
+    pt: "Kebab e Pizza em Campanhã, Porto | Best Kebab & Pizza",
+    en: "Kebab & Pizza in São Roque da Lameira, Porto | Best Kebab & Pizza",
   },
   description: {
     pt: "Kebab em Campanhã, Porto, na Rua de São Roque da Lameira 2346. Doner, durum, falafel, pizza e takeaway. Consulta o menu e como chegar.",

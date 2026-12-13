@@ -133,7 +133,7 @@ export function OrderProvider({ children }: { children: React.ReactNode }) {
 
   const getWhatsAppOrderUrl = () => {
     const lines: string[] = [];
-    lines.push("Hello! I would like to place a pickup order from the BEST PIZZA & KEBAB website.");
+    lines.push("Hello! I would like to place a pickup order from the BEST KEBAB & PIZZA website.");
     lines.push("");
     lines.push("ORDER");
     items.forEach((i) => {

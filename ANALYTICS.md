@@ -1,4 +1,4 @@
-# Analytics — Best Pizza & Kebab
+# Analytics — Best Kebab & Pizza
 
 The site keeps its local `app_analytics` event bus and can optionally persist anonymous traffic and conversion events to PostHog.
 
