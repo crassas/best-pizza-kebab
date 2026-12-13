@@ -217,7 +217,7 @@ export function MenuSection() {
                 const image = optimizedMenuImage(CATEGORY_IMAGES[category.id]);
                   const FallbackIcon = CATEGORY_FALLBACK_ICONS[category.id as keyof typeof CATEGORY_FALLBACK_ICONS] ?? UtensilsCrossed;
                 return (
-                  <div key={category.id} id={getCategoryAnchor(category.id)} className="rounded-xl border-4 border-black bg-surface-card p-5 sm:p-7 shadow-fastfood overflow-hidden [content-visibility:auto] [contain-intrinsic-size:700px]">
+                  <div key={category.id} id={getCategoryAnchor(category.id)} className="flat-m rounded-xl border-4 border-black bg-surface-card p-5 sm:p-7 shadow-fastfood overflow-hidden [content-visibility:auto] [contain-intrinsic-size:700px]">
                     <div className="hidden sm:block checker-red-white sm:h-3 w-full border-b-2 border-black sm:-mt-7 sm:-mx-7 mb-6 sm:w-[calc(100%+3.5rem)]"/>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-3 border-black pb-4 mb-6">
                       <div className="flex items-center gap-3">

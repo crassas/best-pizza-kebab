@@ -25,7 +25,7 @@ export function Location() {
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10">
         <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <article className="relative overflow-hidden rounded-2xl border border-line bg-surface-card p-5 shadow-fastfood sm:p-7">
+          <article className="flat-m relative overflow-hidden rounded-2xl border border-line bg-surface-card p-5 shadow-fastfood sm:p-7">
 
             <div className="relative">
               <div className="flex flex-wrap items-center gap-2">
@@ -82,7 +82,7 @@ export function Location() {
             </div>
           </article>
 
-          <article className="rounded-xl border-4 border-black bg-surface-card p-5 shadow-fastfood sm:p-6">
+          <article className="flat-m rounded-xl border-4 border-black bg-surface-card p-5 shadow-fastfood sm:p-6">
             <HoursBlock />
           </article>
         </div>

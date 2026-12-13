@@ -2,25 +2,49 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 
 /**
- * Faixa fina com o nome da casa (como a da carta do Frágil): no telemóvel desce por baixo do topo
- * enquanto se está dentro do menu e volta a subir quando se sai dele.
+ * Faixa fina com o nome da casa (inspirada na carta do Frágil). No telemóvel desce por baixo do topo
+ * assim que o nome grande do início sai do ecrã, e diz em que parte do site a pessoa está,
+ * para nunca perder a noção do sítio. Volta a subir quando se regressa ao início.
  */
+const SECTIONS: { id: string; pt: string; en: string }[] = [
+  { id: "family-menus", pt: "Menus family", en: "Family menus" },
+  { id: "menu", pt: "O menu", en: "The menu" },
+  { id: "encomenda", pt: "Entrega e descontos", en: "Delivery and deals" },
+  { id: "destaques", pt: "Os mais pedidos", en: "Most ordered" },
+  { id: "local", pt: "Onde estamos", en: "Where we are" },
+  { id: "zona", pt: "Na tua zona", en: "In your area" },
+  { id: "avaliacoes", pt: "Avaliações", en: "Reviews" },
+];
+
 export function MenuStrip() {
   const { lang } = useI18n();
   const [on, setOn] = useState(false);
   const [top, setTop] = useState(64);
+  const [where, setWhere] = useState<string>("");
   const tick = useRef(false);
 
   useEffect(() => {
     const check = () => {
       tick.current = false;
-      const menu = document.getElementById("menu");
       const header = document.querySelector("header");
-      if (!menu) return;
       const h = header ? Math.round(header.getBoundingClientRect().height) : 64;
       setTop(h);
-      const r = menu.getBoundingClientRect();
-      setOn(r.top < h + 40 && r.bottom > window.innerHeight * 0.4);
+      const title = document.querySelector("#topo h1");
+      const titleGone = title ? title.getBoundingClientRect().bottom < h : window.scrollY > 300;
+      setOn(titleGone);
+      const line = h + 90;
+      let current = "";
+      for (const s of SECTIONS) {
+        const el = document.getElementById(s.id);
+        if (!el) continue;
+        const r = el.getBoundingClientRect();
+        if (r.top <= line && r.bottom > line) current = s.id;
+      }
+      if (!current) {
+        const foot = document.querySelector("footer");
+        if (foot && foot.getBoundingClientRect().top <= line) current = "footer";
+      }
+      setWhere(current);
     };
     const onScroll = () => {
       if (!tick.current) {
@@ -37,12 +61,16 @@ export function MenuStrip() {
     };
   }, []);
 
+  const isPt = lang === "pt";
+  const sec = SECTIONS.find((s) => s.id === where);
+  const label = sec ? (isPt ? sec.pt : sec.en) : where === "footer" ? (isPt ? "Contactos" : "Contact") : isPt ? "Especialidades" : "Specialties";
+
   return (
     <div className={`menu-strip md:hidden${on ? " on" : ""}`} style={{ top }} aria-hidden={!on}>
       <img src="/images/hero-logo.webp" alt="" width={34} height={34} />
       <div className="ms-txt">
         <span className="ms-t">Best Kebab &amp; Pizza</span>
-        <span className="ms-by">{lang === "pt" ? "O menu · São Roque, Campanhã" : "The menu · São Roque, Campanhã"}</span>
+        <span className="ms-by" key={label}>{label} · São Roque, Campanhã</span>
       </div>
     </div>
   );
