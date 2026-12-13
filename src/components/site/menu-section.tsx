@@ -127,15 +127,13 @@ export function MenuSection() {
   return (
     <section id="menu" className="relative scroll-mt-[calc(4rem+env(safe-area-inset-top))] border-t-4 border-black bg-brand-black text-cream">
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10">
-        <div className="inline-block rounded-xs bg-brand-red px-2.5 py-1 text-xs font-black uppercase tracking-widest text-white mb-2 shadow-xs">{isPt ? "CARDÁPIO OFICIAL" : "OFFICIAL MENU"} </div>
-        <h2 className="font-display text-4xl sm:text-6xl uppercase tracking-tight text-white leading-none">{isPt ? "Kebab no Porto, pizza em Campanhã" : "Kebab in Porto, pizza in Campanhã"}</h2>
+                <h2 className="font-display text-4xl sm:text-6xl uppercase tracking-tight text-white leading-none">{isPt ? "Kebab no Porto, pizza em Campanhã" : "Kebab in Porto, pizza in Campanhã"}</h2>
         <p className="mt-2 text-sm sm:text-base text-muted max-w-2xl">{isPt ? "Escolhe a categoria e vais direto aos pratos. Logo abaixo tens a pesquisa, o filtro vegetariano e os alergénios." : "Pick a category and go straight to the dishes. Search, the vegetarian filter and allergens are right below."}</p>
       </div>
 
       <div id="menu-quick" className="scroll-mt-[calc(8rem+env(safe-area-inset-top))]">
         <div className="mx-auto max-w-7xl px-4 pt-5 sm:px-6">
-          <p className="text-[11px] font-black uppercase tracking-[0.16em] text-brand-yellow">{isPt ? "ESCOLHE UMA CATEGORIA" : "CHOOSE A CATEGORY"}</p>
-          <div className="mt-1 flex items-end justify-between gap-4">
+          <div className="flex items-end justify-between gap-4">
             <h3 className="font-display text-3xl uppercase text-white sm:text-4xl">{isPt ? "Menu rápido" : "Quick menu"}</h3>
             <span className="hidden rounded-full border-2 border-black bg-surface px-3 py-1 text-[10px] font-black uppercase text-muted sm:inline-flex">{visibleMenu.reduce((sum, category) => sum + category.items.length, 0)} {isPt ? "itens" : "items"}</span>
           </div>
@@ -144,14 +142,14 @@ export function MenuSection() {
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <div className="relative z-20 w-full sm:max-w-sm pointer-events-auto"><Search className="pointer-events-none absolute left-3 top-1/2 z-30 -translate-y-1/2 size-5 text-muted"/><input type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} value={search} onChange={(e)=>setSearch(e.currentTarget.value)} onFocus={(e)=>e.currentTarget.select()} placeholder={isPt ? "Pesquisar kebab, pizza..." : "Search kebab, pizza..."} aria-label={isPt ? "Pesquisar no menu" : "Search the menu"} className="relative z-20 h-12 w-full touch-manipulation rounded-md border-2 border-black bg-surface pl-10 pr-10 text-base font-bold text-white placeholder:text-muted focus:border-brand-yellow focus:outline-none [&::-webkit-search-cancel-button]:appearance-none" style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff", caretColor: "#ffc72c" }}/>{search && <button type="button" onClick={clearSearch} aria-label={isPt ? "Limpar pesquisa" : "Clear search"} className="absolute right-3 top-1/2 z-30 -translate-y-1/2 text-muted hover:text-white"><X className="size-4"/></button>}</div>
-          <button type="button" onClick={()=>setVegOnly(!vegOnly)} className={cn("flex h-12 w-full sm:w-auto items-center justify-center gap-1.5 rounded-md border-2 border-black px-4 text-xs font-black uppercase tracking-wider transition-all", vegOnly ? "bg-brand-red text-white shadow-fastfood-red" : "bg-surface hover:bg-surface-card text-muted hover:text-white shadow-xs")}><Leaf className="size-3.5 text-bolt"/><span>{isPt ? "Vegetariano" : "Vegetarian"}</span></button>
+        <div className="menu-tools flex items-center gap-2 sm:gap-3">
+          <div className="relative z-20 min-w-0 flex-1 sm:max-w-sm pointer-events-auto"><Search className="pointer-events-none absolute left-3 top-1/2 z-30 -translate-y-1/2 size-5 text-muted"/><input type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} value={search} onChange={(e)=>setSearch(e.currentTarget.value)} onFocus={(e)=>e.currentTarget.select()} placeholder={isPt ? "Pesquisar kebab, pizza..." : "Search kebab, pizza..."} aria-label={isPt ? "Pesquisar no menu" : "Search the menu"} className="relative z-20 h-12 w-full touch-manipulation rounded-md border-2 border-black bg-surface pl-10 pr-10 text-base font-bold text-white placeholder:text-muted focus:border-brand-yellow focus:outline-none [&::-webkit-search-cancel-button]:appearance-none" style={{ color: "#ffffff", WebkitTextFillColor: "#ffffff", caretColor: "#ffc72c" }}/>{search && <button type="button" onClick={clearSearch} aria-label={isPt ? "Limpar pesquisa" : "Clear search"} className="absolute right-3 top-1/2 z-30 -translate-y-1/2 text-muted hover:text-white"><X className="size-4"/></button>}</div>
+          <button type="button" onClick={()=>setVegOnly(!vegOnly)} aria-pressed={vegOnly} className={cn("veg-toggle flex h-12 shrink-0 items-center justify-center gap-1.5 rounded-md border-2 border-black px-3.5 text-xs font-black uppercase tracking-wider transition-all", vegOnly ? "bg-brand-red text-white shadow-fastfood-red" : "bg-surface hover:bg-surface-card text-muted hover:text-white shadow-xs")}><Leaf className="size-4 text-bolt" aria-hidden="true"/><span className="sm:hidden">Veg</span><span className="hidden sm:inline">{isPt ? "Vegetariano" : "Vegetarian"}</span></button>
         </div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-12">
-        {selectedCategory !== "all" && !filtered && <div className="mb-6 flex items-center justify-between border-b-2 border-line pb-4"><button type="button" onClick={()=>handleSelect("all")} className="as-link inline-flex items-center gap-1.5 rounded-md border-2 border-black bg-surface hover:bg-raised px-4 py-2 text-xs font-black uppercase tracking-wider text-brand-yellow shadow-fastfood"><ArrowLeft className="size-4"/>{isPt ? "Ver Todas as Categorias" : "View All Categories"}</button></div>}
+        {selectedCategory !== "all" && !filtered && <div className="mb-4 flex justify-center"><button type="button" onClick={()=>handleSelect("all")} className="back-cats inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-bold text-brand-yellow"><ArrowLeft className="size-4" aria-hidden="true"/>{isPt ? "Todas as categorias" : "All categories"}</button></div>}
         <div>
           {showCategoryOverview ? (
             <div>
@@ -217,22 +215,20 @@ export function MenuSection() {
                 const image = optimizedMenuImage(CATEGORY_IMAGES[category.id]);
                   const FallbackIcon = CATEGORY_FALLBACK_ICONS[category.id as keyof typeof CATEGORY_FALLBACK_ICONS] ?? UtensilsCrossed;
                 return (
-                  <div key={category.id} id={getCategoryAnchor(category.id)} className="flat-m rounded-xl border-4 border-black bg-surface-card p-5 sm:p-7 shadow-fastfood overflow-hidden [content-visibility:auto] [contain-intrinsic-size:700px]">
+                  <div key={category.id} id={getCategoryAnchor(category.id)} className="cat-panel flat-m rounded-2xl bg-surface-card p-4 sm:p-7 overflow-hidden [content-visibility:auto] [contain-intrinsic-size:700px]">
                     <div className="hidden sm:block checker-red-white sm:h-3 w-full border-b-2 border-black sm:-mt-7 sm:-mx-7 mb-6 sm:w-[calc(100%+3.5rem)]"/>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-3 border-black pb-4 mb-6">
+                    <div className="cat-head flex items-center gap-4 pb-4 mb-4">
                       <div className="flex items-center gap-3">
-                        <div className="size-14 rounded-lg border-2 border-black overflow-hidden bg-black/30 shadow-fastfood">
+                        <div className="size-14 shrink-0 rounded-xl overflow-hidden bg-black/30">
                           {image ? <img src={image} alt={isPt ? `${t(category.label)} — Best Kebab & Pizza em Campanhã, Porto` : `${t(category.label)} — Best Kebab & Pizza in Campanhã, Porto`} width={112} height={112} loading="lazy" decoding="async" fetchPriority="low" className="size-full object-cover"/> : <div aria-hidden="true" className="flex size-full items-center justify-center bg-raised"><FallbackIcon className="size-7 text-brand-yellow" strokeWidth={1.6}/></div>}
                         </div>
                         <div>
-                          <div className="badge-stamp bg-brand-yellow text-black px-2 py-0.5 text-[10px] mb-1">CATEGORIA OFICIAL </div>
-                          <h3 className="font-display text-2xl sm:text-4xl uppercase tracking-wider text-white leading-none">{t(category.label)}</h3>
-                          {category.intro&&<p className="text-xs text-brand-yellow font-bold mt-1">{t(category.intro)}</p>}
+                                                    <h3 className="font-display text-2xl sm:text-4xl uppercase tracking-wider text-white leading-none">{t(category.label)}</h3>
+                          <p className="mt-1.5 text-xs font-semibold text-muted">{category.items.length} {isPt?"opções":"options"}{category.intro&&<> · <span className="text-brand-yellow">{t(category.intro)}</span></>}</p>
                         </div>
                       </div>
-                      <span className="badge-stamp bg-surface px-3 py-1 text-xs text-muted border-black">{category.items.length} {isPt?"Opções Disponíveis":"Available Options"}</span>
                     </div>
-                    {items.length>1&&<p className="mb-3 flex items-center gap-1.5 text-xs font-semibold text-muted sm:hidden">{isPt?`Desliza para o lado · ${items.length} opções`:`Swipe sideways · ${items.length} options`}<ArrowRight className="size-3.5" aria-hidden="true"/></p>}<div className="dish-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">{items.map((item)=><div key={item.id} className="w-[84%] shrink-0 snap-start sm:w-auto [&>div]:h-full"><FastFoodItemCard item={item}/></div>)}</div>
+                    {items.length>1&&<p className="mb-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted sm:hidden"><ArrowLeft className="size-3.5" aria-hidden="true"/>{isPt?"Desliza para os dois lados":"Swipe either way"}<ArrowRight className="size-3.5" aria-hidden="true"/></p>}<div className="dish-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">{items.map((item)=><div key={item.id} className="w-[84%] shrink-0 snap-start sm:w-auto [&>div]:h-full"><FastFoodItemCard item={item}/></div>)}</div>
                   </div>
                 );
               })}
