@@ -39,7 +39,7 @@ function useHoursStatus(openingHours: WeekHours) {
   return status;
 }
 
-function StatusLine({ status }: { status: HoursStatus }) {
+function StatusLine({ status, glass = false }: { status: HoursStatus; glass?: boolean }) {
   const { t } = useI18n();
 
   if (temporaryClosure.active) {
@@ -48,9 +48,9 @@ function StatusLine({ status }: { status: HoursStatus }) {
 
   if (status.isOpen) {
     return (
-      <p className="text-sm font-bold text-bolt" aria-live="polite">
+      <p className={cn("text-sm font-bold", glass ? "text-[#BFF0D3]" : "text-bolt")} aria-live="polite">
         {t(copy.openNow)}
-        <span className="font-medium text-cream/65">
+        <span className={cn("font-medium", glass ? "text-cream/75" : "text-cream/65")}>
           {" "}· {t(fill(copy.untilTime, { time: status.todayClose }))}
         </span>
       </p>
@@ -67,8 +67,8 @@ function StatusLine({ status }: { status: HoursStatus }) {
       );
 
   return (
-    <p className="text-sm text-cream/65" aria-live="polite">
-      <span className="font-bold text-brand-yellow">{t(copy.closedNow)}</span> · {next}
+    <p className={cn("text-sm", glass ? "text-cream/75" : "text-cream/65")} aria-live="polite">
+      <span className={cn("font-bold", glass ? "text-[#F3B0A0]" : "text-brand-yellow")}>{t(copy.closedNow)}</span> · {next}
     </p>
   );
 }
@@ -96,47 +96,45 @@ export function HoursBlock() {
   const isPt = lang === "pt";
   const today = new Date().getDay();
 
+  const isOpenNow = !!status && status.isOpen && !temporaryClosure.active;
+  const dotTone = temporaryClosure.active ? "local-dot--notice" : isOpenNow ? "local-dot--open" : "local-dot--closed";
+  const statusLabel = temporaryClosure.active
+    ? t(temporaryClosure.label)
+    : isOpenNow
+      ? t(copy.openNow)
+      : t(copy.closedNow);
+
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="flex size-8 items-center justify-center rounded-md border-2 border-black bg-brand-yellow text-black shadow-xs">
-            <Clock3 className="size-4" />
-          </span>
-          <p className="font-display text-xl uppercase tracking-wider text-white">
+        <div className="flex items-center gap-2.5">
+          <Clock3 className="size-5 text-[#E3A833]" aria-hidden="true" />
+          <p className="font-display text-xl uppercase tracking-wider text-[#FFF4DC]">
             {temporaryClosure.active ? (isPt ? "Horário habitual" : "Usual hours") : t(copy.hoursLabel)}
           </p>
         </div>
         {status && (
-          <span
-            className={cn(
-              "rounded-full border-2 border-black px-3 py-1 text-[10px] font-black uppercase tracking-wider shadow-xs",
-              status.isOpen && !temporaryClosure.active ? "bg-bolt text-black" : "bg-brand-red text-white",
-            )}
-          >
-            {temporaryClosure.active ? t(temporaryClosure.label) : status.isOpen ? t(copy.openNow) : t(copy.closedNow)}
+          <span className="local-status inline-flex items-center gap-2 text-sm font-bold">
+            <span className={cn("local-dot", dotTone)} aria-hidden="true" />
+            <span
+              className={cn(
+                temporaryClosure.active ? "text-brand-yellow" : isOpenNow ? "text-[#BFF0D3]" : "text-[#F3B0A0]",
+              )}
+            >
+              {statusLabel}
+            </span>
           </span>
         )}
       </div>
 
-      <dl className="mt-4 grid gap-1.5 text-sm sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+      <dl className="local-hours mt-4">
         {WEEK_DAYS.map(({ key, dayIndex }) => {
           const day = settings.openingHours[key];
           const isToday = dayIndex === today;
           return (
-            <div
-              key={key}
-              className={cn(
-                "flex items-center justify-between gap-4 rounded-md border-2 px-3 py-2.5",
-                isToday
-                  ? "border-brand-yellow bg-brand-yellow/10"
-                  : "border-line bg-black/20",
-              )}
-            >
-              <dt className={cn("font-semibold", isToday ? "text-brand-yellow" : "text-cream/70")}>
-                {t(weekdayName[dayIndex])}
-              </dt>
-              <dd className="tabular-nums font-bold tracking-wide text-white">
+            <div key={key} className={cn("local-hours-row", isToday && "is-today")}>
+              <dt className="local-hours-day">{t(weekdayName[dayIndex])}</dt>
+              <dd className="local-hours-time tabular-nums">
                 {day.isClosed ? (isPt ? "Fechado" : "Closed") : `${day.open}–${day.close}`}
               </dd>
             </div>
@@ -145,8 +143,8 @@ export function HoursBlock() {
       </dl>
 
       {status && (
-        <div className="mt-4 rounded-md border-2 border-black bg-black/30 px-3.5 py-3">
-          <StatusLine status={status} />
+        <div className="local-hours-note">
+          <StatusLine status={status} glass />
         </div>
       )}
     </div>

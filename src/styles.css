@@ -1,4 +1,8 @@
 @import "tailwindcss";
+@import "./polish/footer.css";
+@import "./polish/reviews.css";
+@import "./polish/zona.css";
+@import "./polish/local.css";
 @theme {
   --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif; --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
   --color-brand-red:#E3A833; --color-brand-red-dark:#C98F22; --color-brand-yellow:#E7CDA0; --color-brand-yellow-light:#EAD9B5; --color-brand-black:#22201E; --color-brand-white:#ffffff;

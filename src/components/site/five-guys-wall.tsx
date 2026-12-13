@@ -1,79 +1,153 @@
-import { Star, Award, ExternalLink } from "lucide-react";
+import { useEffect, useRef, useState, type TouchEvent } from "react";
+import { Star, ExternalLink } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { CheckeredRibbon } from "@/components/site/marquee-banner";
+import { SITE_REVIEWS } from "@/components/site/reviews";
 import { maps } from "@/lib/restaurant";
+
+const AUTO_ADVANCE_MS = 5000;
+const SWIPE_MIN_PX = 40;
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return reduced;
+}
 
 export function FiveGuysWall() {
   const { lang } = useI18n();
   const isPt = lang === "pt";
 
+  const reviews = SITE_REVIEWS;
+  const count = reviews.length;
+  const reducedMotion = usePrefersReducedMotion();
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchStartX = useRef<number | null>(null);
+
+  // Auto-advance: one timer per slide, cleared on change, pause, or unmount.
+  useEffect(() => {
+    if (count < 2 || paused || reducedMotion) return;
+    const id = window.setTimeout(() => {
+      setIndex((i) => (i + 1) % count);
+    }, AUTO_ADVANCE_MS);
+    return () => window.clearTimeout(id);
+  }, [index, count, paused, reducedMotion]);
+
+  const onTouchStart = (e: TouchEvent) => {
+    touchStartX.current = e.touches[0]?.clientX ?? null;
+  };
+  const onTouchEnd = (e: TouchEvent) => {
+    const start = touchStartX.current;
+    touchStartX.current = null;
+    if (start === null || count < 2) return;
+    const dx = (e.changedTouches[0]?.clientX ?? start) - start;
+    if (dx <= -SWIPE_MIN_PX) setIndex((i) => (i + 1) % count);
+    else if (dx >= SWIPE_MIN_PX) setIndex((i) => (i - 1 + count) % count);
+  };
+
   return (
     <section
       id="avaliacoes"
-      className="relative overflow-hidden border-b-4 border-black bg-brand-black py-10 text-cream sm:py-12 [content-visibility:auto] [contain-intrinsic-size:420px]"
+      className="av-section relative overflow-hidden py-10 sm:py-12 [content-visibility:auto] [contain-intrinsic-size:420px]"
     >
       <div className="absolute inset-x-0 top-0">
         <CheckeredRibbon height="h-1 sm:h-3" />
       </div>
 
-      <div className="mx-auto max-w-6xl px-4 pt-4 sm:px-6">
+      <div className="av-content relative z-10 mx-auto max-w-6xl px-4 pt-4 sm:px-6">
         <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
-          <div className="badge-stamp bg-brand-yellow px-4 py-1.5 text-xs text-black sm:text-sm">
-            <Award className="mr-1.5 size-4 fill-black text-black" />
-            <span>{isPt ? "AVALIAÇÕES NO GOOGLE" : "GOOGLE REVIEWS"}</span>
-          </div>
-
-          <h2 className="mt-4 font-display text-4xl uppercase leading-none tracking-tight text-white sm:text-5xl">
-            {isPt ? "Avaliações reais" : "Real reviews"}
+          <h2 className="av-title font-display text-4xl uppercase leading-none tracking-tight sm:text-5xl">
+            {isPt ? "As nossas avaliações no Google" : "Our Google reviews"}
           </h2>
 
-          <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-cream/75 sm:text-base">
-            {isPt
-              ? "Lê o que outros clientes escreveram no Google ou, depois da tua visita, deixa a tua própria avaliação."
-              : "Read what other customers wrote on Google or, after your visit, leave your own review."}
-          </p>
-
-          <div className="mt-6 flex items-center gap-3 rounded-lg border-3 border-black bg-brand-red px-5 py-3 shadow-fastfood">
-            <div className="flex text-brand-yellow">
+          <div className="av-plate mt-6 flex items-center gap-3 px-5 py-3">
+            <div className="av-stars flex">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="size-4 fill-brand-yellow sm:size-5" />
+                <Star key={i} className="size-4 sm:size-5" fill="currentColor" stroke="none" />
               ))}
             </div>
-            <div className="border-l-2 border-white/40 pl-3 text-left">
-              <span className="block font-display text-2xl leading-none text-white sm:text-3xl">
-                4.9 / 5.0
-              </span>
-              <span className="text-[10px] font-black uppercase tracking-wider text-brand-yellow sm:text-[11px]">
-                Google Reviews
-              </span>
+            <div className="av-plate-text flex flex-col items-start pl-3">
+              <span className="av-score font-display text-2xl leading-none sm:text-3xl">4.9 / 5.0</span>
+              <span className="av-caption mt-1">Google Reviews</span>
             </div>
           </div>
 
-          <div className="mt-5 grid w-full max-w-lg gap-3 sm:grid-cols-2">
+          <div
+            className="av-card mt-6 w-full px-5 py-6 sm:px-8 sm:py-7"
+            onPointerEnter={() => setPaused(true)}
+            onPointerLeave={() => setPaused(false)}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
+            <div className="av-slides">
+              {reviews.map((review, i) => {
+                const active = i === index;
+                return (
+                  <figure
+                    key={review.id}
+                    className={`av-slide flex flex-col items-center${active ? " is-active" : ""}`}
+                    aria-hidden={!active}
+                  >
+                    <div className="av-slide-stars flex" aria-hidden="true">
+                      {[...Array(5)].map((_, s) => (
+                        <Star key={s} className="size-3.5" fill="currentColor" stroke="none" />
+                      ))}
+                    </div>
+                    <blockquote className="av-quote mt-3">
+                      <p>“{review.text}”</p>
+                    </blockquote>
+                    <figcaption className="av-author mt-4">
+                      — {review.author}, Google
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+
+            {count > 1 && (
+              <div className="av-dots mt-6 flex items-center justify-center gap-2">
+                {reviews.map((review, i) => (
+                  <button
+                    key={review.id}
+                    type="button"
+                    onClick={() => setIndex(i)}
+                    aria-label={isPt ? `Avaliação ${i + 1} de ${count}` : `Review ${i + 1} of ${count}`}
+                    aria-current={i === index ? "true" : undefined}
+                    className={`av-dot${i === index ? " is-active" : ""}`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="av-links mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             <a
               href={maps.readReviews}
               target="_blank"
               rel="noopener noreferrer"
-              className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-4 py-3 text-xs font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
+              className="av-link inline-flex items-center gap-1.5"
             >
               {isPt ? "Ler avaliações" : "Read reviews"}
-              <ExternalLink className="size-4" />
+              <ExternalLink className="size-3.5" />
             </a>
             <a
               href={maps.writeReview}
               target="_blank"
               rel="noopener noreferrer"
-              className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-brand-yellow px-4 py-3 text-xs font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
+              className="av-link inline-flex items-center gap-1.5"
             >
               {isPt ? "Deixar uma avaliação" : "Leave a review"}
-              <ExternalLink className="size-4" />
+              <ExternalLink className="size-3.5" />
             </a>
           </div>
         </div>
-      </div>
-
-      <div className="absolute inset-x-0 bottom-0 hidden sm:block">
-        <CheckeredRibbon height="h-3" />
       </div>
     </section>
   );

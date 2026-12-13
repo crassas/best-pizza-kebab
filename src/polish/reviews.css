@@ -1,0 +1,175 @@
+/* polish: reviews (owned by one agent) */
+
+/* Section: transparent over the sky video, soft fade at the bottom instead of a hard edge. */
+#avaliacoes.av-section {
+  background: none !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  isolation: isolate;
+}
+#avaliacoes.av-section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(96px, 22vw, 160px);
+  background: linear-gradient(to bottom, transparent, rgba(34, 32, 30, 0.6) 60%, rgba(34, 32, 30, 0.95));
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Title: cream, with a soft shadow so it reads on the video. */
+#avaliacoes .av-title {
+  color: #F3E8D2 !important;
+  font-family: var(--font-display) !important;
+  text-transform: uppercase !important;
+  text-shadow: 0 1px 8px rgba(14, 11, 9, 0.55);
+}
+
+/* Chiseled plate for the 4.9 / 5.0 rating. */
+#avaliacoes .av-plate {
+  background:
+    repeating-linear-gradient(-28deg, transparent 0 12px, rgba(60, 30, 5, 0.14) 12px 14px, transparent 14px 22px),
+    radial-gradient(120% 140% at 30% 0%, #F6D58A, #E3A833 55%, #C9871F) !important;
+  border: 1px solid rgba(90, 48, 8, 0.45) !important;
+  border-radius: 1.1rem !important;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 240, 200, 0.55),
+    inset 0 -3px 6px rgba(60, 30, 5, 0.32),
+    0 10px 24px -8px rgba(0, 0, 0, 0.55) !important;
+  color: rgba(48, 26, 4, 0.86) !important;
+  text-shadow: 0 1px 0 rgba(255, 240, 205, 0.75), 0 -1px 0 rgba(30, 14, 0, 0.5) !important;
+}
+#avaliacoes .av-stars {
+  color: rgba(48, 26, 4, 0.86);
+}
+#avaliacoes .av-stars svg,
+#avaliacoes .av-slide-stars svg {
+  fill: currentColor !important;
+  stroke: none !important;
+}
+#avaliacoes .av-score {
+  color: rgba(48, 26, 4, 0.86) !important;
+}
+#avaliacoes .av-caption {
+  display: block;
+  color: rgba(48, 26, 4, 0.86) !important;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* Glass card for the review carousel. */
+#avaliacoes .av-card {
+  background: linear-gradient(180deg, rgba(30, 27, 24, 0.16), rgba(30, 27, 24, 0.3)) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(1.35) !important;
+  backdrop-filter: blur(12px) saturate(1.35) !important;
+  border: 1px solid rgba(255, 244, 226, 0.16) !important;
+  border-radius: 1.25rem !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 22px 44px -22px rgba(0, 0, 0, 0.65) !important;
+  color: #F3E8D2 !important;
+  text-shadow: 0 1px 8px rgba(14, 11, 9, 0.55);
+}
+
+/* Slides share one grid cell so the card height never jumps. */
+#avaliacoes .av-slides {
+  display: grid;
+}
+#avaliacoes .av-slides > * {
+  grid-area: 1 / 1;
+}
+#avaliacoes .av-slide {
+  opacity: 0;
+  filter: blur(6px);
+  transform: translateY(6px);
+  pointer-events: none;
+  transition:
+    opacity 700ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 700ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 700ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+#avaliacoes .av-slide.is-active {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  pointer-events: auto;
+}
+#avaliacoes .av-slide-stars {
+  color: #E3A833;
+  gap: 2px;
+}
+#avaliacoes .av-quote {
+  margin-left: 0;
+  margin-right: 0;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif !important;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #F3E8D2 !important;
+}
+#avaliacoes .av-quote p {
+  margin: 0;
+}
+#avaliacoes .av-author {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #EAD9B5 !important;
+}
+
+/* Dots: 6px, active one is a mustard pill. */
+#avaliacoes .av-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  padding: 0;
+  border: 0;
+  background: rgba(243, 232, 210, 0.4);
+  cursor: pointer;
+  transition: width 300ms cubic-bezier(0.23, 1, 0.32, 1), background-color 300ms;
+  box-shadow: none !important;
+}
+#avaliacoes .av-dot.is-active {
+  width: 18px;
+  background: #E3A833;
+}
+#avaliacoes .av-dot:focus-visible {
+  outline: 2px solid #E3A833;
+  outline-offset: 3px;
+}
+
+/* Secondary actions: mustard links, centred under the heading block. */
+#avaliacoes .av-link {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.25rem 0 !important;
+  min-height: 0 !important;
+  color: #E3A833 !important;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(227, 168, 51, 0.45);
+  text-underline-offset: 5px;
+  transition: color 150ms ease;
+}
+#avaliacoes .av-link:hover,
+#avaliacoes .av-link:focus-visible {
+  color: #F3E8D2 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #avaliacoes .av-slide,
+  #avaliacoes .av-dot {
+    transition-duration: 1ms !important;
+    filter: none;
+  }
+}
+#avaliacoes::after{display:none!important;content:none!important}
+#avaliacoes a{color:#F6D58A!important;text-shadow:0 1px 3px rgba(14,11,9,.85),0 0 14px rgba(14,11,9,.6)!important}

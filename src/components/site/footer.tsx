@@ -48,13 +48,13 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t-4 border-black bg-brand-black text-cream pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-8 [content-visibility:auto] [contain-intrinsic-size:900px]">
+    <footer className="site-footer text-cream pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-8 [content-visibility:auto] [contain-intrinsic-size:900px]">
       <MarqueeBanner variant="yellow" speed="reverse" />
       <CheckeredRibbon height="h-1.5 sm:h-3" />
 
       <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 sm:pt-12">
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="relative overflow-hidden rounded-2xl border border-line bg-surface-card p-5 sm:p-7 shadow-fastfood lg:col-span-5">
+          <section className="footer-card relative overflow-hidden p-5 sm:p-7 lg:col-span-5">
             <div className="relative">
               <Wordmark compact />
               <p className="mt-5 max-w-md font-display text-3xl sm:text-4xl uppercase leading-none text-white">
@@ -71,24 +71,22 @@ export function Footer() {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-black bg-brand-yellow px-3 py-1 text-[10px] font-black uppercase tracking-wider text-cream">
+                <span className="footer-selo">
                   <ShieldCheck className="size-3.5" />
                   {isPt ? "Opções Halal" : "Halal Options"}
                 </span>
-                <span className="rounded-full border-2 border-black bg-white px-3 py-1 text-[10px] font-black uppercase tracking-wider text-cream">
-                  4.9 Google Reviews
-                </span>
+                <span className="footer-selo">{lang === "pt" ? "4,9 no Google" : "4.9 on Google"}</span>
               </div>
             </div>
           </section>
 
-          <section className="rounded-xl border-4 border-black bg-surface-card p-5 sm:p-6 shadow-fastfood lg:col-span-7">
+          <section className="footer-card p-5 sm:p-6 lg:col-span-7">
             <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <p className="text-[11px] font-black uppercase tracking-[0.18em] text-brand-yellow">
+                <h2 className="footer-heading font-display">
                   {isPt ? "NAVEGAÇÃO" : "NAVIGATION"}
-                </p>
-                <nav className="mt-3 grid gap-2" aria-label={isPt ? "Navegação do rodapé" : "Footer navigation"}>
+                </h2>
+                <nav className="footer-nav mt-3" aria-label={isPt ? "Navegação do rodapé" : "Footer navigation"}>
                   {[
                     { id: "menu", label: t(copy.navMenu) },
                     { id: "destaques", label: isPt ? "Mais pedidos" : "Top sellers" },
@@ -100,27 +98,27 @@ export function Footer() {
                       key={item.id}
                       href={`#${item.id}`}
                       onClick={(e) => handleAnchor(e, item.id)}
-                      className="group flex items-center justify-between rounded-md border-2 border-line bg-black/20 px-3.5 py-2.5 text-sm font-bold text-cream/75 transition-colors hover:border-brand-yellow hover:text-white"
+                      className="footer-navlink group"
                     >
                       <span>{item.label}</span>
-                      <ArrowRight className="size-4 text-brand-red transition-transform group-hover:translate-x-1" />
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </a>
                   ))}
                 </nav>
               </div>
 
               <div>
-                <p className="text-[11px] font-black uppercase tracking-[0.18em] text-brand-yellow">
+                <h2 className="footer-heading font-display">
                   {isPt ? "CONTACTO & ENTREGAS" : "CONTACT & DELIVERY"}
-                </p>
+                </h2>
 
-                <div className="mt-3 space-y-2.5">
-                  <div className="flex items-start gap-3 rounded-md border-2 border-line bg-black/20 px-3.5 py-3">
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-red text-white">
+                <div className="mt-3">
+                  <div className="footer-row flex items-start gap-3">
+                    <span className="footer-iconbox">
                       <MapPin className="size-4" />
                     </span>
                     <span className="min-w-0">
-                      <span className="block text-[10px] font-black uppercase tracking-wider text-brand-yellow">
+                      <span className="footer-label block text-[10px] font-bold uppercase tracking-wider">
                         {isPt ? "Morada" : "Address"}
                       </span>
                       <span className="mt-0.5 block text-sm font-semibold leading-snug text-white">
@@ -129,15 +127,12 @@ export function Footer() {
                     </span>
                   </div>
 
-                  <a
-                    href={`tel:${phoneTel}`}
-                    className="flex items-center gap-3 rounded-md border-2 border-line bg-black/20 px-3.5 py-3 transition-colors hover:border-brand-yellow"
-                  >
-                    <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-brand-yellow text-black">
+                  <a href={`tel:${phoneTel}`} className="footer-row flex items-center gap-3">
+                    <span className="footer-iconbox">
                       <Phone className="size-4" />
                     </span>
                     <span>
-                      <span className="block text-[10px] font-black uppercase tracking-wider text-cream/55">
+                      <span className="footer-label block text-[10px] font-bold uppercase tracking-wider">
                         {isPt ? "Telefone" : "Phone"}
                       </span>
                       <span className="font-display text-xl tracking-wide text-white">{phoneDisplay}</span>
@@ -150,7 +145,7 @@ export function Footer() {
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex min-h-10 w-full items-center justify-center gap-1.5 rounded-md border-2 border-black bg-bolt px-3 py-2 text-[10px] font-black uppercase tracking-wider text-black shadow-xs"
+                    className="footer-pill footer-wa"
                   >
                     <WhatsAppIcon size="xs" />
                     WhatsApp
@@ -158,13 +153,13 @@ export function Footer() {
                 </div>
 
                 {!settings.isOnlineOrderingPaused && (links.bolt || links.uber) && (
-                  <div className="mt-2 grid grid-cols-2 gap-2">
+                  <div className="footer-pills mt-2">
                     {links.bolt && (
                       <a
                         href={links.bolt}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex min-h-10 items-center justify-center gap-1.5 rounded-md border-2 border-black bg-bolt/90 px-3 py-2 text-[10px] font-black uppercase tracking-wider text-black shadow-xs"
+                        className="footer-pill footer-bolt"
                       >
                         Bolt Food
                         <ExternalLink className="size-3" />
@@ -175,7 +170,7 @@ export function Footer() {
                         href={links.uber}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex min-h-10 items-center justify-center gap-1.5 rounded-md border-2 border-black bg-black px-3 py-2 text-[10px] font-black uppercase tracking-wider text-white shadow-xs"
+                        className="footer-pill footer-uber"
                       >
                         Uber Eats
                         <ExternalLink className="size-3" />
@@ -188,7 +183,7 @@ export function Footer() {
           </section>
         </div>
 
-        <div className="mt-7 flex flex-col gap-3 border-t-2 border-line pt-5 text-[11px] text-cream/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="footer-legal mt-7 flex flex-col gap-3 pt-5 text-[11px] sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {currentYear} {restaurant.name}. {isPt ? "Todos os direitos reservados." : "All rights reserved."}
           </p>
@@ -199,7 +194,7 @@ export function Footer() {
             <button type="button" onClick={changeAnalytics} aria-pressed={analyticsAllowed} className="underline underline-offset-4 hover:text-brand-yellow">{isPt ? `Estatísticas: ${analyticsAllowed ? "ativas" : "desativadas"}` : `Analytics: ${analyticsAllowed ? "on" : "off"}`}</button>
             <Link
               to="/manage"
-              className="inline-flex items-center gap-1 text-cream/35 transition-colors hover:text-brand-yellow"
+              className="footer-owner inline-flex items-center gap-1 transition-colors hover:text-brand-yellow"
               title="Acesso Reservado ao Proprietário"
             >
               <Lock className="size-3" />

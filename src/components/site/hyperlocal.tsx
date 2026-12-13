@@ -16,86 +16,60 @@ export function Hyperlocal() {
     >
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
         <div className="grid gap-7 lg:grid-cols-[0.82fr_1.18fr]">
-          <div>
-            <span className="badge-stamp bg-brand-yellow px-3 py-1 text-[11px] text-black">
-              <Search className="mr-1 size-3.5" />
-              {isPt ? "SÃO ROQUE · CAMPANHÃ" : "SÃO ROQUE · CAMPANHÃ"}
-            </span>
-
-            <h2
-              id="zona-title"
-              className="mt-4 font-display text-4xl uppercase leading-[0.94] tracking-tight sm:text-5xl"
-            >
+          <div className="zona-glass zona-intro">
+            <h2 id="zona-title" className="font-display text-4xl uppercase leading-[0.94] tracking-tight sm:text-5xl">
               {isPt ? "Kebab e pizza mesmo na tua zona." : "Kebab and pizza right in your area."}
             </h2>
 
-            <p className="mt-4 max-w-xl text-sm font-semibold leading-relaxed text-ink/75 sm:text-base">
+            <p className="mt-4 max-w-xl text-sm font-semibold leading-relaxed sm:text-base">
               {isPt
                 ? "Estamos na Rua de São Roque da Lameira 2346. Para quem pesquisa perto de São Roque, Cartes, Falcão, Cerco ou Corujeira, esta é a referência local do Best Kebab & Pizza em Campanhã."
                 : "We are at Rua de São Roque da Lameira 2346. For anyone searching around São Roque, Cartes, Falcão, Cerco or Corujeira, this is the local Best Kebab & Pizza reference in Campanhã."}
             </p>
 
-            <div className="mt-5 flex flex-wrap gap-2" aria-label={isPt ? "Zonas próximas" : "Nearby areas"}>
+            <div className="zona-chips mt-5" aria-label={isPt ? "Zonas próximas" : "Nearby areas"}>
               {localAreas.map((area) => (
-                <span
-                  key={area}
-                  className="rounded-full border-2 border-black bg-white px-3 py-1.5 text-[11px] font-black uppercase tracking-wide shadow-[2px_2px_0_#000]"
-                >
+                <span key={area} className="zona-chip">
                   {area}
                 </span>
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="zona-links mt-5">
               <a
                 href={maps.directions}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("directions_click", { from: "hyperlocal" })}
-                className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-brand-red px-5 py-3 text-sm font-black uppercase tracking-wider text-white shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
+                className="as-link zona-link"
               >
                 <Navigation className="size-4" />
                 {isPt ? "Traçar rota até São Roque" : "Get directions to São Roque"}
               </a>
-              <a
-                href="/kebab-porto/"
-                className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-5 py-3 text-sm font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
-              >
-                <Search className="size-4 text-brand-red" />
+              <a href="/kebab-porto/" className="as-link zona-link">
+                <Search className="size-4" />
                 {isPt ? "Kebab no Porto: guia" : "Kebab in Porto: guide"}
               </a>
-              <a
-                href="/pizza-campanha/"
-                className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-brand-yellow px-5 py-3 text-sm font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
-              >
-                <Search className="size-4 text-brand-red" />
+              <a href="/pizza-campanha/" className="as-link zona-link">
+                <Search className="size-4" />
                 {isPt ? "Pizza em Campanhã" : "Pizza in Campanhã"}
               </a>
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
-            {nearbyLocalAnchors.map((anchor, index) => (
-              <article
-                key={anchor.name}
-                className="rounded-xl border-3 border-black bg-white p-4 shadow-[4px_4px_0_#000]"
-              >
-                <div className="flex items-start gap-3">
-                  <div>
-                    <h3 className="font-display text-2xl uppercase leading-none">{anchor.name}</h3>
-                    <p className="mt-2 text-sm font-medium leading-relaxed text-ink/70">
-                      {anchor.detail[lang]}
-                    </p>
-                  </div>
-                </div>
+            {nearbyLocalAnchors.map((anchor) => (
+              <article key={anchor.name} className="zona-glass zona-place">
+                <h3 className="font-display text-2xl uppercase leading-none">{anchor.name}</h3>
+                <p className="mt-2 text-sm font-medium leading-relaxed">{anchor.detail[lang]}</p>
               </article>
             ))}
           </div>
         </div>
 
-        <div className="mt-9 border-t-3 border-black pt-7">
-          <div className="mb-4 flex items-center gap-2">
-            <MapPin className="size-5 text-brand-red" />
+        <div className="zona-faq mt-9">
+          <div className="zona-glass zona-faq-head mb-4">
+            <MapPin className="size-5" />
             <h2 className="font-display text-3xl uppercase">
               {isPt ? "Respostas rápidas sobre a zona" : "Quick local answers"}
             </h2>
@@ -103,9 +77,9 @@ export function Hyperlocal() {
 
           <div className="grid gap-3 md:grid-cols-2">
             {localFaq.map((item) => (
-              <article key={item.question.pt} className="rounded-xl border-2 border-line-cream bg-white p-4">
+              <article key={item.question.pt} className="zona-glass zona-faq-card">
                 <h3 className="text-sm font-black leading-snug">{item.question[lang]}</h3>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-ink/70">{item.answer[lang]}</p>
+                <p className="mt-2 text-sm font-medium leading-relaxed">{item.answer[lang]}</p>
               </article>
             ))}
           </div>
