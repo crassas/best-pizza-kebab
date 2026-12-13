@@ -165,3 +165,37 @@ main :is(a,button).bg-white:not(.rounded-full) svg{color:#E3A833!important}
              linear-gradient(to right,rgba(34,32,30,.42),transparent 55%)}
 #topo :is(h1,p,blockquote,figcaption){text-shadow:0 2px 14px rgba(20,16,12,.55),0 1px 2px rgba(20,16,12,.45)}
 @media (min-width:768px){.menu-strip{display:none!important}}
+
+/* ===== Profundidade com o céu (13/12/2026) =====
+   far  = céu e durum, ligeiramente desfocados (ficam lá atrás)
+   mid  = cartões de vidro: o céu vê-se através deles, desfocado
+   close = texto, preços e botões, nítidos e com sombra própria */
+.durum-canvas{filter:blur(1.4px) brightness(.94) saturate(.95)}
+.durum-film{transform:translate3d(0,calc(var(--far-y,0px) * .35 + var(--float,0px) * .4),0) scale(1.03)}
+main :is(.bg-surface-card,.bg-surface,.bg-raised,.bg-brand-black):is(div,article,section,aside,li,figure):not(section[id]),
+main [id^="dish-"],main .fastfood-card,main .voucher-ticket,footer :is(.bg-surface-card,.bg-surface){
+  background:rgba(28,25,22,.46)!important;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);
+  border:1px solid rgba(255,240,215,.13)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 44px -22px rgba(0,0,0,.65)!important}
+/* a zona creme passa a vidro claro, sem tapar o céu */
+.zona-fusao{background:linear-gradient(to bottom,transparent 0,rgba(234,217,181,.18) 140px,rgba(234,217,181,.18) calc(100% - 140px),transparent)!important;color:#F3E8D2}
+.zona-fusao :is(.bg-white,.bg-cream){background:rgba(255,248,236,.16)!important;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,244,226,.22)!important;color:#F7EEDC!important;box-shadow:0 18px 36px -20px rgba(0,0,0,.55)!important}
+.zona-fusao :is(.text-ink,.text-ink\/70,.text-ink\/80,.text-black){color:#F3E8D2!important}
+.zona-fusao :is(h2,h3,p){text-shadow:0 1px 10px rgba(20,16,12,.45)}
+
+/* Telemóvel: botões mais compactos, para respirar com a faixa do nome */
+@media (max-width:639px){
+  #topo a[href="#menu-quick"]{padding-top:.72rem!important;padding-bottom:.72rem!important;font-size:.98rem!important}
+  #topo .tex-brasa{padding-top:.5rem!important;padding-bottom:.5rem!important}
+  #topo .tex-brasa b{font-size:1.05rem!important}
+  [id^="dish-"] :is(button,.badge-stamp){padding:.42rem .75rem!important;font-size:.72rem!important;min-height:0!important}
+  [id^="dish-"] .badge-stamp .price{font-size:1.05rem}
+  #menu-categories :is(button,a){height:2.25rem!important;padding-inline:.85rem!important;font-size:.7rem!important}
+  #menu :is(.h-12,input[type="search"]){height:2.6rem!important}
+  main :is(a,button).min-h-12{min-height:2.6rem!important}
+  .menu-strip{height:46px;gap:10px}
+  .menu-strip img{width:28px;height:28px}
+  .menu-strip .ms-t{font-size:1.1rem}
+  .menu-strip .ms-by{font-size:.74rem}
+  .action-calha ul>li>:is(a,button){min-height:46px;gap:2px}
+}
