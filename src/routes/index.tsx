@@ -12,6 +12,7 @@ import { Hyperlocal } from "@/components/site/hyperlocal";
 import { JsonLd } from "@/components/site/json-ld";
 import { Location } from "@/components/site/location";
 import { MenuSection } from "@/components/site/menu-section";
+import { MenuStrip } from "@/components/site/menu-strip";
 import { OrderDrawer } from "@/components/site/order-drawer";
 import { ScrollProgress } from "@/components/site/scroll-progress";
 import { trackEvent } from "@/lib/analytics";
@@ -41,6 +42,7 @@ function Home() {
       </a>
       <ScrollProgress />
       <Header />
+      <MenuStrip />
       <main className="pb-16 md:pb-0 bg-brand-black">
         <Hero /><FamilyAds /><MenuSection /><BoltNotice /><Featured /><Location /><Hyperlocal /><FiveGuysWall />
       </main>

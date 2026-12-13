@@ -103,3 +103,31 @@ main :is(a,button).bg-white:not(.rounded-full) svg{color:#E3A833!important}
 [id^="dish-"] :has(> img){background:radial-gradient(70% 70% at 50% 45%,#4A3F33 0%,#2A2520 70%,#1F1C19 100%)!important;border:0!important;border-radius:1.1rem!important}
 #menu section,#menu{background-image:radial-gradient(90% 30% at 50% 0%,rgba(210,149,68,.12),transparent 70%)}
 #family-menus{background-image:radial-gradient(90% 35% at 20% 10%,rgba(201,106,66,.14),transparent 70%)}
+
+/* ===== Fotos cinemáticas (13/12/2026) =====
+   A foto ocupa o cartão de ponta a ponta e dissolve-se no balcão por baixo: nada de prato perdido no vazio.
+   Ao entrar no ecrã, a comida aproxima-se (sai da cena) e assenta; sem JavaScript, só o scroll a conduzir. */
+[id^="dish-"]{overflow:hidden}
+.cine-photo{position:relative;isolation:isolate;border-radius:0!important;background:#2A2622!important;
+  -webkit-mask-image:linear-gradient(to bottom,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,rgba(0,0,0,.55) 82%,transparent 100%)}
+.cine-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 38%,transparent 55%,rgba(20,16,12,.45) 100%),linear-gradient(to top,rgba(227,168,51,.08),transparent 40%)}
+.cine-photo img{transform-origin:50% 60%}
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .cine-photo img,#destaques img,#family-menus img,#menu-quick img{
+      animation:sai-da-cena linear both;animation-timeline:view();animation-range:entry 0% cover 45%}
+  }
+}
+@keyframes sai-da-cena{from{transform:scale(1.16) translateY(16px);filter:brightness(.78) saturate(1.05)}to{transform:scale(1.02) translateY(0);filter:brightness(1) saturate(1.15)}}
+/* Faixa do nome no menu (telemóvel), igual à da carta do Frágil, nas cores da casa. */
+.menu-strip{position:fixed;left:0;right:0;z-index:39;display:flex;align-items:center;gap:12px;height:54px;padding:0 16px;
+  background:rgba(234,217,181,.97);color:#22201E;border-bottom:1px solid rgba(34,32,30,.14);box-shadow:0 10px 20px -14px rgba(0,0,0,.55);
+  transform:translateY(-110%);opacity:0;pointer-events:none;transition:transform 300ms cubic-bezier(.23,1,.32,1),opacity 300ms cubic-bezier(.23,1,.32,1)}
+.menu-strip.on{transform:none;opacity:1}
+.menu-strip img{width:34px;height:34px;object-fit:contain}
+.menu-strip .ms-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.menu-strip .ms-t{font:400 1.3rem/1 var(--font-display);text-transform:uppercase;letter-spacing:.02em;text-shadow:0 1px 0 rgba(255,250,236,.8)}
+.menu-strip .ms-by{font:500 .8rem/1.1 var(--font-sans);opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (prefers-reduced-motion:reduce){.menu-strip{transition:none}}
+@media (max-width:767px){#menu [id],#menu-quick{scroll-margin-top:130px!important}}
