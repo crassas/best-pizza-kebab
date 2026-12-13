@@ -249,7 +249,7 @@ export function FamilyAds() {
                     <button
                       type="button"
                       onClick={() => goMenu("family_billboard")}
-                      className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-6 py-3 text-sm font-black uppercase tracking-wider text-black shadow-fastfood transition-transform hover:-translate-y-0.5"
+                      className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-6 py-3 text-sm font-black uppercase tracking-wider text-black shadow-fastfood transition-transform hover:-translate-y-0.5"
                     >
                       <UtensilsCrossed className="size-4 text-brand-red" />
                       {current.cta}

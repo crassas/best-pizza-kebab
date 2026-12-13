@@ -163,7 +163,7 @@ export function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("bolt_food_click", { from: "hero_cta" })}
-                      className="tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-bolt"
+                      className="as-link tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-bolt"
                     >
                       <span>
                         <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Bolt Food</b>
@@ -178,7 +178,7 @@ export function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("uber_eats_click", { from: "hero_cta" })}
-                      className="tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-uber"
+                      className="as-link tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-uber"
                     >
                       <span>
                         <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Uber Eats</b>

@@ -37,7 +37,7 @@ export function BoltNotice() {
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3 w-full md:w-auto shrink-0">
               <a href={boltFood.storeUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("bolt_food_click", { from: "promo_banner" })} className="tex-bolt flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-black uppercase tracking-wider cursor-pointer"><span>{isPt ? "Pedir com -30% Desconto" : "Order with -30% Off"}</span><ExternalLink className="size-4" /></a>
-              <a href={uberEats.storeUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("uber_eats_click", { from: "promo_banner" })} className="flex items-center gap-2 rounded-md border-3 border-black bg-surface hover:bg-raised px-5 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-fastfood active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer border-uber/60"><span className="size-2.5 rounded-full bg-uber" /><span>Uber Eats</span><ExternalLink className="size-3.5 text-muted" /></a>
+              <a href={uberEats.storeUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("uber_eats_click", { from: "promo_banner" })} className="as-link flex items-center gap-2 rounded-md border-3 border-black bg-surface hover:bg-raised px-5 py-3.5 text-xs sm:text-sm font-black uppercase tracking-wider text-white shadow-fastfood active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer border-uber/60"><span className="size-2.5 rounded-full bg-uber" /><span>Uber Eats</span><ExternalLink className="size-3.5 text-muted" /></a>
             </div>
           </div>
         </div>

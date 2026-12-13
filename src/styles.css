@@ -274,3 +274,40 @@ main :is(a,button):is(.bg-brand-red,.bg-brand-yellow,.bg-white,.tex-brasa,.bg-su
 .casa-card img{border-radius:1.05rem;display:block}
 .casa-card figcaption{position:absolute;left:1rem;bottom:1rem;padding:.3rem .7rem;border-radius:999px;font:600 .72rem/1 var(--font-sans);letter-spacing:.04em;
   color:#22201E;background:radial-gradient(130% 100% at 50% 0%,#FBF0D8,#EAD9B5 60%,#CDB58A);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 14px -6px rgba(0,0,0,.5);text-shadow:0 1px 0 rgba(255,250,236,.8)}
+
+/* ===== Menos botões: tudo o que não leva ao saco ou ao WhatsApp passa a link (13/12, 15h10) ===== */
+main a.as-link,main button.as-link,main :is(a,button).as-link:is(.bg-white,.bg-brand-red,.bg-brand-yellow,.bg-surface,.tex-brasa){
+  background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:.35rem 0!important;min-height:0!important;height:auto!important;width:auto!important;
+  color:#E3A833!important;text-shadow:0 1px 8px rgba(14,11,9,.55)!important;justify-content:flex-start!important;
+  text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;text-decoration-color:rgba(227,168,51,.45)}
+main .as-link svg{color:currentColor!important;filter:none!important}
+@media (hover:hover) and (pointer:fine){main .as-link:hover{text-decoration-color:#E3A833}}
+main .as-link:active{transform:none}
+/* topo: Bolt e Uber numa linha de links, por baixo do botão principal */
+#topo .as-link.tex-brasa{padding:.2rem 0!important;gap:.5rem}
+#topo .as-link.tex-brasa b{font:600 .85rem/1.2 var(--font-sans)!important;text-transform:none!important;letter-spacing:.01em!important;color:#F3E8D2!important}
+#topo .as-link.tex-brasa small{margin-top:0!important;font-size:.72rem!important}
+#topo .as-link.tex-brasa svg{width:1rem;height:1rem}
+.zona-fusao .as-link{color:#F6D58A!important}
+
+/* Idiomas: só PT | EN, sem caixa */
+.lang-switch .lang-opt{color:rgba(243,232,210,.5);background:none;border:0;letter-spacing:.08em;transition:color 150ms var(--ease-out)}
+.lang-switch .lang-opt.is-on{color:#E3A833}
+.lang-switch .lang-opt+ .lang-opt::before{content:"";position:absolute;left:-1px;top:28%;bottom:28%;width:1px;background:rgba(243,232,210,.3)}
+
+/* Texto gravado a cinzel: o fundo da letra mais escuro que a superfície, luz a bater por baixo e sombra no rebordo de cima */
+:is(button,a):is(.bg-brand-red,.bg-brand-yellow):not(.badge-stamp):not(.as-link),.badge-stamp:is(.bg-brand-red,.bg-brand-yellow),.tex-macio,.tex-bolt{
+  color:rgba(48,26,4,.86)!important;
+  text-shadow:0 1px 0 rgba(255,240,205,.75),0 -1px 0 rgba(30,14,0,.5),0 0 1px rgba(30,14,0,.25)!important}
+#family-menus .badge-stamp:is(.bg-brand-red,.bg-brand-yellow){color:rgba(40,20,2,.88)!important}
+:is(button,a):is(.bg-brand-red,.bg-brand-yellow):not(.badge-stamp):not(.as-link) svg,.tex-macio svg{color:rgba(48,26,4,.86)!important;filter:drop-shadow(0 1px 0 rgba(255,240,205,.75)) drop-shadow(0 -1px 0 rgba(30,14,0,.45))!important}
+.tex-bolt{color:rgba(4,40,22,.88)!important;text-shadow:0 1px 0 rgba(220,255,236,.65),0 -1px 0 rgba(0,30,14,.5)!important}
+.tex-brasa:not(.as-link),.action-calha ul>li>:is(a,button):not(.tex-macio),#menu :is(button,a):is(.bg-surface,.bg-surface-card):not(.group):not(.as-link){
+  color:rgba(234,217,181,.82)!important;text-shadow:0 -1px 0 rgba(0,0,0,.85),0 1px 0 rgba(255,244,226,.14)!important}
+#topo .as-link.tex-brasa{text-decoration:none!important}
+#topo .as-link.tex-brasa small{color:rgba(243,232,210,.85)!important}
+#topo .as-link.tex-brasa b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:rgba(243,232,210,.4)}
+#topo .as-link.tex-brasa svg{color:#F3E8D2!important}
+.zona-fusao .as-link{color:#FFF4DC!important;text-shadow:0 1px 3px rgba(14,11,9,.85),0 0 14px rgba(14,11,9,.6)!important;text-decoration-color:rgba(255,244,220,.55)}
+.zona-fusao p,.zona-fusao li{color:#F3E8D2!important}
+.bg-diner-dots{display:none!important}

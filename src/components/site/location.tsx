@@ -73,7 +73,7 @@ export function Location() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackEvent("directions_click", { from: "post_order_single_cta" })}
-                className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-5 py-3 text-sm font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5 sm:w-auto"
+                className="as-link mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-5 py-3 text-sm font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5 sm:w-auto"
               >
                 <Navigation className="size-4 text-brand-red" />
                 {isPt ? "Ver caminho no Google Maps" : "Open route in Google Maps"}

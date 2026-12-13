@@ -54,7 +54,7 @@ export function FiveGuysWall() {
               href={maps.readReviews}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-4 py-3 text-xs font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
+              className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-white px-4 py-3 text-xs font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
             >
               {isPt ? "Ler avaliações" : "Read reviews"}
               <ExternalLink className="size-4" />
@@ -63,7 +63,7 @@ export function FiveGuysWall() {
               href={maps.writeReview}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-brand-yellow px-4 py-3 text-xs font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
+              className="as-link inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-3 border-black bg-brand-yellow px-4 py-3 text-xs font-black uppercase tracking-wider text-black shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5"
             >
               {isPt ? "Deixar uma avaliação" : "Leave a review"}
               <ExternalLink className="size-4" />

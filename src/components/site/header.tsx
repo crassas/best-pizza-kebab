@@ -40,10 +40,10 @@ export function Header() {
           <a href="#avaliacoes" onClick={(e) => handleNav(e, "avaliacoes")} className="rounded px-3 py-1.5 text-cream hover:text-brand-yellow hover:bg-surface transition-colors cursor-pointer">{t(copy.navReviews)}</a>
         </nav>
         <div className="flex items-center gap-2 sm:gap-3">
-          <div className="relative flex rounded border-2 border-black bg-surface p-0.5 shadow-xs" role="group" aria-label={t(copy.langSwitch)}>
+          <div className="lang-switch relative flex items-center" role="group" aria-label={t(copy.langSwitch)}>
             {(["pt", "en"] as const).map((code) => {
               const isActive = lang === code;
-              return <button key={code} type="button" onClick={() => setLang(code)} className={cn("relative z-10 h-7 min-w-8 rounded-xs px-2 text-xs font-black uppercase transition-colors cursor-pointer", isActive ? "text-black" : "text-muted hover:text-white")} aria-pressed={isActive}>{isActive && <motion.span layoutId="activeLang" className="absolute inset-0 -z-10 rounded-xs bg-brand-yellow" transition={{ type: "spring", stiffness: 500, damping: 35 }} />}{code.toUpperCase()}</button>;
+              return <button key={code} type="button" onClick={() => setLang(code)} className={cn("lang-opt relative h-7 min-w-8 px-1.5 text-xs font-black uppercase cursor-pointer", isActive ? "is-on" : "")} aria-pressed={isActive}>{code.toUpperCase()}</button>;
             })}
           </div>
           <a href={`tel:${links.phoneTel || restaurant.phoneTel}`} onClick={() => trackEvent("phone_click", { from: "header" })} className="inline-flex items-center gap-1.5 rounded-md border-2 border-black bg-surface hover:bg-raised px-2.5 sm:px-3 py-1.5 text-xs font-black uppercase text-brand-yellow shadow-fastfood transition-transform active:translate-x-0.5 active:translate-y-0.5" aria-label={`${t(copy.ctaCall)} ${links.phoneDisplay || restaurant.phoneDisplay}`}><Phone className="size-3.5 text-brand-yellow" /><span className="hidden sm:inline">{t(copy.ctaCall)}</span></a>
