@@ -1,4 +1,5 @@
 import { Minus, Plus, Send, ShoppingBag, Trash2, X } from "lucide-react";
+import { Price, formatEuro } from "@/components/site/price";
 import { trackEvent } from "@/lib/analytics";
 import { useCartStore } from "@/lib/cart-store";
 import { useI18n } from "@/lib/i18n";
@@ -83,7 +84,7 @@ export function OrderDrawer() {
                         )}
                       </div>
                       {item.sizeName && <div className="text-xs text-muted">{item.sizeName}</div>}
-                      <div className="font-bold text-brand-yellow">{item.price.toFixed(2)}€</div>
+                      <div className="font-bold text-brand-yellow">{formatEuro(item.price)} €</div>
                     </div>
                     <button onClick={() => removeItem(item.id, item.sizeName)} aria-label={isPt ? "Remover" : "Remove"}>
                       <Trash2 className="size-4 text-brand-red" />
@@ -113,7 +114,7 @@ export function OrderDrawer() {
         <div className="border-t-2 border-line p-4 space-y-3">
           <div className="flex justify-between font-display text-2xl">
             <span>Total</span>
-            <span>{total.toFixed(2)}€</span>
+            <Price value={total} />
           </div>
 
           {settings.isOnlineOrderingPaused && (

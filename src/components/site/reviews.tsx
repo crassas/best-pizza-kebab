@@ -1,4 +1,4 @@
-import { Star } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { maps } from "@/lib/restaurant";
 
@@ -60,7 +60,8 @@ export function Reviews() {
               rel="noopener noreferrer"
               className="group mt-6 inline-flex w-fit items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange transition-colors hover:text-orange-hot md:mt-auto"
             >
-              {t({ pt: "Ver todas no Google ↗", en: "View all on Google ↗" })}
+              {t({ pt: "Ver todas no Google", en: "View all on Google" })}
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
           )}
         </div>

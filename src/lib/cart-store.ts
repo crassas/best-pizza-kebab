@@ -24,6 +24,8 @@ export const useCartStore = create<CartStore>((set, get) => ({
   items: [],
   isOpen: false,
   addItem: (newItem) => {
+    // Vibração curta ao adicionar (Android; o iPhone ignora sem erro).
+    if (typeof navigator !== "undefined") navigator.vibrate?.(12);
     set((state) => {
       const existingIndex = state.items.findIndex(
         (i) => i.id === newItem.id && i.sizeName === newItem.sizeName

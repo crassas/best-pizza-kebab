@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Price, formatEuro } from "@/components/site/price";
 import {
   UtensilsCrossed,
   Flame,
@@ -131,7 +132,7 @@ export function Hero() {
                     trackEvent("menu_view", { from: "hero_cta" });
                     scrollToElement("menu-quick", 128);
                   }}
-                  className="flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-4 text-base sm:text-lg font-bold tracking-wide text-white shadow-fastfood hover:bg-brand-red-dark"
+                  className="flex flex-1 sm:flex-initial items-center justify-center gap-2 rounded-full bg-brand-red px-7 py-4 [&>svg]:-translate-y-px text-base sm:text-lg font-bold tracking-wide text-white shadow-fastfood hover:bg-brand-red-dark"
                 >
                   <UtensilsCrossed className="size-5" />
                   {isPt ? "Ver o menu e pedir" : "See the menu and order"}
@@ -162,7 +163,7 @@ export function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("bolt_food_click", { from: "hero_cta" })}
-                      className="flex items-center justify-between gap-2 rounded-md border border-line bg-surface px-4 py-3 transition-colors hover:border-bolt"
+                      className="tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-bolt"
                     >
                       <span>
                         <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Bolt Food</b>
@@ -177,7 +178,7 @@ export function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("uber_eats_click", { from: "hero_cta" })}
-                      className="flex items-center justify-between gap-2 rounded-md border border-line bg-surface px-4 py-3 transition-colors hover:border-uber"
+                      className="tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-uber"
                     >
                       <span>
                         <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Uber Eats</b>
@@ -238,7 +239,7 @@ export function Hero() {
                 </div>
                 <div className="absolute right-3 top-3 rounded-md border-3 border-black bg-brand-red px-3.5 py-1.5 shadow-fastfood">
                   <span className="font-display text-2xl sm:text-3xl font-black text-white">
-                    {price !== null ? `${price.toFixed(2)} €` : "—"}
+                    {price !== null ? <Price value={price} /> : "—"}
                   </span>
                 </div>
               </div>
@@ -261,7 +262,7 @@ export function Hero() {
                     ? isPt
                       ? "Pedidos Pausados"
                       : "Orders Paused"
-                    : `${isPt ? "Adicionar ao Pedido" : "Add to Order"} (${price !== null ? `${price.toFixed(2)} €` : "—"})`}
+                    : `${isPt ? "Adicionar ao Pedido" : "Add to Order"} (${price !== null ? `${formatEuro(price)} €` : "—"})`}
               </button>
               <div className="mt-5 border-t-2 border-line pt-4">
                 <p className="mb-2 text-[11px] font-black uppercase tracking-wider text-muted">

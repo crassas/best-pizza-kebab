@@ -11,7 +11,7 @@ export function Hyperlocal() {
   return (
     <section
       id="zona"
-      className="border-b-4 border-black bg-cream text-ink [content-visibility:auto] [contain-intrinsic-size:760px]"
+      className="zona-fusao text-ink [content-visibility:auto] [contain-intrinsic-size:760px]"
       aria-labelledby="zona-title"
     >
       <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">

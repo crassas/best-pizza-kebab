@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Price } from "@/components/site/price";
 import { ArrowRight, Users, UtensilsCrossed } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useI18n } from "@/lib/i18n";
@@ -243,7 +244,7 @@ export function FamilyAds() {
 
                   <div className="mt-6 flex flex-wrap items-center gap-3">
                     <div className="badge-stamp bg-brand-red px-4 py-2 font-display text-3xl leading-none text-white shadow-fastfood sm:text-4xl">
-                      {current.price}
+                      <Price value={current.price} />
                     </div>
                     <button
                       type="button"
@@ -308,7 +309,7 @@ export function FamilyAds() {
                       </p>
                     </div>
                     <strong className="badge-stamp shrink-0 bg-brand-red px-2.5 py-1 font-display text-2xl leading-none text-white">
-                      {pack.price}
+                      <Price value={pack.price} />
                     </strong>
                   </div>
                 </div>

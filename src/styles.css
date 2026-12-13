@@ -23,3 +23,54 @@
 .voucher-ticket{border:1px solid #3F3A34;box-shadow:0 10px 30px rgb(0 0 0 / .22)}
 [class*="shadow-[4px_4px"],[class*="shadow-[3px_3px"],[class*="shadow-[6px_6px"],[class*="shadow-[5px_5px"],[class*="shadow-[2px_2px"],[class*="shadow-[8px_8px"]{box-shadow:0 8px 24px rgb(0 0 0 / .22)!important}
 main img:not([src*="logo"]){filter:saturate(1.15) contrast(1.03)}
+.price{display:inline-flex;align-items:flex-start;gap:.06em;line-height:1;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.price-num{line-height:1}
+.price-cur{font-family:var(--font-sans);font-weight:700;font-size:.52em;line-height:1;letter-spacing:0;margin-top:var(--price-cur-offset,.015em)}
+.price-pre{align-self:center;margin-right:.3em;font-family:var(--font-sans);font-weight:700;font-size:.42em;letter-spacing:.02em}
+/* Resposta ao toque (regra de Emil Kowalski): o botão cede 3% ao ser pressionado, com ease-out rápido. */
+:is(button,a[class*="rounded"]):not(:disabled){transition-property:color,background-color,border-color,box-shadow,transform;transition-duration:160ms;transition-timing-function:cubic-bezier(.23,1,.32,1)}
+:is(button,a[class*="rounded"]):not(:disabled):active{transform:scale(.97)}
+@media (hover:none){.fastfood-card:hover{transform:none}}
+
+/* ===== Texturas e fundo imersivo (13/12/2026) ===== */
+html{background:#22201E}
+body{background:transparent;position:relative}
+body::before{content:"";position:fixed;inset:-10vh 0;z-index:-2;pointer-events:none;
+  background:radial-gradient(110% 50% at 88% 4%,rgba(227,168,51,.17),transparent 62%),
+             radial-gradient(90% 42% at 0% 52%,rgba(196,96,40,.14),transparent 66%),
+             radial-gradient(100% 45% at 100% 98%,rgba(227,168,51,.09),transparent 60%),#22201E;
+  animation:brasa 9s ease-in-out infinite}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes brasa{50%{opacity:.82;transform:translateY(1.5vh)}}
+main.bg-brand-black,main section.bg-brand-black,main section.bg-surface{background-color:transparent}
+main section{border-top-width:0!important;border-bottom-width:0!important}
+.zona-fusao{background:linear-gradient(to bottom,rgba(234,217,181,0) 0,#EAD9B5 180px,#EAD9B5 calc(100% - 180px),rgba(234,217,181,0) 100%);padding-top:90px;padding-bottom:90px}
+
+/* Pão grelhado: ação principal. Riscas da grelha, brilho de pita tostada, texto gravado. */
+:is(button,a).bg-brand-red:not(.badge-stamp){
+  background:repeating-linear-gradient(-28deg,transparent 0 18px,rgba(110,58,12,.2) 18px 21px,transparent 21px 34px),
+             radial-gradient(120% 140% at 30% 0%,#F6D58A,#E3A833 45%,#C9871F 100%)!important;
+  color:#2A1C0E!important;border:1px solid rgba(90,48,8,.45)!important;
+  box-shadow:inset 0 2px 0 rgba(255,240,200,.55),inset 0 -3px 6px rgba(120,62,10,.35),0 10px 24px -6px rgba(0,0,0,.55)!important;
+  text-shadow:0 1px 0 rgba(255,236,190,.55),0 -1px 0 rgba(90,45,5,.25)}
+:is(button,a).bg-brand-red:not(.badge-stamp) svg{color:#2A1C0E!important;filter:drop-shadow(0 1px 0 rgba(255,236,190,.55))}
+:is(button,a).bg-brand-red:not(.badge-stamp):not(:disabled):active{box-shadow:inset 0 3px 8px rgba(120,62,10,.45),0 3px 8px -2px rgba(0,0,0,.5)!important}
+
+/* Brasa: ações secundárias. Escuro com calor a subir por baixo, texto gravado no escuro. */
+.tex-brasa{background:radial-gradient(140% 160% at 50% 130%,rgba(227,120,40,.42),transparent 60%),#2E2925!important;
+  border:1px solid rgba(231,205,160,.18)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 4px rgba(0,0,0,.45),0 10px 24px -8px rgba(0,0,0,.6)!important;
+  text-shadow:0 -1px 0 rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.05)}
+.tex-brasa:active{box-shadow:inset 0 2px 6px rgba(0,0,0,.55)!important}
+
+/* Almofada macia: o carrinho. Plástico do Frágil na cor almofada. */
+.tex-macio{background:radial-gradient(130% 100% at 50% 0%,#F6E6C4 0%,#E7CDA0 55%,#CFAF78 100%)!important;color:#2A1C0E!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 3px rgba(110,80,40,.3)!important;text-shadow:0 1px 0 rgba(255,246,222,.7)}
+.tex-macio svg{filter:drop-shadow(0 1px 0 rgba(255,246,222,.7))}
+.tex-macio:active{box-shadow:inset 0 2px 5px rgba(110,80,40,.45)!important}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+:is(button,a){-webkit-tap-highlight-color:transparent}
+main :is(a,button).bg-white:not(.rounded-full){background:radial-gradient(140% 160% at 50% 130%,rgba(227,120,40,.42),transparent 60%),#2E2925!important;color:#F3E8D2!important;
+  border:1px solid rgba(231,205,160,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 4px rgba(0,0,0,.45),0 10px 24px -8px rgba(0,0,0,.6)!important;text-shadow:0 -1px 0 rgba(0,0,0,.65)}
+main :is(a,button).bg-white:not(.rounded-full) svg{color:#E3A833!important}
