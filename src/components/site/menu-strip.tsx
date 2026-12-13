@@ -7,6 +7,7 @@ import { useI18n } from "@/lib/i18n";
  * para nunca perder a noção do sítio. Volta a subir quando se regressa ao início.
  */
 const SECTIONS: { id: string; pt: string; en: string }[] = [
+  { id: "casa", pt: "A casa", en: "The place" },
   { id: "family-menus", pt: "Menus family", en: "Family menus" },
   { id: "menu", pt: "O menu", en: "The menu" },
   { id: "encomenda", pt: "Entrega e descontos", en: "Delivery and deals" },

@@ -14,6 +14,7 @@ import { Location } from "@/components/site/location";
 import { MenuSection } from "@/components/site/menu-section";
 import { MenuStrip } from "@/components/site/menu-strip";
 import { DurumFilm } from "@/components/site/durum-film";
+import { ACasa } from "@/components/site/a-casa";
 import { OrderDrawer } from "@/components/site/order-drawer";
 import { ScrollProgress } from "@/components/site/scroll-progress";
 import { trackEvent } from "@/lib/analytics";
@@ -46,7 +47,7 @@ function Home() {
       <Header />
       <MenuStrip />
       <main className="pb-16 md:pb-0 bg-brand-black">
-        <Hero /><FamilyAds /><MenuSection /><BoltNotice /><Featured /><Location /><Hyperlocal /><FiveGuysWall />
+        <Hero /><ACasa /><FamilyAds /><MenuSection /><BoltNotice /><Featured /><Location /><Hyperlocal /><FiveGuysWall />
       </main>
       <Footer /><ActionBar /><OrderDrawer />
     </>

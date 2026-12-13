@@ -1,0 +1,46 @@
+import { useI18n } from "@/lib/i18n";
+
+/**
+ * "A casa": as fotografias verdadeiras do espaço e de quem está ao balcão.
+ * Vem logo depois do início, quando o durum já abriu no céu: é aqui que começa a história.
+ * Sem texto inventado sobre o dono; só legendas do que se vê.
+ */
+const PHOTOS = [
+  { src: "/images/optimized/04_dono_restaurante.webp", pt: "Ao balcão", en: "Behind the counter", altPt: "Ao balcão do Best Kebab & Pizza, em Campanhã", altEn: "Behind the counter at Best Kebab & Pizza, Campanhã" },
+  { src: "/images/optimized/02_interior_sala.webp", pt: "A sala", en: "The dining room", altPt: "Sala do Best Kebab & Pizza com paredes de pedra", altEn: "Best Kebab & Pizza dining room with stone walls" },
+  { src: "/images/optimized/03_interior_balcao.webp", pt: "O balcão", en: "The counter", altPt: "Balcão e vitrine de bebidas do Best Kebab & Pizza", altEn: "Counter and drinks fridge at Best Kebab & Pizza" },
+  { src: "/images/optimized/01_interior_refeicao.webp", pt: "À mesa", en: "At the table", altPt: "Refeição servida à mesa no Best Kebab & Pizza", altEn: "A meal served at Best Kebab & Pizza" },
+];
+
+export function ACasa() {
+  const { lang } = useI18n();
+  const isPt = lang === "pt";
+  return (
+    <section id="casa" aria-labelledby="casa-title" className="px-4 py-10 sm:px-6 sm:py-14">
+      <div className="mx-auto max-w-7xl">
+        <h2 id="casa-title" className="font-display text-4xl uppercase leading-none text-white sm:text-6xl">
+          {isPt ? "A casa" : "The place"}
+        </h2>
+        <p className="mt-2 text-sm font-medium text-cream/85">
+          Rua de São Roque da Lameira 2346 · Campanhã, Porto
+        </p>
+        <div className="casa-rail -mx-4 mt-5 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-4 sm:overflow-visible sm:px-0">
+          {PHOTOS.map((p, i) => (
+            <figure key={p.src} className="casa-card w-[72%] shrink-0 snap-start sm:w-auto">
+              <img
+                src={p.src}
+                alt={isPt ? p.altPt : p.altEn}
+                width={1122}
+                height={1402}
+                loading={i === 0 ? "eager" : "lazy"}
+                decoding="async"
+                className="aspect-[4/5] w-full object-cover"
+              />
+              <figcaption>{isPt ? p.pt : p.en}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -267,3 +267,10 @@ main :is(a,button):is(.bg-brand-red,.bg-brand-yellow,.bg-white,.tex-brasa,.bg-su
 #family-menus .group>div{min-height:170px!important}
 .voucher-ticket a:not(.tex-bolt){border-radius:999px!important;background:radial-gradient(140% 160% at 50% 130%,rgba(227,120,40,.42),transparent 60%),#2E2925!important;
   border:1px solid rgba(231,205,160,.18)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 -2px 4px rgba(0,0,0,.45),0 10px 24px -8px rgba(0,0,0,.6)!important;text-shadow:0 -1px 0 rgba(0,0,0,.65)}
+/* A casa: fotos verdadeiras em molduras de vidro, a legenda gravada num selo de massa */
+.casa-card{position:relative;margin:0;padding:.45rem;border-radius:1.4rem;background:rgba(30,27,24,.18);
+  -webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3);border:1px solid rgba(255,244,226,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 44px -22px rgba(0,0,0,.65)}
+.casa-card img{border-radius:1.05rem;display:block}
+.casa-card figcaption{position:absolute;left:1rem;bottom:1rem;padding:.3rem .7rem;border-radius:999px;font:600 .72rem/1 var(--font-sans);letter-spacing:.04em;
+  color:#22201E;background:radial-gradient(130% 100% at 50% 0%,#FBF0D8,#EAD9B5 60%,#CDB58A);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),0 6px 14px -6px rgba(0,0,0,.5);text-shadow:0 1px 0 rgba(255,250,236,.8)}
