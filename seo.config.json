@@ -49,7 +49,35 @@
     "geo": {
       "latitude": 41.1573572,
       "longitude": -8.5880384
-    }
+    },
+    "image": "https://bestpizzaandkebab.pt/og.jpg",
+    "hasMenu": "https://bestpizzaandkebab.pt/#menu-quick",
+    "sameAs": [
+      "https://www.google.com/maps/search/?api=1&query=Best%20Kebab%20%26%20Pizza%20Porto&query_place_id=ChIJZwseeQBlJA0RFqu3nPEOAvg",
+      "https://food.bolt.eu/pt-pt/437/p/191572-best-kebab-pizza",
+      "https://www.ubereats.com/pt-en/store/best-kebab-%26-pizza/J3MzFmc1VcSlu0T7FKhxPA"
+    ],
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "11:00",
+        "closes": "00:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": "Friday",
+        "opens": "15:30",
+        "closes": "00:00"
+      }
+    ]
   },
   "pages": [
     "/takeaway-campanha/",
@@ -57,6 +85,7 @@
     "/kebab-sao-roque-lameira/",
     "/menus-family-campanha/",
     "/pizza-campanha/",
-    "/termos/"
+    "/termos/",
+    "/privacidade/"
   ]
 }

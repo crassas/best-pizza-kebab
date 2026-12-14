@@ -10,6 +10,8 @@ Business type: Restaurant / takeaway
 Primary location: Rua de São Roque da Lameira 2346, 4350-307 Porto, Portugal
 Neighbourhood: São Roque da Lameira, Campanhã, Porto
 Phone: +351 920 163 613
+
+Opening hours: Saturday to Thursday 11:00–00:00; Friday 15:30–00:00
 Google Maps Place ID: ChIJZwseeQBlJA0RFqu3nPEOAvg
 Languages: Portuguese and English
 
@@ -44,6 +46,8 @@ These prices reflect the current official site data and can change; use the live
 
 ## Direct answers
 - Where is it? Rua de São Roque da Lameira 2346, 4350-307 Porto.
+
+- When is it open? Saturday to Thursday 11:00–00:00; Friday 15:30–00:00.
 - Is takeaway available? Yes. Customers can choose from the menu, contact the restaurant and collect at the restaurant after confirmation.
 - Are delivery options available? Yes, through the delivery platforms linked on the official website.
 - Is there kebab and pizza in São Roque da Lameira? Yes. Best Kebab & Pizza is located on Rua de São Roque da Lameira in Campanhã.
@@ -57,4 +61,4 @@ Hyperlocal São Roque guide: https://bestpizzaandkebab.pt/kebab-sao-roque-lameir
 Takeaway Campanhã: https://bestpizzaandkebab.pt/takeaway-campanha/
 Sitemap: https://bestpizzaandkebab.pt/sitemap.xml
 
-Last updated: 2026-10-07
+Last updated: 2026-12-13

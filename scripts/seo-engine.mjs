@@ -97,6 +97,9 @@ function businessGraph() {
       areaServed: b.areaServed.map((name) => ({ "@type": "Place", name }))
     } : {}),
     ...(Array.isArray(b.sameAs) && b.sameAs.length ? { sameAs: b.sameAs } : {}),
+    ...(b.hasMenu ? { hasMenu: b.hasMenu } : {}),
+    ...(Array.isArray(b.openingHoursSpecification) && b.openingHoursSpecification.length
+      ? { openingHoursSpecification: b.openingHoursSpecification } : {}),
     ...(b.geo?.latitude != null && b.geo?.longitude != null ? {
       geo: {
         "@type": "GeoCoordinates",
