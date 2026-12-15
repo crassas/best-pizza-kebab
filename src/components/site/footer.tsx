@@ -105,6 +105,20 @@ export function Footer() {
                     </a>
                   ))}
                 </nav>
+                <nav className="footer-nav mt-3" aria-label={isPt ? "Páginas do menu" : "Menu pages"}>
+                  {[
+                    { href: "/kebab-porto/", label: isPt ? "Kebab no Porto" : "Kebab in Porto" },
+                    { href: "/pizza-campanha/", label: isPt ? "Pizza em Campanhã" : "Pizza in Campanhã" },
+                    { href: "/menus-family-campanha/", label: isPt ? "Menus family em Campanhã" : "Family menus in Campanhã" },
+                    { href: "/takeaway-campanha/", label: isPt ? "Takeaway em Campanhã" : "Takeaway in Campanhã" },
+                    { href: "/kebab-sao-roque-lameira/", label: isPt ? "Kebab em São Roque da Lameira" : "Kebab in São Roque da Lameira" },
+                  ].map((item) => (
+                    <a key={item.href} href={item.href} className="footer-navlink group">
+                      <span>{item.label}</span>
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                    </a>
+                  ))}
+                </nav>
               </div>
 
               <div>
