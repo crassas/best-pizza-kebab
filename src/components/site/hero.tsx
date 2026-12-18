@@ -99,7 +99,7 @@ export function Hero() {
             {t(live.label)}
           </span>
           <span aria-hidden="true" className="text-cream/30">·</span>
-          <span className="inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />4,9 no Google</span>
+          <span className="inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />{isPt ? "4,9 · 183 críticas no Google" : "4.9 · 183 Google reviews"}</span>
           <span aria-hidden="true" className="text-cream/30">·</span>
           <span className="inline-flex items-center"><ShieldCheck className="mr-1 size-3.5 text-brand-yellow" />Halal</span>
         </p>
@@ -115,8 +115,8 @@ export function Hero() {
             </h1>
             <p className="mt-5 max-w-xl text-lg sm:text-xl font-medium text-cream/90 leading-snug">
               {isPt
-                ? "Kebab e pizza em São Roque da Lameira, perto da Praça das Flores e do Jardim Guedes de Oliveira. Doner, Durum, Falafel, Burgers e takeaway. Entregas via Bolt Food."
-                : "Kebab and pizza in São Roque da Lameira, near Praça das Flores and Jardim Guedes de Oliveira. Doner, Durum, Falafel, Burgers and takeaway. Delivery via Bolt Food."}
+                ? "Kebab e pizza na Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway."
+                : "Kebab and pizza at Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers and takeaway."}
             </p>
             <motion.div
               className="mt-7 w-full max-w-xl"
@@ -156,20 +156,20 @@ export function Hero() {
               </div>
 
               {!settings.isOnlineOrderingPaused && (links.bolt || links.uber) && (
-                <div className="mt-4 grid grid-cols-2 gap-3">
+                <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
                   {links.bolt && (
                     <a
                       href={links.bolt}
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("bolt_food_click", { from: "hero_cta" })}
-                      className="as-link tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-bolt"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-cream/80 underline decoration-bolt decoration-2 underline-offset-4 hover:text-white"
                     >
                       <span>
-                        <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Bolt Food</b>
-                        <small className="mt-1 block text-xs font-black text-bolt">{isPt ? "-30% desde 12 €" : "-30% over €12"}</small>
+                        <span>Bolt Food</span>
+                        <small className="text-xs font-black text-bolt">{isPt ? "-30% desde 12 €" : "-30% over €12"}</small>
                       </span>
-                      <ArrowRight className="size-5 shrink-0 text-bolt" />
+                      <ArrowRight className="size-4 shrink-0 text-bolt" />
                     </a>
                   )}
                   {links.uber && (
@@ -178,13 +178,13 @@ export function Hero() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackEvent("uber_eats_click", { from: "hero_cta" })}
-                      className="as-link tex-brasa flex items-center justify-between gap-2 rounded-2xl border border-line bg-surface px-4 py-3 transition-colors hover:border-uber"
+                      className="inline-flex items-center gap-1.5 text-sm font-bold text-cream/80 underline decoration-uber decoration-2 underline-offset-4 hover:text-white"
                     >
                       <span>
-                        <b className="block font-display text-xl uppercase leading-none tracking-wide text-white">Uber Eats</b>
-                        <small className="mt-1 block text-xs font-bold text-muted">{isPt ? "Entrega" : "Delivery"}</small>
+                        <span>Uber Eats</span>
+                        <small className="text-xs font-bold text-cream/60">{isPt ? "Entrega" : "Delivery"}</small>
                       </span>
-                      <ArrowRight className="size-5 shrink-0 text-uber" />
+                      <ArrowRight className="size-4 shrink-0 text-uber" />
                     </a>
                   )}
                 </div>
@@ -198,7 +198,7 @@ export function Hero() {
                 </div>
                 <blockquote className="min-w-0 text-sm leading-snug text-cream/85">
                   <p>&ldquo;{lang === "pt" ? SITE_REVIEWS[1].text : SITE_REVIEWS[1].textEn}&rdquo;</p>
-                  <figcaption className="mt-1 text-xs font-bold text-muted">— {SITE_REVIEWS[1].author}, Google</figcaption>
+                  <figcaption className="mt-1 text-xs font-bold text-cream/75">— <a href="https://www.google.com/maps/search/?api=1&query=Best%20Kebab%20%26%20Pizza%20Porto&query_place_id=ChIJZwseeQBlJA0RFqu3nPEOAvg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">{SITE_REVIEWS[1].author}, Google</a></figcaption>
                 </blockquote>
               </figure>
             </motion.div>
