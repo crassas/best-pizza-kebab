@@ -100,6 +100,8 @@ function businessGraph() {
     ...(b.hasMenu ? { hasMenu: b.hasMenu } : {}),
     ...(Array.isArray(b.openingHoursSpecification) && b.openingHoursSpecification.length
       ? { openingHoursSpecification: b.openingHoursSpecification } : {}),
+    ...(Array.isArray(b.specialOpeningHoursSpecification) && b.specialOpeningHoursSpecification.length
+      ? { specialOpeningHoursSpecification: b.specialOpeningHoursSpecification } : {}),
     ...(b.geo?.latitude != null && b.geo?.longitude != null ? {
       geo: {
         "@type": "GeoCoordinates",

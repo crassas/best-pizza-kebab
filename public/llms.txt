@@ -12,6 +12,7 @@ Neighbourhood: São Roque da Lameira, Campanhã, Porto
 Phone: +351 920 163 613
 
 Opening hours: Saturday to Thursday 11:00–00:00; Friday 15:30–00:00
+Holidays: open on 25 December 2026 and 1 January 2027 at the normal Friday hours, 15:30–00:00
 Google Maps Place ID: ChIJZwseeQBlJA0RFqu3nPEOAvg
 Languages: Portuguese and English
 
@@ -21,7 +22,8 @@ Common search/brand variant: Best Kebab & Pizza.
 
 ## What the restaurant serves
 Doner kebab, durum, pizza, falafel, burgers, chicken, salads, plates and snacks.
-The site identifies Halal options; customers should confirm which items are covered and any supplier or certification details at the restaurant.
+The owner states the food is halal; there is no halal certificate. Customers should confirm which items are covered at the restaurant.
+The owner says what sets the house apart is the quantity: generous portions.
 
 ## Hyperlocal context
 The restaurant is physically on Rua de São Roque da Lameira.
@@ -38,7 +40,7 @@ The area is served by STCP lines including 401, 700, 800, 801, 806, 7M and 9M. T
 - Prices are based on the verified in-store menu data; the live menu is the final source of truth.
 
 ## Family and sharing menus
-- Family Kebab Menu: 15 EUR — 2 kebabs, 2 portions of fries and 2 drinks.
+- Family Kebab Menu: 14.50 EUR — 2 kebabs, 2 portions of fries and 2 drinks.
 - Family Durum Kebab: 16 EUR — 2 durum wraps, 2 portions of fries and 2 drinks.
 - Chicken Mix Box: 10 EUR — 4 nuggets, 4 wings and 4 chicken strips.
 - Doner Mix Box: 7.50 EUR.
@@ -61,4 +63,4 @@ Hyperlocal São Roque guide: https://bestpizzaandkebab.pt/kebab-sao-roque-lameir
 Takeaway Campanhã: https://bestpizzaandkebab.pt/takeaway-campanha/
 Sitemap: https://bestpizzaandkebab.pt/sitemap.xml
 
-Last updated: 2026-12-13
+Last updated: 2026-12-20

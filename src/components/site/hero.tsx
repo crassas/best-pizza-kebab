@@ -115,8 +115,8 @@ export function Hero() {
             </h1>
             <p className="mt-5 max-w-xl text-lg sm:text-xl font-medium text-cream/90 leading-snug">
               {isPt
-                ? "Kebab e pizza na Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway."
-                : "Kebab and pizza at Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers and takeaway."}
+                ? "Kebab e pizza na Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway — e aqui a quantidade é generosa."
+                : "Kebab and pizza at Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers and takeaway — and the portions here are generous."}
             </p>
             <motion.div
               className="mt-7 w-full max-w-xl"

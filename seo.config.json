@@ -77,6 +77,22 @@
         "opens": "15:30",
         "closes": "00:00"
       }
+    ],
+    "specialOpeningHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2026-12-25",
+        "validThrough": "2026-12-25",
+        "opens": "15:30",
+        "closes": "00:00"
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        "validFrom": "2027-01-01",
+        "validThrough": "2027-01-01",
+        "opens": "15:30",
+        "closes": "00:00"
+      }
     ]
   },
   "pages": [

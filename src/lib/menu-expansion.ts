@@ -13,7 +13,7 @@ type ItemCorrection = {
 // Evidence source: current in-store menu board photographed on 2026-09-16.
 // Keep corrections conservative: only values that are clearly legible on the board.
 const CORRECTIONS: Record<string, ItemCorrection> = {
-  durum: { price: 4.5 },
+  durum: { price: 4.99 }, // confirmado pelo dono a 2026-12-20
   doner: { price: 4.0 },
 
   "hamburger-menu": { price: 7.5 },

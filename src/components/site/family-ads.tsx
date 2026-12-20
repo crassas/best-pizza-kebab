@@ -30,7 +30,7 @@ const PACKS: Pack[] = [
   {
     id: "family-kebab",
     image: "/images/menu-optimized/uploaded/menu_doner.webp",
-    price: "15€",
+    price: "14,50€",
     pt: {
       name: "Family Kebab Menu",
       detail: "2 kebabs + 2 batatas + 2 bebidas",

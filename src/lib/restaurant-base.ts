@@ -491,7 +491,7 @@ export const menu: MenuCategory[] = [
           "2 kebabs, 2 batatas fritas e 2 bebidas",
           "2 kebabs, 2 portions of fries and 2 drinks",
         ),
-        price: 15.00,
+        price: 14.50,
       },
       {
         id: "family-durum",
@@ -1081,6 +1081,24 @@ export function jsonLd() {
       opens: block.open,
       closes: block.close,
     })),
+    // Feriados confirmados pelo dono a 2026-12-20: aberto em horário normal
+    // (ambos caem à sexta-feira, 15:30–00:00).
+    specialOpeningHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        validFrom: "2026-12-25",
+        validThrough: "2026-12-25",
+        opens: "15:30",
+        closes: "00:00",
+      },
+      {
+        "@type": "OpeningHoursSpecification",
+        validFrom: "2027-01-01",
+        validThrough: "2027-01-01",
+        opens: "15:30",
+        closes: "00:00",
+      },
+    ],
     hasMenu: { "@id": `${domain}/#menu` },
     hasOfferCatalog: { "@id": `${domain}/#family-offers` },
     hasMap: maps.search,
@@ -1169,7 +1187,7 @@ export function jsonLd() {
     itemListElement: [
       {
         "@type": "Offer",
-        price: "15.00",
+        price: "14.50",
         priceCurrency: "EUR",
         availability: temporaryClosure.active ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
         url: `${domain}/#dish-family-kebab`,
@@ -1259,7 +1277,7 @@ export function jsonLd() {
         name: "Que menus para partilhar tem o Best Kebab & Pizza?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Há opções para partilhar como Family Kebab Menu por 15 €, Family Durum Kebab por 16 €, Chicken Mix Box por 10 € e Doner Mix Box por 7,50 €. Consulta o menu oficial para disponibilidade e preços atuais.",
+          text: "Há opções para partilhar como Family Kebab Menu por 14,50 €, Family Durum Kebab por 16 €, Chicken Mix Box por 10 € e Doner Mix Box por 7,50 €. Consulta o menu oficial para disponibilidade e preços atuais.",
         },
       },
       {

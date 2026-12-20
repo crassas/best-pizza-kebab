@@ -142,6 +142,12 @@ export function HoursBlock() {
         })}
       </dl>
 
+      <p className="mt-3 text-sm text-cream/75">
+        {isPt
+          ? "25 de dezembro e 1 de janeiro: aberto em horário normal (sexta, 15:30–00:00)."
+          : "25 December and 1 January: open at the normal hours (Friday, 15:30–00:00)."}
+      </p>
+
       {status && (
         <div className="local-hours-note">
           <StatusLine status={status} glass />
