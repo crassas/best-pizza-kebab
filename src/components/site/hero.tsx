@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { Price, formatEuro } from "@/components/site/price";
 import {
+  Phone,
+  MapPin,
   UtensilsCrossed,
   Flame,
   Star,
@@ -99,7 +101,7 @@ export function Hero() {
             {t(live.label)}
           </span>
           <span aria-hidden="true" className="text-cream/30">·</span>
-          <span className="inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />{isPt ? "4,9 · 183 críticas no Google" : "4.9 · 183 Google reviews"}</span>
+          <span className="inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />{isPt ? "4,9 · 184 críticas no Google" : "4.9 · 184 Google reviews"}</span>
           <span aria-hidden="true" className="text-cream/30">·</span>
           <span className="inline-flex items-center"><ShieldCheck className="mr-1 size-3.5 text-brand-yellow" />Halal</span>
         </p>
@@ -153,6 +155,20 @@ export function Hero() {
                       ? (isPt ? `Ver pedido (${cartCount})` : `View order (${cartCount})`)
                       : (isPt ? "Ver pedido" : "View order")}
                 </button>}
+              </div>
+
+              <p className="mt-5 text-base font-bold text-cream">
+                {isPt ? "Liga, encomenda e levanta na loja — ou passa cá e come aqui." : "Call, order ahead and pick up in store — or just walk in."}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a href="tel:+351920163613" onClick={() => trackEvent("phone_click", { from: "hero_pickup" })} className="inline-flex items-center gap-2 rounded-full border-2 border-cream/40 px-5 py-2.5 text-base font-bold text-white hover:border-brand-yellow">
+                  <Phone className="size-4 text-brand-yellow" />
+                  920 163 613
+                </a>
+                <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20de%20S%C3%A3o%20Roque%20da%20Lameira%202346%2C%204350-307%20Porto%2C%20Portugal&destination_place_id=ChIJZwseeQBlJA0RFqu3nPEOAvg" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("directions_click", { from: "hero_pickup" })} className="inline-flex items-center gap-2 rounded-full border-2 border-cream/40 px-5 py-2.5 text-base font-bold text-white hover:border-brand-yellow">
+                  <MapPin className="size-4 text-brand-yellow" />
+                  {isPt ? "Como chegar" : "Get directions"}
+                </a>
               </div>
 
               {!settings.isOnlineOrderingPaused && (links.bolt || links.uber) && (

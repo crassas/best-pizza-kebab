@@ -44,6 +44,20 @@ export function ACasa() {
             </figure>
           ))}
         </div>
+        <div className="mt-10 border-t-2 border-cream/15 pt-6">
+          <h3 className="font-display text-2xl uppercase leading-none text-white sm:text-3xl">
+            {isPt ? "Também há" : "Also on the menu"}
+          </h3>
+          <ul className="mt-4 grid gap-x-10 gap-y-2 text-base font-medium text-cream/90 sm:grid-cols-2">
+            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>Pasta</span></li>
+            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>{isPt ? "Hambúrgueres" : "Burgers"}</span></li>
+            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>{isPt ? "Pratos indianos" : "Indian dishes"}</span></li>
+            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>{isPt ? "Noodles chineses — vegetariano, frango e legumes, camarão" : "Chinese noodles — vegetarian, chicken and vegetables, shrimp"}</span></li>
+          </ul>
+          <p className="mt-4 text-sm font-medium text-cream/80">
+            {isPt ? "Liga 920 163 613, encomenda e levanta na loja." : "Call 920 163 613, order ahead and pick up in store."}
+          </p>
+        </div>
       </div>
     </section>
   );
