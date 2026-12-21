@@ -1,4 +1,4 @@
-name: QA isolado - hero champanhe
+name: QA isolado - caminhos do cliente
 on:
   push:
     branches: [qa-champagne-display-20261221]
@@ -29,7 +29,7 @@ jobs:
           const results=[],failures=[];
           const load=async(p,address=url)=>{
             for(let k=0;k<8;k++){
-              try {const resp=await p.goto(address+'?analytics=exclude',{waitUntil:'domcontentloaded',timeout:30000});await p.locator('#topo h1').waitFor({timeout:15000});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);if(address===url)await p.locator('#especialidades').waitFor({timeout:15000});return;}
+              try {const resp=await p.goto(address+'?analytics=exclude',{waitUntil:'domcontentloaded',timeout:30000});await p.locator('#topo h1').waitFor({timeout:15000});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(400);if(address===url)await p.locator('#alergenios[tabindex="-1"]').waitFor({state:'attached',timeout:15000});return;}
               catch(e){console.log('Load attempt',k+1,address,await p.title(),String(e).slice(0,200));if(k===7)throw e;await p.waitForTimeout(4000);}
             }
           };
@@ -100,11 +100,11 @@ jobs:
             const a=p.locator('footer').getByRole('link',{name:'Place order',exact:true});const href=await a.getAttribute('href');await clickVisible(p,a);const landing=await inspectMenu(p);checkMenu(landing,'Rodapé EN');check(href==='#menu-quick','Rodapé EN incorreto');
             return {label,allergens,landing,href,info:info.slice(0,300)};
           });
-          for(const [width,height] of [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]]){
+          for(const [width,height] of [[320,568],[360,640],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]]){
             await run('display-'+width,async p=>{
               const measured=await heroDisplay(p);const barTop=measured.bar?.height?measured.bar.top:height;
               check(measured.doc<=width+1&&measured.letters.every(x=>x[0]>=-1&&x[1]<=width+1)&&measured.cue.bottom<=barTop,'Display '+width+': fora dos limites');
-              if(width===390||width===430)check(measured.cta.bottom<=barTop&&measured.specialties.bottom<=barTop&&measured.allergens.bottom<=barTop,'Display '+width+': atalhos não cabem no ecrã');
+              if(width<768)check(measured.cta.bottom<=barTop&&measured.specialties.bottom<=barTop&&measured.allergens.bottom<=barTop,'Display '+width+': atalhos não cabem no ecrã');
               check(measured.allergens.height>=44,'Display '+width+': alvo alergénios insuficiente');
               await save(p,'display-'+width);
               const landed=await jump(p,'#topo .hero-journey-cue','casa','display-'+width+'-destino',width>=768);
@@ -123,3 +123,15 @@ jobs:
           name: hero-display-qa
           path: ${{ runner.temp }}/hero-qa/results
           retention-days: 1
+  typecheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 827ea11921a0b10f966724aad6a18c3e2505f5e6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --no-fund --no-audit
+      - run: npm run typecheck
