@@ -379,3 +379,181 @@ main section > div > p.text-muted,#menu > div > p,#menu-quick p.text-muted{
 /* Fotos verdadeiras: enquadrar no que interessa */
 img[src*="real-doner-menu"]{object-position:62% 40%!important}
 img[src*="real-falafel"]{object-position:45% 62%!important}
+
+/* ===== Prévia champanhe — hero isolado, sem alterar o filme nem o catálogo ===== */
+#topo.hero-champagne::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255,244,226,.90), rgba(246,220,167,.79) 29%, rgba(246,220,167,.57) 39%, rgba(246,220,167,.12) 57%, transparent 76%),
+    radial-gradient(ellipse at 48% 42%, rgba(255,244,226,.35), rgba(246,220,167,.15) 31%, transparent 66%);
+}
+#topo .hero-shell { z-index: 1; animation: none; opacity: 1; transform: none; }
+#topo .hero-grid > * { min-width: 0; }
+#topo .hero-copy { color: #22201E; }
+#topo .hero-title {
+  color: #22201E;
+  font-size: clamp(4.4rem, 9.3vw, 8.4rem);
+  font-weight: 400;
+  font-kerning: normal;
+  letter-spacing: -.025em;
+  line-height: .87;
+  max-width: 100%;
+  margin: 0;
+  text-shadow: none;
+  text-wrap: nowrap;
+}
+#topo .hero-title-accent {
+  margin-top: .045em;
+  font-size: 1.28em;
+  line-height: .87;
+  color: #D4002A;
+}
+#topo .hero-meta {
+  color: #22201E;
+  font-size: 1rem;
+  font-weight: 750;
+  line-height: 1.4;
+  text-shadow: none;
+  gap: .45rem .8rem;
+}
+#topo .hero-meta > span[aria-hidden="true"] { color: #665645; }
+#topo .hero-rating {
+  color: #FFF4E2;
+  background: #22201E;
+  padding: .5rem .85rem;
+  border-radius: 999px;
+  white-space: normal;
+}
+#topo .hero-meta svg { color: #9B6809; flex-shrink: 0; }
+#topo .hero-rating svg { color: #E3A833; fill: #E3A833; }
+#topo .hero-locality { display: none; }
+#topo .hero-lead {
+  color: #22201E;
+  font-size: clamp(1.05rem, 1.55vw, 1.3rem);
+  line-height: 1.45;
+  font-weight: 650;
+  max-width: 44ch;
+  text-shadow: none;
+}
+#topo .hero-actions :is(p, blockquote, figcaption) {
+  color: #22201E;
+  text-shadow: none;
+}
+#topo .hero-actions blockquote { font-size: .95rem; line-height: 1.5; }
+#topo .hero-actions figcaption { font-size: .875rem; }
+#topo .hero-actions a:is([href^="tel:"],[href*="google.com/maps/dir"]) {
+  color: #22201E;
+  border-color: #22201E80;
+  min-height: 44px;
+}
+#topo .hero-actions a:is([href^="tel:"],[href*="google.com/maps/dir"]) svg { color: #6C4914; }
+#topo .hero-actions a:is([href*="food.bolt.eu"],[href*="ubereats.com"]) {
+  color: #22201E;
+  font-size: .95rem;
+}
+#topo .hero-actions a:is([href*="food.bolt.eu"],[href*="ubereats.com"]) small {
+  color: #165C37;
+  font-size: .875rem;
+  margin-left: .3em;
+}
+#topo .hero-actions a[href="#menu-quick"] { min-height: 44px !important; font-size: 1rem !important; }
+#topo .hero-champagne :focus-visible,
+#topo :is(.hero-copy,.hero-actions) :focus-visible {
+  outline: 3px solid #22201E;
+  outline-offset: 3px;
+}
+#topo .hero-showcase-panel {
+  background: linear-gradient(155deg, rgba(34,32,30,.87), rgba(14,11,9,.94)) !important;
+  border: 1px solid rgba(255,244,226,.18) !important;
+  box-shadow: 0 18px 48px -26px rgba(14,11,9,.62) !important;
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 1.6vw, 1.5rem);
+}
+#topo .hero-showcase-panel .cine-soft {
+  -webkit-mask-image: none;
+  mask-image: none;
+  border-radius: .85rem;
+}
+#topo .hero-showcase-panel h3 {
+  font-size: clamp(1.8rem, 2.5vw, 2.65rem);
+  line-height: 1;
+  letter-spacing: .01em;
+  color: #FFF4E2;
+  text-shadow: none;
+}
+#topo .hero-showcase-panel .text-muted {
+  color: #F3E8D2;
+  font-size: .95rem;
+  line-height: 1.45;
+  text-shadow: none;
+}
+#topo .hero-showcase-panel > button.bg-brand-red {
+  background: #D4002A !important;
+  color: #FFF4E2 !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+  min-height: 48px !important;
+  font-size: .95rem !important;
+  letter-spacing: .025em !important;
+}
+#topo .hero-showcase-panel > button.bg-brand-red svg {
+  color: #FFF4E2 !important;
+  filter: none !important;
+}
+#topo .hero-showcase-panel > button.bg-brand-red:hover:not(:disabled) { background: #B70025 !important; }
+@media (min-width: 1024px) {
+  #topo .hero-grid {
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 12vw, 12rem);
+    align-items: center;
+  }
+  #topo .hero-grid > * { grid-column: auto; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #topo.hero-champagne::before {
+    background: linear-gradient(145deg, rgba(255,244,226,.91), rgba(246,220,167,.65) 45%, rgba(246,220,167,.4) 74%, transparent 100%);
+  }
+}
+@media (max-width: 767px) {
+  #topo.hero-champagne::before {
+    background: linear-gradient(180deg, rgba(255,244,226,.84) 0, rgba(246,220,167,.62) 18svh, rgba(246,220,167,.08) 32svh, rgba(246,220,167,.05) 49svh, rgba(243,232,210,.78) 68svh, rgba(243,232,210,.91) 83svh, rgba(243,232,210,.84) 92%, rgba(243,232,210,.18) 100%);
+  }
+  #topo .hero-shell {
+    display: flex;
+    flex-direction: column;
+    padding-top: 1rem;
+    padding-bottom: 2rem;
+  }
+  #topo .hero-grid, #topo .hero-copy { display: contents; }
+  #topo .hero-title {
+    order: 0;
+    width: 100%;
+    font-size: clamp(3.55rem, 23vw, 9rem);
+    line-height: .88;
+    letter-spacing: -.022em;
+    text-align: center;
+    margin-bottom: clamp(180px, 34svh, 330px);
+  }
+  #topo .hero-title-accent { font-size: 1.43em; }
+  #topo .hero-meta {
+    order: 1;
+    justify-content: center;
+    text-align: center;
+    margin: 0 auto;
+    font-size: 1rem;
+    gap: .45rem .65rem;
+  }
+  #topo .hero-meta > span[aria-hidden="true"] { display: none; }
+  #topo .hero-meta::after { content: ""; flex-basis: 100%; height: 0; order: 0; }
+  #topo .hero-rating { order: -1; font-size: 1.125rem; padding: .55rem 1rem; }
+  #topo .hero-status, #topo .hero-halal { order: 1; }
+  #topo .hero-status { flex-wrap: wrap; justify-content: center; }
+  #topo .hero-locality { display: inline; }
+  #topo .hero-lead { order: 2; margin-top: 1.2rem; }
+  #topo .hero-actions { order: 3; margin-top: 1rem; }
+  #topo .hero-showcase { order: 4; margin-top: 1.75rem; }
+}
