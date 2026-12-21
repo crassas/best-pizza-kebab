@@ -386,6 +386,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   position: absolute;
   inset: 0;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - 64px), transparent 100%);
   background:
     linear-gradient(90deg, rgba(255,244,226,.90), rgba(246,220,167,.79) 29%, rgba(246,220,167,.57) 39%, rgba(246,220,167,.12) 57%, transparent 76%),
     radial-gradient(ellipse at 48% 42%, rgba(255,244,226,.35), rgba(246,220,167,.15) 31%, transparent 66%);
@@ -536,11 +537,11 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
     line-height: .88;
     letter-spacing: -.022em;
     text-align: center;
-    margin-bottom: clamp(180px, 34svh, 330px);
+    margin-bottom: 0;
   }
   #topo .hero-title-accent { font-size: 1.43em; }
   #topo .hero-meta {
-    order: 1;
+    order: 2;
     justify-content: center;
     text-align: center;
     margin: 0 auto;
@@ -553,7 +554,84 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   #topo .hero-status, #topo .hero-halal { order: 1; }
   #topo .hero-status { flex-wrap: wrap; justify-content: center; }
   #topo .hero-locality { display: inline; }
-  #topo .hero-lead { order: 2; margin-top: 1.2rem; }
-  #topo .hero-actions { order: 3; margin-top: 1rem; }
-  #topo .hero-showcase { order: 4; margin-top: 1.75rem; }
+  #topo .hero-lead { order: 3; margin-top: .9rem; }
+  #topo .hero-actions { order: 4; margin-top: .8rem; }
+  #topo .hero-showcase { order: 5; margin-top: 1.25rem; }
+}
+
+/* Passagem de capítulo por toque: link real e gesto nativo, sem prender o scroll. */
+#casa { scroll-margin-top: 82px; }
+#topo .hero-journey {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  text-decoration: none;
+  min-height: 44px;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+#topo .hero-journey-cue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  min-height: 44px;
+  padding: .5rem .85rem;
+  border: 1px solid rgba(255,244,226,.55);
+  border-radius: 999px;
+  color: #FFF4E2;
+  background: rgba(34,32,30,.9);
+  font-size: .9rem;
+  font-weight: 750;
+  line-height: 1.15;
+  text-align: center;
+  box-shadow: 0 6px 20px -9px rgba(14,11,9,.65);
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+#topo .hero-journey:hover .hero-journey-cue { background: #22201E; }
+#topo .hero-journey:active .hero-journey-cue { transform: scale(.96); }
+#topo .hero-journey:focus-visible { outline: 3px solid #FFF4E2; outline-offset: 3px; border-radius: 1rem; }
+@media (min-width: 1024px) {
+  #topo .hero-journey {
+    position: absolute;
+    left: 53.6%;
+    top: 28%;
+    bottom: 9%;
+    width: clamp(90px, 10.2vw, 144px);
+    transform: translateX(-50%);
+    z-index: 2;
+  }
+  #topo .hero-journey-cue { flex-direction: column; padding: .55rem .65rem; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  #topo .hero-journey { margin-top: .85rem; }
+}
+@media (max-width: 767px) {
+  #casa { scroll-margin-top: calc(60px + env(safe-area-inset-top,0px)) !important; }
+  #topo .hero-shell { padding: .85rem clamp(.75rem,4vw,1rem) 2rem; }
+  #topo .hero-title { font-size: clamp(3.1rem,22vw,8rem); }
+  #topo .hero-journey {
+    order: 1;
+    width: 100%;
+    min-height: clamp(128px, 29svh, 260px);
+    padding-bottom: .65rem;
+    margin-top: .3rem;
+  }
+  #topo .hero-meta { gap: .35rem .55rem; }
+  #topo .hero-rating { font-size: clamp(.94rem,4.2vw,1.1rem); padding: .5rem .8rem; }
+  #topo .hero-actions > div:first-child { align-items: stretch; }
+  #topo .hero-showcase-panel .grid { gap: clamp(.25rem,1.5vw,.5rem); }
+  #topo .hero-showcase-panel .grid button { min-width: 0; min-height: 44px; }
+}
+@media (min-width: 1024px) and (max-height: 850px) {
+  #topo .hero-shell { padding-top: 1.8rem; padding-bottom: 2.5rem; }
+  #topo .hero-meta { margin-bottom: 1rem; }
+  #topo .hero-title { font-size: clamp(4.4rem,8vw,7.2rem); }
+  #topo .hero-lead { margin-top: 1rem; font-size: 1.05rem; }
+  #topo .hero-actions { margin-top: 1rem; }
+  #topo .hero-actions figure { margin-top: .8rem; }
+  #topo .hero-showcase-panel { padding: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #topo .hero-journey-cue { transition: none; }
 }

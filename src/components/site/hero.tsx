@@ -8,6 +8,7 @@ import {
   Star,
   ShoppingBag,
   ArrowRight,
+  ArrowDown,
   ShieldCheck,
 } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "motion/react";
@@ -115,6 +116,9 @@ export function Hero() {
                 &amp; PIZZA
               </span>
             </h1>
+            <a href="#casa" className="hero-journey" aria-label={isPt ? "Continuar para A casa" : "Continue to The place"}>
+              <span className="hero-journey-cue"><ArrowDown className="size-4 shrink-0" aria-hidden="true" />{isPt ? "Explorar a casa" : "Explore the place"}</span>
+            </a>
             <p className="hero-lead mt-5 max-w-xl text-lg sm:text-xl font-medium text-cream/90 leading-snug">
               {isPt
                 ? "Kebab e pizza na Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway — e aqui a quantidade é generosa."
