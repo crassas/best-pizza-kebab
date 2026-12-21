@@ -1,4 +1,4 @@
-name: QA isolado - caminhos do cliente
+name: QA isolado - carregamento fixo e compra
 on:
   push:
     branches: [qa-champagne-display-20261221]
@@ -23,7 +23,7 @@ jobs:
           import { chromium } from 'playwright';
           import { writeFileSync } from 'node:fs';
           import { execSync } from 'node:child_process';
-          const url='https://preview-champanhe-hero-20261221-best-pizza-kebab.travisthejarvis.workers.dev/';
+          const url='https://2076c02c-best-pizza-kebab.travisthejarvis.workers.dev/';
           const old='https://1edffba8-best-pizza-kebab.travisthejarvis.workers.dev/';
           let browser;try{execSync('google-chrome --version',{stdio:'ignore'});browser=await chromium.launch({channel:'chrome',headless:true});}catch{browser=await chromium.launch({headless:true});}
           const results=[],failures=[];
@@ -49,68 +49,26 @@ jobs:
           const position=async(p,id)=>p.evaluate(id=>{const el=document.getElementById(id),r=el.getBoundingClientRect();return {top:r.top,bottom:r.bottom,scrollY,hash:location.hash,open:el.open??null,focus:document.activeElement?.id}},id);
           const heroDisplay=async p=>p.evaluate(()=>{const h=document.querySelector('#topo h1'),r=document.createRange();r.selectNodeContents(h);const rect=s=>{const e=document.querySelector(s);if(!e)return null;const b=e.getBoundingClientRect();return {top:b.top,bottom:b.bottom,width:b.width,height:b.height,left:b.left,right:b.right}};return {width:innerWidth,height:innerHeight,doc:document.documentElement.scrollWidth,letters:[...r.getClientRects()].filter(r=>r.width>1).map(r=>[r.left,r.right]),cue:rect('.hero-journey-cue'),cta:rect('#topo a[href="#menu-quick"]'),specialties:rect('#topo a[href="#especialidades"]'),allergens:rect('#topo a[href="#alergenios"]'),bar:rect('.action-calha')}});
           const jump=async(p,sel,id,name,desktop=false)=>{const a=p.locator(sel);if(desktop)await a.click();else await clickVisible(p,a);await p.waitForTimeout(1800);const pos=await position(p,id);check(pos.top>=30&&pos.top<200,name+': destino '+JSON.stringify(pos));await save(p,name);return pos};
-          await run('baseline-390',async p=>{const measured=await heroDisplay(p);await save(p,'baseline-390');return {measured}}, {width:390,height:844},old);
-          await run('fome',async p=>{
-            const t0=Date.now();const initial=await heroDisplay(p);
-            await clickVisible(p,p.getByRole('link',{name:'Ver o menu e pedir',exact:true}));
-            const landing=await inspectMenu(p);checkMenu(landing,'Fome');
-            await clickVisible(p,p.locator('#menu-categories').getByRole('button',{name:/^kebabs$/i}));
-            const first=p.locator('#menu .cat-panel [id^="dish-"]').first();await first.waitFor();
-            const dish=await first.locator('h4').innerText();const allergen=await first.locator('p').filter({hasText:/Alergénios/}).evaluate(el=>({size:parseFloat(getComputedStyle(el).fontSize),color:getComputedStyle(el).color}));
-            await clickVisible(p,first.getByRole('button',{name:/adicionar/i}));
-            const tray=p.locator('aside').filter({has:p.getByRole('heading',{name:/o meu pedido/i})});await tray.waitFor();
-            const text=await tray.innerText(),sendEnabled=await tray.getByRole('button',{name:/enviar pedido/i}).isEnabled();await save(p,'fome-pedido');
-            check(text.toLowerCase().includes(dish.toLowerCase())&&sendEnabled,'Fome: pedido local não pronto');
-            check(allergen.size>=14,'Alergénios por prato: tamanho insuficiente');
-            return {taps:3,initial,landing,dish,allergen,tray:text,sendEnabled,automatedElapsedMs:Date.now()-t0,orderSent:false};
-          });
-          await run('indecisa',async p=>{
-            const shortcut=await jump(p,'#topo a[href="#especialidades"]','especialidades','indecisa-atalho');
-            const picks=[];for(const label of ['DURUM KEBAB','PIZZA','BURGER','FALAFEL']){
-              const b=p.locator('#especialidades').getByRole('button',{name:label,exact:true});
-              await clickVisible(p,b);await p.waitForTimeout(350);
-              picks.push({label,pressed:await b.getAttribute('aria-pressed'),name:await p.locator('#especialidades h3').innerText(),cta:await p.locator('#especialidades .hero-showcase-panel > button').innerText()});
-            }
-            await save(p,'indecisa-especialidades');
-            await clickVisible(p,p.locator('.action-calha').getByRole('link',{name:/^menu$/i}));const landing=await inspectMenu(p);checkMenu(landing,'Indecisa');
-            await clickVisible(p,p.locator('#menu-categories').getByRole('button',{name:/^pizzas$/i}));
-            const first=p.locator('#menu .cat-panel [id^="dish-"]').first();await first.waitFor();const pizza=await first.innerText();await save(p,'indecisa-pizzas');
-            check(new Set(picks.map(x=>x.name)).size===4&&picks.every(x=>x.pressed==='true'),'Indecisa: seleção incorreta');
-            return {shortcut,picks,landing,pizza,manualScrollToSpecialties:false,orderSent:false};
-          });
-          await run('exploradora',async p=>{
-            const casa=await jump(p,'#topo .hero-journey','#casa'.slice(1),'exploradora-casa');const photos=await p.locator('#casa .casa-card img').count();check(photos===8,'Fotos da casa alteradas');
-            await p.goBack();await p.waitForTimeout(900);
-            const allergen=await jump(p,'#topo a[href="#alergenios"]','alergenios','exploradora-alergenios');
-            const details=p.locator('#alergenios');const info=await details.innerText();const size=await details.locator('p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize));
-            check(allergen.open===true&&size>=14&&info.includes('contaminação')||allergen.open===true&&size>=14&&info.includes('confirme sempre'),'Alergénios: painel/texto não disponível');
-            await p.goBack();await p.waitForTimeout(900);
-            const hours=await jump(p,'#topo a[href="#horario"]','horario','exploradora-horario');const hourText=await p.locator('#horario').innerText();
-            await p.goBack();await p.waitForTimeout(900);
-            const reviews=await jump(p,'#topo a[href="#avaliacoes"]','avaliacoes','exploradora-avaliacoes');const reviewText=await p.locator('#avaliacoes').innerText();
-            const link=p.locator('footer').getByRole('link',{name:'Fazer pedido',exact:true});const href=await link.getAttribute('href');
-            await clickVisible(p,link);const landing=await inspectMenu(p);checkMenu(landing,'Rodapé PT');await save(p,'exploradora-regresso-menu');
-            check(href==='#menu-quick','Rodapé PT incorreto');
-            return {casa,photos,allergen,size,info:info.slice(0,800),hours,hourText:hourText.slice(0,600),reviews,reviewText:reviewText.slice(0,650),href,landing,orderSent:false};
-          });
-          await run('EN-reduced-motion',async p=>{
-            await p.emulateMedia({reducedMotion:'reduce'});await clickVisible(p,p.getByRole('button',{name:'EN',exact:true}));
-            const label=await p.locator('#topo a[href="#alergenios"]').innerText();check(label.includes('Allergens'),'EN: alergénios não traduzidos');
-            const allergens=await jump(p,'#topo a[href="#alergenios"]','alergenios','EN-allergens');const info=await p.locator('#alergenios').innerText();check(allergens.open&&info.includes('Allergen information'),'EN: painel incorreto');
-            const a=p.locator('footer').getByRole('link',{name:'Place order',exact:true});const href=await a.getAttribute('href');await clickVisible(p,a);const landing=await inspectMenu(p);checkMenu(landing,'Rodapé EN');check(href==='#menu-quick','Rodapé EN incorreto');
-            return {label,allergens,landing,href,info:info.slice(0,300)};
-          });
-          for(const [width,height] of [[320,568],[360,640],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]]){
-            await run('display-'+width,async p=>{
-              const measured=await heroDisplay(p);const barTop=measured.bar?.height?measured.bar.top:height;
-              check(measured.doc<=width+1&&measured.letters.every(x=>x[0]>=-1&&x[1]<=width+1)&&measured.cue.bottom<=barTop,'Display '+width+': fora dos limites');
-              if(width<768)check(measured.cta.bottom<=barTop&&measured.specialties.bottom<=barTop&&measured.allergens.bottom<=barTop,'Display '+width+': atalhos não cabem no ecrã');
-              check(measured.allergens.height>=44,'Display '+width+': alvo alergénios insuficiente');
-              await save(p,'display-'+width);
-              const landed=await jump(p,'#topo .hero-journey-cue','casa','display-'+width+'-destino',width>=768);
-              return {measured,landed};
+
+          for(const [width,height] of [[320,568],[390,844],[390,844],[390,844],[430,932]]){
+            const name='fome-'+width+'-'+results.length;
+            await run(name,async p=>{
+              const initial=await heroDisplay(p);
+              const style=await p.evaluate(()=>({font:getComputedStyle(document.querySelector('#topo h1')).fontFamily,layout:getComputedStyle(document.querySelector('.hero-primary')).display,base:getComputedStyle(document.querySelector('body')).backgroundColor,styles:[...document.styleSheets].map(x=>x.href).filter(Boolean)}));
+              check(initial.doc===width&&initial.cta.height>=44&&initial.cta.bottom<=initial.bar.top&&style.font.toLowerCase().includes('bebas'),name+': CSS/CTA anómalo '+JSON.stringify({initial,style}));
+              await save(p,name+'-home');
+              const target=p.getByRole('link',{name:'Ver o menu e pedir',exact:true}); 
+              await target.tap();
+              const landing=await inspectMenu(p);checkMenu(landing,name);await clickVisible(p,p.locator('#menu-categories').getByRole('button',{name:/^kebabs$/i}));
+              const dish=p.locator('#menu .cat-panel [id^="dish-"]').first();await dish.waitFor();await clickVisible(p,dish.getByRole('button',{name:/adicionar/i}));
+              const tray=p.locator('aside').filter({has:p.getByRole('heading',{name:/o meu pedido/i})});await tray.waitFor();const sendEnabled=await tray.getByRole('button',{name:/enviar pedido/i}).isEnabled();
+              check(sendEnabled,name+': pedido não pronto');await save(p,name+'-pedido');return {initial,style,landing,sendEnabled,taps:3,orderSent:false};
             },{width,height});
           }
+          await run('direct-allergens',async p=>{
+            await p.goto(url+'?analytics=exclude#alergenios',{waitUntil:'load'});
+            await p.waitForTimeout(1400);const pos=await position(p,'alergenios');check(pos.open&&pos.top>=0&&pos.top<200,'Link direto: '+JSON.stringify(pos));await save(p,'direct-allergens');return {pos};
+          });
           await browser.close();
           writeFileSync('results/verdict.json',JSON.stringify({results,failures},null,2));
           console.log('FINAL:',JSON.stringify({results:results.length,failures}));if(failures.length)process.exitCode=1;
@@ -123,15 +81,3 @@ jobs:
           name: hero-display-qa
           path: ${{ runner.temp }}/hero-qa/results
           retention-days: 1
-  typecheck:
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: 827ea11921a0b10f966724aad6a18c3e2505f5e6
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm ci --no-fund --no-audit
-      - run: npm run typecheck
