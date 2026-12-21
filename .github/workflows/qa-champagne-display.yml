@@ -24,7 +24,7 @@ jobs:
           import { writeFileSync } from 'node:fs';
           import { execSync } from 'node:child_process';
           const old = 'https://93e82fcb-best-pizza-kebab.travisthejarvis.workers.dev/';
-          const url = 'https://preview-champanhe-hero-20261221-best-pizza-kebab.travisthejarvis.workers.dev/';
+          const url = 'https://374655ee-best-pizza-kebab.travisthejarvis.workers.dev/';
           const sizes = [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]];
           let browser;
           try { execSync('google-chrome --version',{stdio:'ignore'}); browser=await chromium.launch({channel:'chrome',headless:true}); }
@@ -73,7 +73,7 @@ jobs:
                 const samples=await p.evaluate(()=>window.__qaSamples);
                 const ds=samples.map(s=>s.dt).sort((a,b)=>a-b);
                 const distinct=new Set(samples.map(s=>Math.round(s.y))).size;
-                const round={destinationTop:dest.casa.y,scrollY:dest.scrollY,filmOpen:dest.frame,p95Ms:ds[Math.floor(ds.length*.95)],maxMs:ds.at(-1),movingFrames:distinct};
+                const round={destinationTop:dest.casa.y,scrollY:dest.scrollY,filmOpen:dest.frame,p95Ms:ds[Math.floor(ds.length*.95)],maxMs:ds.at(-1),above33:ds.filter(dt=>dt>33).length,movingFrames:distinct};
                 res.rounds.push(round);
                 if(dest.casa.y<40||dest.casa.y>150||dest.scrollY<200)failures.push(w+': destino desalinhado '+dest.casa.y);
                 if(distinct<4)failures.push(w+': sem deslocação progressiva observada');
@@ -88,9 +88,13 @@ jobs:
                 await p.getByRole('link',{name:'Continue to The place'}).waitFor();
                 await p.screenshot({path:'results/mobile-en.png'});
                 await p.getByRole('button',{name:'PT',exact:true}).click();
-                await p.getByRole('button',{name:'PIZZA',exact:true}).click();
-                await p.getByRole('heading',{name:'PIZZA SPECIAL KEBAB',exact:true}).waitFor();
-                await p.getByRole('button',{name:'DURUM KEBAB',exact:true}).click();
+                await p.locator('#topo .hero-showcase-panel button[aria-label="PIZZA"]').click();
+                await p.waitForTimeout(600);
+                const picked=await p.locator('#topo .hero-showcase-panel h3').textContent();
+                console.log('Specialty picked:',picked);
+                await p.screenshot({path:'results/mobile-specialty.png'});
+                if(!/pizza.*kebab/i.test(picked??''))failures.push('390: seletor de pizza não mudou o produto: '+picked);
+                await p.locator('#topo .hero-showcase-panel button[aria-label="DURUM KEBAB"]').click();
               }
               if(errors.length)failures.push(w+': runtime errors');
               results.push(res);console.log(JSON.stringify({w,h,after,res:res.rounds,errors}));
