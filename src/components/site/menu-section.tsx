@@ -248,7 +248,7 @@ export function MenuSection() {
           )}
         </div>
 
-        <details id="alergenios" className="mt-7 rounded-lg border-2 border-line bg-surface-card p-4 text-sm text-cream/85">
+        <details id="alergenios" tabIndex={-1} className="mt-7 rounded-lg border-2 border-line bg-surface-card p-4 text-sm text-cream/85">
           <summary className="min-h-11 cursor-pointer py-2 font-bold text-brand-yellow">
             {isPt ? "Informação sobre alergénios" : "Allergen information"}
           </summary>
