@@ -28,7 +28,7 @@ const SIGNATURE_DISHES: SignatureDish[] = [
   { id: "special-kebab", tag: "PIZZA", image: "/images/optimized/05_pizza.webp", sizeId: "small" },
   { id: "doner-mix-box", tag: "DONER MIX BOX", image: "/images/menu-optimized/uploaded/doner_box.webp" },
   { id: "crispy-chicken-burger", tag: "BURGER", image: "/images/menu-optimized/food/burger.webp" },
-  { id: "doner-falafel", tag: "FALAFEL", image: "/images/optimized/08_falafel.webp" },
+  { id: "doner-falafel", tag: "FALAFEL", image: "/images/real/real-falafel.webp" },
 ];
 
 const QUICK_QUESTIONS: { topic: InquiryTopic; pt: string; en: string }[] = [
@@ -87,41 +87,41 @@ export function Hero() {
   return (
     <section
       id="topo"
-      className="relative overflow-hidden border-b-4 border-black bg-brand-black text-cream"
+      className="hero-champagne relative overflow-hidden border-b-4 border-black bg-brand-black text-cream"
     >
       <motion.div
         aria-hidden="true"
         style={reduceMotion ? undefined : { y: dotsY }}
         className="absolute -inset-y-24 inset-x-0 bg-diner-dots opacity-40 pointer-events-none"
       />
-      <div className="relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:py-16">
-        <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-cream/80">
-          <span className="inline-flex items-center">
+      <div className="hero-shell relative mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-14 lg:py-16">
+        <p className="hero-meta mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm font-medium text-cream/80">
+          <span className="hero-status inline-flex items-center">
             <span className={`mr-2 inline-block size-2 rounded-full ${live.isOpen ? "bg-bolt" : "bg-red-500"}`} />
-            {t(live.label)}
+            <span className="hero-locality">Campanhã · </span>{t(live.label)}
           </span>
           <span aria-hidden="true" className="text-cream/30">·</span>
-          <span className="inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />{isPt ? "4,9 · 184 críticas no Google" : "4.9 · 184 Google reviews"}</span>
+          <span className="hero-rating inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />{isPt ? "4,9 · 184 críticas no Google" : "4.9 · 184 Google reviews"}</span>
           <span aria-hidden="true" className="text-cream/30">·</span>
-          <span className="inline-flex items-center"><ShieldCheck className="mr-1 size-3.5 text-brand-yellow" />Halal</span>
+          <span className="hero-halal inline-flex items-center"><ShieldCheck className="mr-1 size-3.5 text-brand-yellow" />Halal</span>
         </p>
 
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-6 flex flex-col items-start">
-            <h1 className=" font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.88] uppercase tracking-tight text-white">
+        <div className="hero-grid grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="hero-copy lg:col-span-6 flex flex-col items-start">
+            <h1 className="hero-title font-display uppercase">
               BEST KEBAB
               <br />
-              <span className="mt-1 inline-block text-brand-red">
+              <span className="hero-title-accent inline-block">
                 &amp; PIZZA
               </span>
             </h1>
-            <p className="mt-5 max-w-xl text-lg sm:text-xl font-medium text-cream/90 leading-snug">
+            <p className="hero-lead mt-5 max-w-xl text-lg sm:text-xl font-medium text-cream/90 leading-snug">
               {isPt
                 ? "Kebab e pizza na Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway — e aqui a quantidade é generosa."
                 : "Kebab and pizza at Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers and takeaway — and the portions here are generous."}
             </p>
             <motion.div
-              className="mt-7 w-full max-w-xl"
+              className="hero-actions mt-7 w-full max-w-xl"
               initial={reduceMotion ? false : { opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
@@ -221,8 +221,8 @@ export function Hero() {
 
           </div>
 
-          <div className="lg:col-span-6">
-            <div className="relative overflow-hidden rounded-xl border-4 border-black bg-surface-card p-4 sm:p-6 shadow-fastfood">
+          <div className="hero-showcase lg:col-span-6">
+            <div className="hero-showcase-panel relative overflow-hidden rounded-xl border-4 border-black bg-surface-card p-4 sm:p-6 shadow-fastfood">
               <div className="mb-4 flex items-center justify-between border-b-2 border-black pb-3">
                 <span className="flex items-center gap-2 font-display text-xl uppercase tracking-wider text-white">
                   <Flame className="size-5 text-brand-red" />
