@@ -460,7 +460,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   font-size: .875rem;
   margin-left: .3em;
 }
-#topo .hero-actions a[href="#menu-quick"] { min-height: 44px !important; font-size: 1rem !important; }
+#topo .hero-primary a[href="#menu-quick"] { min-height: 44px !important; font-size: 1rem !important; }
 #topo .hero-champagne :focus-visible,
 #topo :is(.hero-copy,.hero-actions) :focus-visible {
   outline: 3px solid #22201E;
@@ -629,7 +629,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   }
   #topo .hero-meta { gap: .35rem .55rem; }
   #topo .hero-rating { font-size: clamp(.94rem,4.2vw,1.1rem); padding: .5rem .8rem; }
-  #topo .hero-actions > div:first-child { align-items: stretch; }
+
   #topo .hero-showcase-panel .grid { gap: clamp(.25rem,1.5vw,.5rem); }
   #topo .hero-showcase-panel .grid button { min-width: 0; min-height: 44px; }
 }
@@ -647,4 +647,28 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
 }
 @media (prefers-reduced-motion: reduce) {
   #topo .hero-journey-cue { transition: none; }
+}
+
+/* Atalhos reais para os três percursos: pedir, comparar e verificar. */
+#topo .hero-primary { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .85rem; margin-top: 1rem; }
+#topo .hero-shortcuts { display: flex; align-items: center; gap: 1rem; }
+#topo .hero-shortcuts a { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: .35rem; color: #22201E; font-size: .95rem; font-weight: 750; text-decoration: underline; text-underline-offset: .22em; }
+#topo .hero-shortcuts a[href="#especialidades"] { display: none; }
+#topo .hero-meta a { text-decoration: none; min-height: 44px; }
+#topo .hero-meta a.hero-status { text-decoration: underline; text-underline-offset: .22em; }
+#topo .hero-meta a:hover, #topo .hero-shortcuts a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+#topo .hero-meta a:focus-visible { outline: 3px solid #22201E; outline-offset: 3px; }
+#topo .hero-showcase-panel button:focus-visible { outline: 3px solid #FFF4E2; outline-offset: 3px; }
+#topo .hero-actions { margin-top: 0; }
+#topo .hero-actions > p:first-child { margin-top: .55rem; }
+#especialidades, #horario, #avaliacoes { scroll-margin-top: 96px; }
+#alergenios { scroll-margin-top: 156px; }
+@media (max-width: 767px) {
+  #topo .hero-primary { order: 3; display: block; margin-top: .45rem; }
+  #topo .hero-shortcuts { justify-content: center; gap: 1.5rem; }
+  #topo .hero-shortcuts a[href="#especialidades"] { display: inline-flex; }
+  #topo .hero-lead { order: 4; margin-top: .25rem; }
+  #topo .hero-actions { order: 5; margin-top: .65rem; }
+  #topo .hero-showcase { order: 6; }
+  #especialidades, #alergenios, #horario, #avaliacoes { scroll-margin-top: calc(60px + env(safe-area-inset-top,0px)) !important; }
 }
