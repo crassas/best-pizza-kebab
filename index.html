@@ -67,6 +67,7 @@
       "url": "https://bestpizzaandkebab.pt/",
       "telephone": "+351920163613",
       "priceRange": "€",
+      "image": "https://bestpizzaandkebab.pt/og.jpg",
       "address": {
         "@type": "PostalAddress",
         "streetAddress": "Rua de São Roque da Lameira 2346",
@@ -89,23 +90,12 @@
           "name": "Porto"
         }
       ],
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 41.1573572,
-        "longitude": -8.5880384
-      },
-      "servesCuisine": [
-        "Kebab",
-        "Pizza",
-        "Comida Indiana"
-      ],
-      "image": "https://bestpizzaandkebab.pt/og.jpg",
-      "hasMenu": "https://bestpizzaandkebab.pt/#menu-quick",
       "sameAs": [
         "https://www.google.com/maps/search/?api=1&query=Best%20Kebab%20%26%20Pizza%20Porto&query_place_id=ChIJZwseeQBlJA0RFqu3nPEOAvg",
         "https://food.bolt.eu/pt-pt/437/p/191572-best-kebab-pizza",
         "https://www.ubereats.com/pt-en/store/best-kebab-%26-pizza/J3MzFmc1VcSlu0T7FKhxPA"
       ],
+      "hasMenu": "https://bestpizzaandkebab.pt/#menu-quick",
       "openingHoursSpecification": [
         {
           "@type": "OpeningHoursSpecification",
@@ -142,6 +132,16 @@
           "opens": "15:30",
           "closes": "00:00"
         }
+      ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 41.1573572,
+        "longitude": -8.5880384
+      },
+      "servesCuisine": [
+        "Kebab",
+        "Pizza",
+        "Comida Indiana"
       ]
     }
   ]
@@ -189,5 +189,6 @@
       </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <script defer src="/resultados.js"></script>
+</body>
 </html>
