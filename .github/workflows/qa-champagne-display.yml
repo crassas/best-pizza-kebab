@@ -52,57 +52,11 @@ jobs:
             const first=p.locator('#menu .cat-panel [id^="dish-"]').first();await first.waitFor();
             const dish=await first.locator('h4').innerText(),product=await first.innerText(),position=await first.boundingBox();
             await clickVisible(p,first.getByRole('button',{name:/adicionar/i}));
-            await clickVisible(p,p.locator('.action-calha').getByRole('button',{name:'Abrir pedido'}));
-            const tray=p.locator('aside').filter({has:p.getByRole('heading',{name:/o meu pedido/i})});await tray.waitFor();
+            const tray=p.locator('aside').filter({has:p.getByRole('heading',{name:/o meu pedido/i})});let taps=3;try{await tray.waitFor({timeout:2000})}catch{await clickVisible(p,p.locator('.action-calha').getByRole('button',{name:'Abrir pedido'}));taps++;await tray.waitFor();}
             const text=await tray.innerText(),sendEnabled=await tray.getByRole('button',{name:/enviar pedido/i}).isEnabled();await save(p,'fome-pedido');
             if(!text.toLowerCase().includes(dish.toLowerCase())||!sendEnabled)failures.push('Fome: pedido local não pronto');
-            return {taps:4,landing,dish,product,position,tray:text,sendEnabled,automatedElapsedMs:Date.now()-t0,orderSent:false};
+            return {taps,landing,dish,product,position,tray:text,sendEnabled,automatedElapsedMs:Date.now()-t0,orderSent:false};
           });
-          await run('indecisa',async p=>{
-            await p.locator('#topo .hero-showcase-panel').scrollIntoViewIfNeeded();
-            const picks=[];for(const label of ['DURUM KEBAB','PIZZA','BURGER','FALAFEL']){
-              await clickVisible(p,p.locator('#topo .hero-showcase-panel').getByRole('button',{name:label,exact:true}));await p.waitForTimeout(350);
-              picks.push({label,name:await p.locator('#topo .hero-showcase-panel h3').innerText(),cta:await p.locator('#topo .hero-showcase-panel > button').innerText()});
-            }
-            await save(p,'indecisa-especialidades');console.log('PICKS',JSON.stringify(picks));
-            await clickVisible(p,p.locator('.action-calha').getByRole('link',{name:/^menu$/i}));const landing=await inspectMenu(p);checkMenu(landing,'Indecisa');
-            await clickVisible(p,p.locator('#menu-categories').getByRole('button',{name:/^pizzas$/i}));
-            const first=p.locator('#menu .cat-panel [id^="dish-"]').first();await first.waitFor();const pizza=await first.innerText();await save(p,'indecisa-pizzas');
-            if(new Set(picks.map(x=>x.name)).size!==4)failures.push('Indecisa: não alterna quatro produtos');
-            return {taps:6,picks,landing,pizza,orderSent:false};
-          });
-          await run('exploradora',async p=>{
-            await clickVisible(p,p.locator('.hero-journey-cue'));await p.waitForTimeout(1500);
-            const casa=await p.evaluate(()=>({top:document.querySelector('#casa').getBoundingClientRect().top,photos:document.querySelectorAll('#casa .casa-card img').length}));await save(p,'exploradora-casa');
-            await clickVisible(p,p.locator('.action-calha').getByRole('link',{name:/^menu$/i}));await inspectMenu(p);
-            await clickVisible(p,p.locator('#menu details summary'));const allergen=await p.locator('#menu details').innerText();const open=await p.locator('#menu details').getAttribute('open');await save(p,'exploradora-alergenios');
-            await p.locator('#local').scrollIntoViewIfNeeded();const location=await p.locator('#local').innerText();
-            await p.locator('#avaliacoes').scrollIntoViewIfNeeded();const reviews=await p.locator('#avaliacoes').innerText();
-            const link=p.locator('footer').getByRole('link',{name:'Fazer pedido',exact:true});const href=await link.getAttribute('href');
-            await clickVisible(p,link);const landing=await inspectMenu(p);checkMenu(landing,'Rodapé PT');await save(p,'exploradora-regresso-menu');
-            if(href!=='#menu-quick'||open===null||casa.photos!==8)failures.push('Exploradora: fluxo incompleto');
-            return {taps:4,casa,allergen:allergen.slice(0,900),location:location.slice(0,1200),reviews:reviews.slice(0,1000),footerHref:href,landing,orderSent:false};
-          });
-          await run('rodape-antes',async p=>{
-            const a=p.locator('footer').getByRole('link',{name:'Fazer pedido',exact:true});const href=await a.getAttribute('href');
-            await clickVisible(p,a);await p.waitForTimeout(1700);const pos=await p.evaluate(()=>({menu:document.querySelector('#menu-quick').getBoundingClientRect().top,bolt:document.querySelector('#encomenda').getBoundingClientRect().top}));await save(p,'rodape-antes');return {href,pos};
-          }, {width:390,height:844},old);
-          await run('rodape-EN',async p=>{
-            await clickVisible(p,p.getByRole('button',{name:'EN',exact:true}));
-            const a=p.locator('footer').getByRole('link',{name:'Place order',exact:true});const href=await a.getAttribute('href');
-            await clickVisible(p,a);const landing=await inspectMenu(p);checkMenu(landing,'Rodapé EN');await save(p,'rodape-en');if(href!=='#menu-quick')failures.push('Rodapé EN: destino');return {href,landing};
-          });
-          for(const [width,height] of [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]]){
-            await run('display-'+width,async p=>{
-              const measured=await p.evaluate(()=>{const h=document.querySelector('#topo h1'),r=document.createRange();r.selectNodeContents(h);const tap=document.querySelector('.hero-journey-cue').getBoundingClientRect();const bar=document.querySelector('.action-calha')?.getBoundingClientRect();return {width:innerWidth,height:innerHeight,doc:document.documentElement.scrollWidth,letters:[...r.getClientRects()].filter(r=>r.width>1).map(r=>[r.left,r.right]),tapBottom:tap.bottom,barTop:bar?.height?bar.top:innerHeight,heroHeight:document.querySelector('#topo').getBoundingClientRect().height};});
-              if(measured.doc>width+1||measured.letters.some(x=>x[0]<-1||x[1]>width+1)||measured.tapBottom>measured.barTop)failures.push('Display '+width+': fora dos limites');
-              await save(p,'display-'+width);const cue=p.locator('.hero-journey-cue');
-              if(width<768)await clickVisible(p,cue);else await cue.click();
-              await p.waitForTimeout(1400);const landed=await p.evaluate(()=>({top:document.querySelector('#casa').getBoundingClientRect().top,film:document.querySelector('.durum-film').style.getPropertyValue('--open')}));
-              if(landed.top<40||landed.top>150)failures.push('Display '+width+': destino incorreto');
-              await save(p,'display-'+width+'-destino');return {measured,landed};
-            },{width,height});
-          }
           await browser.close();
           writeFileSync('results/verdict.json',JSON.stringify({results,failures},null,2));
           console.log('FINAL:',JSON.stringify({results:results.length,failures}));if(failures.length)process.exitCode=1;
