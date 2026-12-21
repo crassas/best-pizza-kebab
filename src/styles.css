@@ -596,7 +596,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
     position: absolute;
     left: 53.6%;
     top: 28%;
-    bottom: 9%;
+    bottom: max(9%, calc(100% - 100svh + 100px));
     width: clamp(90px, 10.2vw, 144px);
     transform: translateX(-50%);
     z-index: 2;
@@ -604,7 +604,17 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   #topo .hero-journey-cue { flex-direction: column; padding: .55rem .65rem; }
 }
 @media (min-width: 768px) and (max-width: 1023px) {
+  #topo.hero-champagne::before {
+    background: linear-gradient(90deg, rgba(255,244,226,.90), rgba(246,220,167,.73) 30%, rgba(246,220,167,.35) 48%, transparent 76%);
+  }
+  #topo .hero-shell { padding-block: 2rem 2.5rem; }
+  #topo .hero-grid { grid-template-columns: minmax(0,1.07fr) minmax(0,1fr); gap: 1.5rem; align-items: start; }
+  #topo .hero-grid > * { grid-column: auto; }
+  #topo .hero-title { font-size: clamp(3.9rem,8vw,5.1rem); }
   #topo .hero-journey { margin-top: .85rem; }
+  #topo .hero-lead { margin-top: .85rem; }
+  #topo .hero-actions { margin-top: 1rem; }
+  #topo .hero-showcase-panel { padding: .9rem; }
 }
 @media (max-width: 767px) {
   #casa { scroll-margin-top: calc(60px + env(safe-area-inset-top,0px)) !important; }
@@ -623,7 +633,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   #topo .hero-showcase-panel .grid { gap: clamp(.25rem,1.5vw,.5rem); }
   #topo .hero-showcase-panel .grid button { min-width: 0; min-height: 44px; }
 }
-@media (min-width: 1024px) and (max-height: 850px) {
+@media (min-width: 1024px) and (max-height: 950px) {
   #topo .hero-shell { padding-top: 1.8rem; padding-bottom: 2.5rem; }
   #topo .hero-meta { margin-bottom: 1rem; }
   #topo .hero-title { font-size: clamp(4.4rem,8vw,7.2rem); }
@@ -631,6 +641,9 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   #topo .hero-actions { margin-top: 1rem; }
   #topo .hero-actions figure { margin-top: .8rem; }
   #topo .hero-showcase-panel { padding: 1rem; }
+}
+@media (min-width: 1024px) and (max-height: 850px) {
+  #topo .hero-showcase-panel .cine-soft { aspect-ratio: 2 / 1 !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   #topo .hero-journey-cue { transition: none; }
