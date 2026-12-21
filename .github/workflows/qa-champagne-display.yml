@@ -1,0 +1,117 @@
+name: QA isolado - hero champanhe
+on:
+  push:
+    branches: [qa-champagne-display-20261221]
+permissions:
+  contents: read
+jobs:
+  display:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Preparar Playwright
+        run: |
+          npm install --prefix "$RUNNER_TEMP/hero-qa" --no-fund --no-audit playwright
+          if ! command -v google-chrome >/dev/null; then
+            "$RUNNER_TEMP/hero-qa/node_modules/.bin/playwright" install --with-deps chromium
+          fi
+      - name: Verificar preview real
+        run: |
+          mkdir -p "$RUNNER_TEMP/hero-qa/results"
+          cd "$RUNNER_TEMP/hero-qa"
+          cat > qa.mjs <<'JS'
+          import { chromium } from 'playwright';
+          import { writeFileSync } from 'node:fs';
+          import { execSync } from 'node:child_process';
+          const old = 'https://93e82fcb-best-pizza-kebab.travisthejarvis.workers.dev/';
+          const url = 'https://preview-champanhe-hero-20261221-best-pizza-kebab.travisthejarvis.workers.dev/';
+          const sizes = [[320,568],[390,844],[430,932],[768,1024],[1024,768],[1280,800],[1440,900]];
+          let browser;
+          try { execSync('google-chrome --version',{stdio:'ignore'}); browser=await chromium.launch({channel:'chrome',headless:true}); }
+          catch { browser=await chromium.launch({headless:true}); }
+          const results=[], failures=[];
+          const wait = ms=>new Promise(r=>setTimeout(r,ms));
+          const load = async (p, address) => {
+            await p.goto(address+'?analytics=exclude',{waitUntil:'domcontentloaded',timeout:45000});
+            await p.locator('#topo h1').waitFor({timeout:15000});
+            await p.evaluate(()=>document.fonts.ready);
+            await p.waitForTimeout(500);
+          };
+          const metrics=()=> {
+            const rect=s=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,bottom:r.bottom};};
+            const h=document.querySelector('#topo h1'), range=document.createRange();range.selectNodeContents(h);
+            const titleRanges=[...range.getClientRects()].filter(r=>r.width>1&&r.height>1).map(r=>({left:r.left,right:r.right,top:r.top,bottom:r.bottom}));
+            return {viewport:[innerWidth,innerHeight],documentWidth:document.documentElement.scrollWidth,title:rect('#topo h1'),titleRanges,hero:rect('#topo'),tap:rect('.hero-journey-cue'),rating:rect('#topo .hero-rating'),bar:rect('.action-calha'),casa:rect('#casa'),frame:document.querySelector('.durum-film')?.style.getPropertyValue('--open'),scrollY,lang:document.documentElement.lang};
+          };
+          try {
+            const probe=await browser.newPage();
+            let ready=false;
+            for(let i=0;i<18;i++){
+              try {await load(probe,url);ready=await probe.locator('.hero-journey').count()>0;if(ready)break;}catch(e){console.log('Preview a preparar:',String(e).slice(0,120));}
+              await wait(10000);
+            }
+            await probe.close();
+            if(!ready)throw Error('A versão nova ainda não está disponível.');
+            for(const [w,h] of sizes){
+              const mobile=w<768, context=await browser.newContext({viewport:{width:w,height:h},isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1});
+              const p=await context.newPage(), errors=[];
+              p.on('pageerror',e=>errors.push(String(e.message)));
+              await load(p,old);const before=await p.evaluate(metrics);
+              await p.screenshot({path:'results/before-'+w+'.png'});
+              await load(p,url);const after=await p.evaluate(metrics);
+              await p.screenshot({path:'results/after-'+w+'.png'});
+              const res={w,h,before,after,errors,rounds:[]};
+              if(after.documentWidth>w+1)failures.push(w+': overflow do documento');
+              if(after.titleRanges.some(r=>r.left< -1||r.right>w+1))failures.push(w+': letras cortadas');
+              if(mobile && (!after.tap || after.tap.bottom>Math.min(h,after.bar?.y??h)||after.tap.y<0))failures.push(w+': atalho fora do primeiro ecrã');
+              for(let i=0;i<(w===390?3:1);i++){
+                if(i>0)await load(p,url);
+                await p.evaluate(()=>{window.__qaSamples=[];const start=performance.now();let last=start;function frame(now){window.__qaSamples.push({dt:now-last,y:scrollY});last=now;if(now-start<1500)requestAnimationFrame(frame);}requestAnimationFrame(frame);});
+                if(mobile)await p.locator('.hero-journey-cue').tap();else await p.locator('.hero-journey-cue').click();
+                await p.waitForTimeout(1700);
+                const dest=await p.evaluate(metrics);
+                const samples=await p.evaluate(()=>window.__qaSamples);
+                const ds=samples.map(s=>s.dt).sort((a,b)=>a-b);
+                const distinct=new Set(samples.map(s=>Math.round(s.y))).size;
+                const round={destinationTop:dest.casa.y,scrollY:dest.scrollY,filmOpen:dest.frame,p95Ms:ds[Math.floor(ds.length*.95)],maxMs:ds.at(-1),movingFrames:distinct};
+                res.rounds.push(round);
+                if(dest.casa.y<40||dest.casa.y>150||dest.scrollY<200)failures.push(w+': destino desalinhado '+dest.casa.y);
+                if(distinct<4)failures.push(w+': sem deslocação progressiva observada');
+                if(i===0)await p.screenshot({path:'results/destination-'+w+'.png'});
+                await p.goBack();
+                await p.waitForTimeout(1000);
+                if(await p.evaluate(()=>scrollY)>150)failures.push(w+': regresso não voltou ao topo');
+              }
+              if(w===390){
+                await load(p,url);
+                await p.getByRole('button',{name:'EN',exact:true}).click();
+                await p.getByRole('link',{name:'Continue to The place'}).waitFor();
+                await p.screenshot({path:'results/mobile-en.png'});
+                await p.getByRole('button',{name:'PT',exact:true}).click();
+                await p.getByRole('button',{name:'PIZZA',exact:true}).click();
+                await p.getByRole('heading',{name:'PIZZA SPECIAL KEBAB',exact:true}).waitFor();
+                await p.getByRole('button',{name:'DURUM KEBAB',exact:true}).click();
+              }
+              if(errors.length)failures.push(w+': runtime errors');
+              results.push(res);console.log(JSON.stringify({w,h,after,res:res.rounds,errors}));
+              await context.close();
+            }
+            const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+            await load(p,url);await p.locator('.hero-journey-cue').click();await p.waitForTimeout(250);
+            const reduced=await p.evaluate(metrics);results.push({reduced});
+            if(reduced.casa.y<40||reduced.casa.y>150)failures.push('movimento reduzido: destino incorreto');
+            await p.close();
+          }catch(e){failures.push(String(e.stack||e));}
+          finally{await browser.close();}
+          writeFileSync('results/verdict.json',JSON.stringify({results,failures},null,2));
+          console.log('FINAL:',JSON.stringify({results:results.length,failures}));
+          if(failures.length)process.exitCode=1;
+          JS
+          node qa.mjs
+      - name: Guardar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hero-display-qa
+          path: ${{ runner.temp }}/hero-qa/results
+          retention-days: 1
