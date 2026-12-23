@@ -1,0 +1,107 @@
+name: QA isolado - percurso menu
+on:
+  push:
+    branches: [qa/viagem-menu-20261223]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-fund --no-audit
+      - run: npm run typecheck
+      - run: npm run build:cloudflare
+      - name: Testar percursos sem submeter pedidos
+        shell: bash
+        run: |
+          set -e
+          mkdir -p results
+          ./node_modules/.bin/vite preview --config vite.cloudflare.config.ts --host 127.0.0.1 --port 4173 --strictPort > /tmp/qa-menu-server.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ > /dev/null && break; sleep 1; done
+          if ! command -v google-chrome >/dev/null; then ./node_modules/.bin/playwright install --with-deps chromium; fi
+          cat > qa-menu.mjs <<'JS'
+          import assert from 'node:assert/strict';
+          import { chromium } from 'playwright';
+          import { writeFileSync } from 'node:fs';
+          import { execSync } from 'node:child_process';
+          let browser;try{execSync('google-chrome --version',{stdio:'ignore'});browser=await chromium.launch({channel:'chrome',headless:true})}catch{browser=await chromium.launch({headless:true})}
+          const results=[], failures=[];
+          const base='http://127.0.0.1:4173/?analytics=exclude';
+          const wait=async p=>{await p.waitForTimeout(1400)};
+          const top=async(p,id)=>p.evaluate(id=>document.getElementById(id)?.getBoundingClientRect().top??null,id);
+          const align=async(p,id)=>{await wait(p);const y=await top(p,id);assert.ok(y>=0&&y<180,id+' top='+y);return y};
+          const go=async p=>{await p.goto(base,{waitUntil:'domcontentloaded'});await p.locator('#topo h1').waitFor();await p.locator('#menu-quick').waitFor({state:'attached'});await p.evaluate(()=>document.fonts.ready);};
+          const test=async(name,viewport,fn,reducedMotion='no-preference')=>{
+            const mobile=viewport.width<768;
+            const c=await browser.newContext({viewport,isMobile:mobile,hasTouch:mobile,deviceScaleFactor:1,reducedMotion});
+            const p=await c.newPage();p.setDefaultTimeout(12000);
+            const errors=[];p.on('pageerror',e=>errors.push(e.message));
+            try{await go(p);let data=await fn(p);assert.deepEqual(errors,[]);results.push({name,...data});console.log('PASS',name,JSON.stringify(data));}
+            catch(e){failures.push({name,error:String(e.stack||e),errors});console.log('FAIL',name,String(e));await p.screenshot({path:'results/error-'+name+'.png'}).catch(()=>{})}
+            finally{await c.close()}
+          };
+          for(const [width,height] of [[320,568],[390,844],[430,932]]){
+            await test('mobile-'+width,{width,height},async p=>{
+              assert.equal(await p.locator('#menu-categories').isVisible(),false);
+              const order=await p.locator('.action-calha li').allTextContents();
+              assert.match(order[0],/WhatsApp/i);assert.match(order[1],/Ligar/i);assert.match(order[2],/Menu/i);assert.match(order[3],/O Meu Pedido/i);
+              await p.locator('.action-calha a[href="#menu-quick"]').click();
+              const menuTop=await align(p,'menu-quick');
+              assert.equal(await p.locator('[data-menu-category]').count(),10);
+              await p.screenshot({path:'results/menu-'+width+'.png'});
+              await p.locator('[data-menu-category="kebabs"]').click();
+              await p.locator('#menu-kebabs').waitFor({state:'visible'});
+              const panelTop=await align(p,'menu-selection');
+              assert.equal(await p.locator('#menu .cat-panel').count(),1);
+              await p.screenshot({path:'results/panel-'+width+'.png'});
+              const first=p.locator('#menu-kebabs [id^="dish-"]').first();
+              await first.getByRole('button',{name:/adicionar/i}).click();
+              const drawer=p.locator('aside').filter({has:p.getByRole('heading',{name:/o meu pedido/i})});
+              await drawer.waitFor();assert.ok(await drawer.getByRole('button',{name:/enviar pedido/i}).isEnabled());
+              await drawer.getByRole('button',{name:/fechar pedido/i}).click();
+              await p.locator('#menu .back-cats').click();
+              const backTop=await align(p,'menu-quick');
+              assert.equal(await p.locator('[data-menu-category]').count(),10);
+              assert.equal(await p.evaluate(()=>document.activeElement?.getAttribute('data-menu-category')),'kebabs');
+              await p.locator('.veg-toggle').click();
+              await p.locator('#casa a[href="#menu-pasta"]').click();
+              await p.locator('#menu-pasta').waitFor({state:'visible'});
+              assert.equal(await p.locator('.veg-toggle').getAttribute('aria-pressed'),'false');
+              await align(p,'menu-selection');
+              assert.equal(await p.locator('#menu .cat-panel').count(),1);
+              await p.locator('.action-calha a[href="#menu-quick"]').click();
+              await align(p,'menu-quick');
+              assert.equal(await p.locator('[data-menu-category]').count(),10);
+              assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
+              return {menuTop,panelTop,backTop,order,orderSent:false};
+            },width===320?'reduce':'no-preference');
+          }
+          await test('deep-links',{width:390,height:844},async p=>{
+            await p.goto(base+'#menu-categories');await p.locator('[data-menu-category]').first().waitFor();const overviewTop=await align(p,'menu-quick');
+            await p.goto(base+'#menu-pasta');await p.locator('#menu-pasta').waitFor({state:'visible'});const panelTop=await align(p,'menu-selection');
+            await p.goto(base+'#alergenios');await p.locator('#alergenios[open]').waitFor();return {overviewTop,panelTop,allergens:true};
+          });
+          await test('desktop',{width:1440,height:900},async p=>{
+            assert.ok(await p.locator('#menu-categories').isVisible());
+            await p.locator('[data-menu-category="pizza"]').click();
+            await p.locator('#menu-pizzas').waitFor({state:'visible'});
+            const panelTop=await align(p,'menu-selection');
+            await p.locator('#menu .back-cats').click();await p.locator('[data-menu-category="pizza"]').waitFor();await align(p,'menu-quick');
+            assert.equal(await p.evaluate(()=>document.activeElement?.getAttribute('data-menu-category')),'pizza');
+            return {panelTop};
+          });
+          await browser.close();writeFileSync('results/verdict.json',JSON.stringify({results,failures},null,2));console.log('FINAL:',JSON.stringify({passed:results.length,failures}));if(failures.length)process.exitCode=1;
+          JS
+          node qa-menu.mjs
+      - name: Guardar evidências
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: qa-menu-journey
+          path: results
+          retention-days: 1
