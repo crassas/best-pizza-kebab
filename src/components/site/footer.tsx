@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { analyticsConsentGranted, setAnalyticsConsent } from "@/lib/analytics";
+import { analyticsConsentGranted, setAnalyticsConsent, trackEvent } from "@/lib/analytics";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -44,7 +44,9 @@ export function Footer() {
 
   const handleAnchor = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
     e.preventDefault();
-    scrollToElement(targetId, 80);
+    const isMenu = targetId === "menu-quick";
+    if (isMenu) trackEvent("menu_view", { from: "footer_order" });
+    scrollToElement(targetId, isMenu ? (window.matchMedia("(max-width: 767px)").matches ? 60 : 128) : 80);
   };
 
   return (
@@ -90,7 +92,7 @@ export function Footer() {
                   {[
                     { id: "menu", label: t(copy.navMenu) },
                     { id: "destaques", label: isPt ? "Mais pedidos" : "Top sellers" },
-                    { id: "encomenda", label: settings.isOnlineOrderingPaused ? (isPt ? "Pedidos pausados" : "Orders paused") : (isPt ? "Fazer pedido" : "Place order") },
+                    { id: settings.isOnlineOrderingPaused ? "estado-encerramento" : "menu-quick", label: settings.isOnlineOrderingPaused ? (isPt ? "Pedidos pausados" : "Orders paused") : (isPt ? "Fazer pedido" : "Place order") },
                     { id: "avaliacoes", label: t(copy.navReviews) },
                     { id: "local", label: isPt ? "Localização" : "Location" },
                   ].map((item) => (

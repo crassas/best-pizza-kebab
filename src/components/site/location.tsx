@@ -69,7 +69,7 @@ export function Location() {
             </a>
           </article>
 
-          <article className="local-glass p-5 sm:p-6">
+          <article id="horario" className="local-glass p-5 sm:p-6" tabIndex={-1}>
             <HoursBlock />
           </article>
         </div>
