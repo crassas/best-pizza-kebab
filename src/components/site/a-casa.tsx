@@ -1,4 +1,6 @@
 import { useI18n } from "@/lib/i18n";
+import { getCategoryAnchor } from "@/lib/restaurant";
+import { scrollToElement } from "@/lib/scroll";
 
 /**
  * "A casa": as fotografias verdadeiras do espaço e de quem está ao balcão.
@@ -49,10 +51,22 @@ export function ACasa() {
             {isPt ? "Também há" : "Also on the menu"}
           </h3>
           <ul className="mt-4 grid gap-x-10 gap-y-2 text-base font-medium text-cream/90 sm:grid-cols-2">
-            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>Pasta</span></li>
-            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>{isPt ? "Hambúrgueres" : "Burgers"}</span></li>
-            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>{isPt ? "Pratos indianos" : "Indian dishes"}</span></li>
-            <li className="flex justify-between gap-4 border-b border-cream/10 pb-2"><span>{isPt ? "Noodles chineses — vegetariano, frango e legumes, camarão" : "Chinese noodles — vegetarian, chicken and vegetables, shrimp"}</span></li>
+            {[
+              { id: "pasta", label: isPt ? "Massas & Asiático" : "Pasta & Asian" },
+              { id: "burgers", label: isPt ? "Hambúrgueres" : "Burgers" },
+              { id: "indian", label: isPt ? "Pratos indianos" : "Indian dishes" },
+            ].map(({ id, label }) => (
+              <li key={id} className="border-b border-cream/10">
+                <a href={`#${getCategoryAnchor(id)}`} onClick={(e) => {
+                  e.preventDefault();
+                  const mobile = window.matchMedia("(max-width: 767px)").matches;
+                  window.dispatchEvent(new CustomEvent("select-menu-category", { detail: { categoryId: id, navigate: mobile } }));
+                  if (!mobile) scrollToElement("menu-quick", 128);
+                }} className="flex min-h-11 items-center justify-between gap-4 py-1 underline underline-offset-4">
+                  {label}
+                </a>
+              </li>
+            ))}
           </ul>
           <p className="mt-4 text-sm font-medium text-cream/80">
             {isPt ? "Liga 920 163 613, encomenda e levanta na loja." : "Call 920 163 613, order ahead and pick up in store."}
