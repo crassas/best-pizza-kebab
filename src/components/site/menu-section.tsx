@@ -95,12 +95,13 @@ export function MenuSection() {
     else setNavigation(null);
   }, [clearSearch]);
 
-  // One native transition after React has mounted the chosen panel. No forced scroll on desktop.
+  // One native transition after React has mounted the chosen panel.
   useEffect(() => {
-    if (!navigation || !window.matchMedia("(max-width: 767px)").matches) return;
+    if (!navigation) return;
     const frame = requestAnimationFrame(() => {
       const strip = document.querySelector<HTMLElement>(".menu-strip");
-      const offset = Math.max(60, (strip?.getBoundingClientRect().height ?? 46) + 12);
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      const offset = mobile ? Math.max(60, (strip?.getBoundingClientRect().height ?? 46) + 12) : 128;
       if (navigation.categoryId === "all") {
         if (overviewRef.current) overviewRef.current.scrollLeft = overviewPosition.current;
         const tile = navigation.returnTo && Array.from(overviewRef.current?.querySelectorAll<HTMLButtonElement>("[data-menu-category]") ?? []).find((button) => button.dataset.menuCategory === navigation.returnTo);
@@ -117,10 +118,13 @@ export function MenuSection() {
 
   useEffect(() => {
     const scrollToCategory = (catId: string, navigate = false) => {
-      if (!catId || catId === "all" || catId === "menu-categories" || catId === "menu-quick") return handleSelect("all", false);
+      if (!catId || catId === "all" || catId === "menu-categories" || catId === "menu-quick") return handleSelect("all", Boolean(catId) && navigate);
       const clean = catId.startsWith("menu-") ? catId.slice(5) : catId;
       const matched = clean === "pizzas" ? "pizza" : clean;
-      if (visibleMenu.some((c) => c.id === matched)) handleSelect(matched, navigate);
+      if (visibleMenu.some((c) => c.id === matched)) {
+        setVegOnly(false);
+        handleSelect(matched, navigate);
+      }
     };
     const custom = (e: Event) => {
       const detail = (e as CustomEvent<string | { categoryId: string; navigate: boolean }>).detail;
