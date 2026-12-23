@@ -15,6 +15,7 @@ import {
 } from "@/lib/restaurant";
 import { cn } from "@/lib/utils";
 import { trackEvent } from "@/lib/analytics";
+import { scrollToElement } from "@/lib/scroll";
 
 const CATEGORY_IMAGES: Partial<Record<string, string>> = {
   kebabs: "/images/optimized/06_kebab_batatas-thumb.webp",
@@ -71,32 +72,68 @@ export function MenuSection() {
   const isPt = lang === "pt";
   const chipRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const categoriesNavRef = useRef<HTMLDivElement | null>(null);
+  const overviewRef = useRef<HTMLDivElement | null>(null);
+  const overviewPosition = useRef(0);
+  const lastCategory = useRef<string | null>(null);
+  const [navigation, setNavigation] = useState<{ categoryId: string; returnTo: string | null } | null>(null);
   const reduceMotion = useReducedMotion();
 
   const clearSearch = useCallback(() => {
     setSearch("");
   }, []);
 
-  const handleSelect = useCallback((categoryId: string) => {
+  const handleSelect = useCallback((categoryId: string, navigate = true) => {
+    const returnTo = lastCategory.current;
+    if (categoryId !== "all") {
+      if (overviewRef.current) overviewPosition.current = overviewRef.current.scrollLeft;
+      lastCategory.current = categoryId;
+    }
     clearSearch();
+    if (categoryId === "all") setVegOnly(false);
     setSelectedCategory(categoryId);
+    if (navigate) setNavigation({ categoryId, returnTo });
+    else setNavigation(null);
   }, [clearSearch]);
 
+  // One native transition after React has mounted the chosen panel. No forced scroll on desktop.
   useEffect(() => {
-    const scrollToCategory = (catId: string) => {
-      if (!catId || catId === "all" || catId === "menu-categories" || catId === "menu-quick") return handleSelect("all");
+    if (!navigation || !window.matchMedia("(max-width: 767px)").matches) return;
+    const frame = requestAnimationFrame(() => {
+      const strip = document.querySelector<HTMLElement>(".menu-strip");
+      const offset = Math.max(60, (strip?.getBoundingClientRect().height ?? 46) + 12);
+      if (navigation.categoryId === "all") {
+        if (overviewRef.current) overviewRef.current.scrollLeft = overviewPosition.current;
+        const tile = navigation.returnTo && Array.from(overviewRef.current?.querySelectorAll<HTMLButtonElement>("[data-menu-category]") ?? []).find((button) => button.dataset.menuCategory === navigation.returnTo);
+        tile && tile.focus({ preventScroll: true });
+        scrollToElement("menu-quick", offset);
+      } else {
+        const panel = document.getElementById(getCategoryAnchor(navigation.categoryId));
+        panel?.querySelector<HTMLElement>("h3")?.focus({ preventScroll: true });
+        scrollToElement("menu-selection", offset);
+      }
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [navigation]);
+
+  useEffect(() => {
+    const scrollToCategory = (catId: string, navigate = false) => {
+      if (!catId || catId === "all" || catId === "menu-categories" || catId === "menu-quick") return handleSelect("all", false);
       const clean = catId.startsWith("menu-") ? catId.slice(5) : catId;
       const matched = clean === "pizzas" ? "pizza" : clean;
-      if (visibleMenu.some((c) => c.id === matched)) handleSelect(matched);
+      if (visibleMenu.some((c) => c.id === matched)) handleSelect(matched, navigate);
     };
-    const custom = (e: Event) => scrollToCategory((e as CustomEvent<string>).detail);
+    const custom = (e: Event) => {
+      const detail = (e as CustomEvent<string | { categoryId: string; navigate: boolean }>).detail;
+      if (typeof detail === "string") scrollToCategory(detail);
+      else if (detail && typeof detail.categoryId === "string") scrollToCategory(detail.categoryId, detail.navigate);
+    };
     const hash = () => {
       const id = window.location.hash.slice(1);
       if (id === "alergenios") {
         const panel = document.getElementById(id);
         if (panel instanceof HTMLDetailsElement) panel.open = true;
       }
-      scrollToCategory(id);
+      scrollToCategory(id, true);
     };
     window.addEventListener("select-menu-category", custom);
     window.addEventListener("hashchange", hash);
@@ -109,8 +146,8 @@ export function MenuSection() {
     const chip = chipRefs.current[selectedCategory];
     if (!scroller || !chip) return;
     const left = chip.offsetLeft - (scroller.clientWidth - chip.offsetWidth) / 2;
-    scroller.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [selectedCategory]);
+    scroller.scrollTo({ left: Math.max(0, left), behavior: reduceMotion ? "auto" : "smooth" });
+  }, [selectedCategory, reduceMotion]);
 
   const filteredMenu = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -129,10 +166,10 @@ export function MenuSection() {
 
   const filtered = Boolean(search.trim() || vegOnly);
   const showCategoryOverview = selectedCategory === "all" && !filtered;
-  const displayedCategories = filtered ? filteredMenu : selectedCategory === "all" ? [] : filteredMenu.filter((c) => c.id === selectedCategory);
+  const displayedCategories = search.trim() || (filtered && selectedCategory === "all") ? filteredMenu : selectedCategory === "all" ? [] : filteredMenu.filter((c) => c.id === selectedCategory);
 
   return (
-    <section id="menu" className="relative scroll-mt-[calc(4rem+env(safe-area-inset-top))] border-t-4 border-black bg-brand-black text-cream">
+    <section id="menu" onKeyDown={(e) => { if (e.key === "Escape" && selectedCategory !== "all" && !(e.target instanceof HTMLInputElement)) { e.preventDefault(); handleSelect("all"); } }} className="relative scroll-mt-[calc(4rem+env(safe-area-inset-top))] border-t-4 border-black bg-brand-black text-cream">
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-10">
                 <h2 className="font-display text-4xl sm:text-6xl uppercase tracking-tight text-white leading-none">{isPt ? "Kebab no Porto, pizza em Campanhã" : "Kebab in Porto, pizza in Campanhã"}</h2>
         <p className="mt-2 text-sm sm:text-base text-muted max-w-2xl">{isPt ? "Escolhe a categoria e vais direto aos pratos. Logo abaixo tens a pesquisa, o filtro vegetariano e os alergénios." : "Pick a category and go straight to the dishes. Search, the vegetarian filter and allergens are right below."}</p>
@@ -145,7 +182,7 @@ export function MenuSection() {
             <span className="hidden rounded-full border-2 border-black bg-surface px-3 py-1 text-[10px] font-black uppercase text-muted sm:inline-flex">{visibleMenu.reduce((sum, category) => sum + category.items.length, 0)} {isPt ? "itens" : "items"}</span>
           </div>
         </div>
-        <div id="menu-categories" className="relative z-20 mt-3 border-y-2 border-black bg-surface/95 md:sticky md:top-[calc(5rem+env(safe-area-inset-top))] md:z-30 md:backdrop-blur-md"><div className="mx-auto max-w-7xl"><div ref={categoriesNavRef} className="no-scrollbar flex touch-pan-x gap-2 overflow-x-auto px-4 py-2.5 sm:px-6"><button type="button" ref={(el)=>{chipRefs.current.all=el}} onClick={()=>handleSelect("all")} className={cn("relative z-10 h-10 shrink-0 rounded-md border-2 border-black px-4 text-xs sm:text-sm font-black uppercase tracking-wider transition-all shadow-xs", selectedCategory === "all" && !filtered ? "bg-brand-red text-white shadow-fastfood-red" : "bg-surface text-muted hover:text-white hover:bg-raised")}>{isPt ? "TODAS AS CATEGORIAS" : "ALL CATEGORIES"}</button>{visibleMenu.map((category)=><button key={category.id} type="button" ref={(el)=>{chipRefs.current[category.id]=el}} onClick={()=>handleSelect(category.id)} className={cn("relative z-10 h-10 shrink-0 rounded-md border-2 border-black px-4 text-xs sm:text-sm font-black uppercase tracking-wider transition-all shadow-xs", selectedCategory===category.id && !filtered ? "bg-brand-yellow text-black shadow-fastfood-yellow" : "bg-surface text-muted hover:text-white hover:bg-raised")}>{t(category.label)}</button>)}</div></div></div>
+        <div id="menu-categories" className="hidden relative z-20 mt-3 border-y-2 border-black bg-surface/95 md:block md:sticky md:top-[calc(5rem+env(safe-area-inset-top))] md:z-30 md:backdrop-blur-md"><div className="mx-auto max-w-7xl"><div ref={categoriesNavRef} className="no-scrollbar flex touch-pan-x gap-2 overflow-x-auto px-4 py-2.5 sm:px-6"><button type="button" ref={(el)=>{chipRefs.current.all=el}} onClick={()=>handleSelect("all")} className={cn("relative z-10 h-10 shrink-0 rounded-md border-2 border-black px-4 text-xs sm:text-sm font-black uppercase tracking-wider transition-all shadow-xs", selectedCategory === "all" && !filtered ? "bg-brand-red text-white shadow-fastfood-red" : "bg-surface text-muted hover:text-white hover:bg-raised")}>{isPt ? "TODAS AS CATEGORIAS" : "ALL CATEGORIES"}</button>{visibleMenu.map((category)=><button key={category.id} type="button" ref={(el)=>{chipRefs.current[category.id]=el}} onClick={()=>handleSelect(category.id)} className={cn("relative z-10 h-10 shrink-0 rounded-md border-2 border-black px-4 text-xs sm:text-sm font-black uppercase tracking-wider transition-all shadow-xs", selectedCategory===category.id && !filtered ? "bg-brand-yellow text-black shadow-fastfood-yellow" : "bg-surface text-muted hover:text-white hover:bg-raised")}>{t(category.label)}</button>)}</div></div></div>
       </div>
 
       <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6">
@@ -155,12 +192,13 @@ export function MenuSection() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-12">
-        {selectedCategory !== "all" && !filtered && <div className="mb-4 flex justify-center"><button type="button" onClick={()=>handleSelect("all")} className="back-cats inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-bold text-brand-yellow"><ArrowLeft className="size-4" aria-hidden="true"/>{isPt ? "Todas as categorias" : "All categories"}</button></div>}
+      <div id="menu-selection" className="mx-auto max-w-7xl px-4 pt-4 pb-8 sm:px-6 sm:pt-5 sm:pb-12">
+        {selectedCategory !== "all" && !search.trim() && <div className="mb-4 flex justify-center"><button type="button" onClick={()=>handleSelect("all")} className="back-cats inline-flex min-h-11 items-center gap-1.5 px-3 text-sm font-bold text-brand-yellow"><ArrowLeft className="size-4" aria-hidden="true"/>{isPt ? "Todas as categorias" : "All categories"}</button></div>}
         <div>
           {showCategoryOverview ? (
             <div>
               <motion.div
+                ref={overviewRef}
                 className="cat-rail grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3"
                 variants={categoryGridVariants}
                 initial={reduceMotion ? false : "hidden"}
@@ -174,6 +212,8 @@ export function MenuSection() {
                     <motion.div key={category.id} variants={categoryTileVariants}>
                     <button
                       type="button"
+                      data-menu-category={category.id}
+                      aria-label={t(category.label)}
                       onClick={() => handleSelect(category.id)}
                       className="group relative h-full min-h-[104px] w-full overflow-hidden rounded-xl border-3 border-black bg-surface-card text-left shadow-fastfood sm:min-h-28"
                     >
@@ -230,7 +270,7 @@ export function MenuSection() {
                           {image ? <img src={image} alt={isPt ? `${t(category.label)} — Best Kebab & Pizza em Campanhã, Porto` : `${t(category.label)} — Best Kebab & Pizza in Campanhã, Porto`} width={112} height={112} loading="lazy" decoding="async" fetchPriority="low" className="size-full object-cover"/> : <div aria-hidden="true" className="flex size-full items-center justify-center bg-raised"><FallbackIcon className="size-7 text-brand-yellow" strokeWidth={1.6}/></div>}
                         </div>
                         <div>
-                                                    <h3 className="font-display text-2xl sm:text-4xl uppercase tracking-wider text-white leading-none">{t(category.label)}</h3>
+                                                    <h3 tabIndex={-1} className="font-display text-2xl sm:text-4xl uppercase tracking-wider text-white leading-none">{t(category.label)}</h3>
                           <p className="mt-1.5 text-xs font-semibold text-muted">{category.items.length} {isPt?"opções":"options"}{category.intro&&<> · <span className="text-brand-yellow">{t(category.intro)}</span></>}</p>
                         </div>
                       </div>
