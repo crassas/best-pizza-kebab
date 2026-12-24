@@ -767,31 +767,36 @@ header [data-house-banner] { background:linear-gradient(108deg,#E5A14B,#F1B45F 3
 /* O foco conserva um contorno visível, mas com arestas suaves como as dos cartões. */
 #menu [id^="dish-"] h4:focus-visible { outline:2px solid #F1D5A9; outline-offset:3px; border-radius:4px; }
 
-/* Testemunhos reais, integrados no tom âmbar da sala. Não substituem a ação de pedir. */
+/* Atelier FAROL — testemunho dentro da luz da casa, não uma placa colada.
+   A película âmbar desaparece nas extremidades; as palavras ficam na mesma tinta do hero. */
 #topo .hero-review-carousel {
   display: grid;
   grid-template-columns: minmax(0,1fr) auto;
   align-items: center;
-  gap: .35rem;
+  gap: .25rem;
   width: 100%;
-  margin-top: .55rem;
-  padding: .5rem .3rem .5rem .65rem;
-  background: #fae7c8;
-  color: #382417;
-  border: 1px solid #b98550;
-  border-left: 3px solid #ba6a16;
-  border-radius: 9px;
+  max-width: 28rem;
+  margin-top: .45rem;
+  padding: .3rem 0;
+  background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(234,217,181,.24), rgba(231,205,160,.10) 50%, transparent 100%);
+  color: #22201E;
 }
-#topo .hero-review-copy { min-width: 0; }
-#topo .hero-review-quote { margin: 0; font-size: .94rem; font-weight: 720; line-height: 1.28; color: #382417; text-shadow: none; }
-#topo .hero-review-byline { margin: .2rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .14rem .35rem; font-size: .75rem; line-height: 1.35; color: #5b3b20; text-shadow: none; }
-#topo .hero-review-byline a { color: #5b3b20; text-decoration: underline; text-underline-offset: 2px; }
-#topo .hero-review-stars { color: #805009; letter-spacing: -.04em; font-weight: 800; }
-#topo .hero-review-controls { display: grid; grid-template-columns: repeat(2,44px); align-items: center; gap: 0; }
-#topo .hero-review-controls button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 6px; color: #51341e; background: transparent; }
-#topo .hero-review-controls button:hover { background: #eed1a1; }
+#topo .hero-review-slides { display: grid; min-width: 0; align-items: center; }
+#topo .hero-review-copy { grid-area: 1 / 1; min-width: 0; visibility: hidden; }
+#topo .hero-review-copy.is-active { visibility: visible; animation: review-dissolve .38s ease-out both; }
+@keyframes review-dissolve { from { opacity: .35; } to { opacity: 1; } }
+#topo .hero-review-quote { margin: 0; font-size: .94rem; font-weight: 650; line-height: 1.36; color: #22201E; text-shadow: none; }
+#topo .hero-review-byline { margin: .22rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .14rem .35rem; font-size: .8125rem; line-height: 1.35; color: #51341e; text-shadow: none; }
+#topo .hero-review-byline a { color: #51341e; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(81,52,30,.55); }
+#topo .hero-review-stars { color: #805009; letter-spacing: -.04em; font-weight: 650; }
+#topo .hero-review-controls { display: flex; align-items: center; }
+#topo .hero-review-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; color: #51341e; background: transparent; box-shadow: none; transition: background-color .18s ease; }
+#topo .hero-review-controls button:hover { background: rgba(231,205,160,.32); }
 #topo .hero-review-controls button:focus-visible { outline: 2px solid #382417; outline-offset: -3px; }
-#topo .hero-review-progress { grid-column: 1/-1; text-align:center; font-size:.75rem; line-height:1; color:#5b3b20; font-variant-numeric:tabular-nums; }
+@media (prefers-reduced-motion: reduce) {
+  #topo .hero-review-copy.is-active { animation: none; }
+  #topo .hero-review-controls button { transition: none; }
+}
 @media (max-width:767px) and (min-height:651px) {
   #topo .hero-journey { min-height: clamp(88px, 15svh, 155px); }
 }
