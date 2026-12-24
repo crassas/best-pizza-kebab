@@ -127,10 +127,11 @@ export function Hero() {
             </a>
             <p className="hero-lead mt-5 max-w-xl text-lg sm:text-xl font-medium text-cream/90 leading-snug">
               {isPt
-                ? "Kebab e pizza na Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers e takeaway — e aqui a quantidade é generosa."
-                : "Kebab and pizza at Rua de São Roque da Lameira 2346, Campanhã, Porto. Doner, durum, falafel, burgers and takeaway — and the portions here are generous."}
+                ? "Kebab com carne assada no espeto, vegetais e molho. Porções generosas, doner, durum, falafel e pizzas na Rua de São Roque da Lameira 2346, Campanhã, Porto."
+                : "Kebab with spit-roasted meat, vegetables and sauce. Generous portions, doner, durum, falafel and pizza at Rua de São Roque da Lameira 2346, Campanhã, Porto."}
             </p>
             <div className="hero-primary w-full max-w-xl">
+              <p className="hero-why md:hidden">{isPt ? "Carne no espeto. Porções generosas." : "Spit-roasted meat. Generous portions."}</p>
               <div className="flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
                 <a
                   href="#menu-quick"
