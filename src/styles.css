@@ -5,8 +5,8 @@
 @import "./polish/local.css";
 @theme {
   --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif; --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-red:#E3A833; --color-brand-red-dark:#C98F22; --color-brand-yellow:#E7CDA0; --color-brand-yellow-light:#EAD9B5; --color-brand-black:#22201E; --color-brand-white:#ffffff;
-  --color-bg:#22201E; --color-surface:#2A2724; --color-surface-card:#2F2B27; --color-raised:#38332D; --color-cream:#F3E8D2; --color-cream-dim:#EAD9B5; --color-ink:#22201E; --color-muted:#BFB29A; --color-faint:#958A76; --color-orange:#e07a1f; --color-orange-hot:#f5841d; --color-red:#E3A833; --color-bolt:#34bb78; --color-whatsapp:#25d366; --color-uber:#06c167; --color-line:#3F3A34; --color-line-cream:#D8C59E;
+  --color-brand-red:#E3A04C; --color-brand-red-dark:#BD762D; --color-brand-yellow:#E8C495; --color-brand-yellow-light:#F1D5A9; --color-brand-black:#241D17; --color-brand-white:#ffffff;
+  --color-bg:#241D17; --color-surface:#2D241D; --color-surface-card:#35291F; --color-raised:#403126; --color-cream:#F3E8D2; --color-cream-dim:#EAD9B5; --color-ink:#22201E; --color-muted:#BFB29A; --color-faint:#958A76; --color-orange:#e07a1f; --color-orange-hot:#f5841d; --color-red:#E3A833; --color-bolt:#34bb78; --color-whatsapp:#25d366; --color-uber:#06c167; --color-line:#3F3A34; --color-line-cream:#D8C59E;
   --radius-sm:.25rem; --radius-md:.5rem; --radius-lg:.875rem; --radius-xl:1.25rem; --radius-2xl:1.75rem; --text-display:clamp(3rem,1.8rem + 4.5vw,5.5rem); --text-section:clamp(2.2rem,1.4rem + 2.5vw,3.6rem); --shadow-fastfood:0 8px 24px rgb(0 0 0 / .25); --shadow-fastfood-red:0 8px 24px rgb(0 0 0 / .25); --shadow-fastfood-yellow:0 8px 24px rgb(0 0 0 / .25);
 }
 @layer base { html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color-scheme:dark;background:var(--color-bg);color:var(--color-cream)} body{margin:0;min-height:100dvh;font-family:var(--font-sans);background:var(--color-bg);color:var(--color-cream);overflow-x:hidden} h1,h2,h3,h4{text-wrap:balance;font-family:var(--font-display);letter-spacing:.03em} p{text-wrap:pretty} button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer} :focus-visible{outline:3px solid var(--color-brand-yellow);outline-offset:2px} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.animate-marquee{animation:marqueeScroll 25s linear infinite!important;animation-play-state:running!important}.animate-marquee-fast{animation:marqueeScroll 24s linear infinite!important;animation-play-state:running!important}.animate-marquee-reverse{animation:marqueeScroll 28s linear infinite reverse!important;animation-play-state:running!important}} }
@@ -410,7 +410,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   margin-top: .045em;
   font-size: 1.28em;
   line-height: .87;
-  color: #D4002A;
+  color: #A1450C;
 }
 #topo .hero-meta {
   color: #22201E;
@@ -492,7 +492,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   text-shadow: none;
 }
 #topo .hero-showcase-panel > button.bg-brand-red {
-  background: #D4002A !important;
+  background: #A1450C !important;
   color: #FFF4E2 !important;
   border-color: transparent !important;
   box-shadow: none !important;
@@ -505,7 +505,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   color: #FFF4E2 !important;
   filter: none !important;
 }
-#topo .hero-showcase-panel > button.bg-brand-red:hover:not(:disabled) { background: #B70025 !important; }
+#topo .hero-showcase-panel > button.bg-brand-red:hover:not(:disabled) { background: #8C3709 !important; }
 @media (min-width: 1024px) {
   #topo .hero-grid {
     grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
@@ -684,3 +684,85 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   #topo .hero-status { font-size: .85rem; }
   #topo .hero-halal { font-size: .85rem; }
 }
+
+/* Best Kebab & Pizza — luz da sala.
+   Referências fotográficas: guardanapos #D06F06, madeira #C78044/#DB984D,
+   pedra #A4825E, juntas #8C613A, cadeiras #191716, reflexo #F7B14F,
+   extintor #B0060C e folhas #385016. Só a luz e as cores, sem alterar fotos, filme ou layout. */
+:root {
+  --room-charcoal: #241D17;
+  --room-red: #B0060C;
+  --room-leaf: #385016;
+}
+html { background: var(--room-charcoal); }
+body::before {
+  background: radial-gradient(110% 50% at 88% 4%,rgba(227,160,76,.22),transparent 62%),
+              radial-gradient(90% 42% at 0% 52%,rgba(199,128,68,.18),transparent 66%),
+              radial-gradient(100% 45% at 100% 98%,rgba(164,130,94,.12),transparent 60%),var(--room-charcoal);
+}
+/* A película conserva o céu e o desembrulhar. Só recebe uma luz ambiente de âmbar. */
+.durum-film::after {
+  background: linear-gradient(to bottom,rgba(36,29,23,.85) 0%,rgba(93,56,29,.17) 14%,rgba(188,119,51,.13) 40%,rgba(72,40,22,.29) 82%,rgba(36,29,23,.85) 100%),
+              radial-gradient(130% 80% at 50% 45%,transparent 60%,rgba(44,29,18,.44) 100%);
+}
+#topo.hero-champagne::before {
+  background: linear-gradient(90deg,rgba(255,239,210,.94),rgba(243,204,147,.82) 29%,rgba(238,188,119,.60) 39%,rgba(220,154,78,.17) 57%,transparent 76%),
+              radial-gradient(ellipse at 48% 42%,rgba(255,232,186,.32),rgba(225,164,92,.18) 31%,transparent 66%);
+}
+@media (min-width:768px) and (max-width:1023px) {
+  #topo.hero-champagne::before { background: linear-gradient(90deg,rgba(255,239,210,.93),rgba(243,204,147,.78) 30%,rgba(238,188,119,.40) 48%,transparent 76%); }
+}
+@media (max-width:767px) {
+  #topo.hero-champagne::before { background: linear-gradient(180deg,rgba(255,239,210,.89) 0,rgba(243,204,147,.70) 18svh,rgba(238,188,119,.12) 32svh,rgba(238,188,119,.09) 49svh,rgba(248,222,184,.83) 68svh,rgba(255,237,204,.94) 83svh,rgba(248,222,184,.88) 92%,rgba(248,222,184,.18) 100%); }
+}
+/* A sala é o ponto de encontro entre o céu do hero e o calor do restaurante. */
+#casa { background: linear-gradient(180deg,transparent 0%,rgba(79,45,24,.54) 20%,rgba(48,31,20,.62) 66%,rgba(64,39,22,.34) 86%,transparent 100%); }
+#casa .casa-card { background: radial-gradient(120% 90% at 15% 0%,rgba(164,112,62,.32),transparent 65%),linear-gradient(145deg,rgba(57,38,24,.53),rgba(31,21,15,.66)); border-color: rgba(227,160,76,.32); box-shadow:inset 0 1px 0 rgba(247,177,79,.16),0 22px 44px -22px rgba(0,0,0,.68); }
+#casa .casa-card figcaption { background:radial-gradient(130% 100% at 50% 0%,#FFF0D4,#E8C495 60%,#C78044); color:#241D17; }
+#casa > div > p { color:#FFF0D4; text-shadow:0 1px 5px rgba(36,29,23,.78); }
+#menu { background-image:radial-gradient(100% 42% at 45% 28%,rgba(98,58,27,.40),transparent 82%); }
+#menu .cat-panel { background-color:rgba(48,31,21,.58)!important; }
+main [id^="dish-"],main .fastfood-card {
+  background:radial-gradient(110% 90% at 20% 0%,rgba(145,91,45,.28),transparent 65%),linear-gradient(155deg,rgba(49,33,23,.54),rgba(36,23,16,.68))!important;
+  border-color:rgba(227,160,76,.24)!important;
+}
+#topo .hero-showcase-panel { background:radial-gradient(95% 100% at 18% 0%,rgba(166,99,36,.19),transparent 65%),linear-gradient(155deg,rgba(52,36,24,.90),rgba(30,22,17,.95))!important; border-color:rgba(232,196,149,.27)!important; }
+.menu-strip { background:linear-gradient(115deg,#F5D6A3,#E8C495 60%,#DBB484); }
+.action-calha { background:radial-gradient(110% 90% at 24% 0%,rgba(165,96,39,.14),transparent 65%),linear-gradient(#2A211A,#191716)!important; }
+/* A luz que incide nas vigas e as juntas escuras, sem desenhar textura nem objetos. */
+header.bg-brand-black { background:linear-gradient(110deg,#191716,#2C2119 38%,#201811 74%,#191716); }
+header [data-house-banner] { background:linear-gradient(108deg,#E5A14B,#F1B45F 38%,#D28D38 100%); border-bottom-color:color-mix(in srgb,var(--room-red) 66%,#241D17); }
+/* Reflexo superior do tampo e tom de sombra na letra. Verde só num pormenor existente. */
+#topo .hero-title-accent { background:linear-gradient(165deg,#AA4A0C 0%,#B65812 32%,#98390C 72%,#84310D 100%); background-clip:text; -webkit-background-clip:text; color:transparent; }
+#topo .hero-halal svg { color:var(--room-leaf); }
+@media (forced-colors:active) { #topo .hero-title-accent { background:none; color:CanvasText; } }
+
+/* Legibilidade do menu: a letra de cartaz fica na marca, não na informação da compra.
+   Âmbar do guardanapo nos controlos; tinta simples, com contraste, em preços e descrições. */
+#menu [data-menu-category] h4, #menu [id^="dish-"] h4, #topo .hero-showcase-panel h3 {
+  font-family:var(--font-sans); font-size:clamp(1rem,1.3vw,1.2rem); font-weight:750;
+  line-height:1.28; letter-spacing:0; text-transform:none; word-break:normal; overflow-wrap:break-word; color:#FFF4E2;
+}
+#menu [id^="dish-"] p { font-size:14px; line-height:1.5; color:#F3E8D2; font-weight:500; text-shadow:none; }
+#menu [id^="dish-"] p.text-brand-yellow { font-weight:700; color:#F6D6A4; }
+#menu [id^="dish-"] .badge-stamp .price { font-family:var(--font-sans); font-weight:800; font-size:1.13rem; letter-spacing:0; }
+#menu [id^="dish-"] .badge-stamp :is(.price-num,.price-cur) { color:#26180D!important; -webkit-text-fill-color:#26180D!important; background:none!important; text-shadow:none!important; text-box:normal!important; padding:0!important; margin:0!important; }
+#menu [id^="dish-"] .badge-stamp .price-cur { font-size:.72em; line-height:1.2; }
+#menu [id^="dish-"] button.bg-brand-yellow { font-family:var(--font-sans); min-height:44px!important; font-size:.85rem!important; font-weight:750; letter-spacing:0; text-transform:none; }
+#menu [id^="dish-"] button.bg-brand-yellow, #topo .hero-primary a[href="#menu-quick"] {
+  background:repeating-linear-gradient(-28deg,transparent 0 18px,rgba(110,58,12,.13) 18px 21px,transparent 21px 34px),radial-gradient(120% 140% at 30% 0%,#FFE1A8,#F7B14F 45%,#D28A2B 100%)!important;
+  color:#26180D!important; text-shadow:none!important;
+}
+#menu [id^="dish-"] button.bg-brand-yellow svg, #topo .hero-primary a[href="#menu-quick"] svg { color:#26180D!important; filter:none!important; }
+#menu [data-menu-category] p { font-size:.8rem; color:#FFE2AD; }
+#topo .hero-showcase-panel > button.bg-brand-red { font-family:var(--font-sans); text-transform:none; letter-spacing:0!important; }
+
+#topo .hero-showcase-panel h3 { font-size:clamp(1.25rem,1.9vw,1.65rem); }
+@media (max-width:767px) and (min-height:651px) {
+  #topo .hero-journey { min-height:clamp(104px,calc(29svh - 24px),236px); }
+  #topo .hero-why { margin:0 0 .4rem; font-size:.875rem; line-height:1.35; color:#2B1D13; font-weight:750; text-align:center; text-shadow:none!important; }
+}
+@media (max-height:650px) { #topo .hero-why { display:none; } }
+
+/* O foco conserva um contorno visível, mas com arestas suaves como as dos cartões. */
+#menu [id^="dish-"] h4:focus-visible { outline:2px solid #F1D5A9; outline-offset:3px; border-radius:4px; }
