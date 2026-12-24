@@ -130,13 +130,19 @@ export function OrderDrawer() {
                       {item.sizeName && <div className="text-xs text-muted">{item.sizeName}</div>}
                       <div className="font-bold text-brand-yellow">{formatEuro(item.price)} €</div>
                     </div>
-                    <button onClick={() => removeItem(item.id, item.sizeName)} aria-label={isPt ? "Remover" : "Remove"}>
+                    <button type="button" onClick={() => {
+                      closeRef.current?.focus({ preventScroll: true });
+                      removeItem(item.id, item.sizeName);
+                    }} aria-label={isPt ? `Remover ${item.name}` : `Remove ${item.name}`}>
                       <Trash2 className="size-4 text-brand-red" />
                     </button>
                   </div>
                   <div className="mt-3 flex items-center gap-2">
                     <button
-                      onClick={() => updateQuantity(item.id, item.quantity - 1, item.sizeName)}
+                      onClick={() => {
+                        if (item.quantity <= 1) closeRef.current?.focus({ preventScroll: true });
+                        updateQuantity(item.id, item.quantity - 1, item.sizeName);
+                      }}
                       type="button"
                       aria-label={isPt ? `Diminuir quantidade de ${item.name}` : `Decrease quantity of ${item.name}`}
                       className="size-11 rounded-md border border-line"

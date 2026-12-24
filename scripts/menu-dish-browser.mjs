@@ -167,6 +167,7 @@ test("pizza explorer sees different prices and chosen size survives into draft",
   assert.match(draft.searchParams.get("text"), /Pizza Margherita \(Grande\).*8\.99€/i);
   await dialog.getByRole("button",{name:/Remover/i}).click();
   assert.equal(await dialog.getByRole("link",{name:/Continuar no WhatsApp/i}).count(),0);
+  await page.waitForFunction(()=>document.querySelector('[role="dialog"]')?.contains(document.activeElement),undefined,{timeout:3000});
 }));
 
 test("English route and handoff remain understandable", async () => withPage(390, async page => {
