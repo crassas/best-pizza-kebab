@@ -75,14 +75,14 @@ export function MenuSection() {
   const overviewRef = useRef<HTMLDivElement | null>(null);
   const overviewPosition = useRef(0);
   const lastCategory = useRef<string | null>(null);
-  const [navigation, setNavigation] = useState<{ categoryId: string; returnTo: string | null } | null>(null);
+  const [navigation, setNavigation] = useState<{ categoryId: string; returnTo: string | null; dishId?: string } | null>(null);
   const reduceMotion = useReducedMotion();
 
   const clearSearch = useCallback(() => {
     setSearch("");
   }, []);
 
-  const handleSelect = useCallback((categoryId: string, navigate = true) => {
+  const handleSelect = useCallback((categoryId: string, navigate = true, dishId?: string) => {
     const returnTo = lastCategory.current;
     if (categoryId !== "all") {
       if (overviewRef.current) overviewPosition.current = overviewRef.current.scrollLeft;
@@ -91,7 +91,7 @@ export function MenuSection() {
     clearSearch();
     if (categoryId === "all") setVegOnly(false);
     setSelectedCategory(categoryId);
-    if (navigate) setNavigation({ categoryId, returnTo });
+    if (navigate) setNavigation({ categoryId, returnTo, dishId });
     else setNavigation(null);
   }, [clearSearch]);
 
@@ -102,6 +102,15 @@ export function MenuSection() {
       const strip = document.querySelector<HTMLElement>(".menu-strip");
       const mobile = window.matchMedia("(max-width: 767px)").matches;
       const offset = mobile ? Math.max(60, (strip?.getBoundingClientRect().height ?? 46) + 12) : 128;
+      if (navigation.dishId) {
+        const card = document.getElementById(`dish-${navigation.dishId}`);
+        if (card) {
+          card.querySelector<HTMLElement>("h4")?.focus({ preventScroll: true });
+          // One native operation also positions the horizontal rail on mobile.
+          card.scrollIntoView({ block: "start", inline: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        }
+        return;
+      }
       if (navigation.categoryId === "all") {
         if (overviewRef.current) overviewRef.current.scrollLeft = overviewPosition.current;
         const tile = navigation.returnTo && Array.from(overviewRef.current?.querySelectorAll<HTMLButtonElement>("[data-menu-category]") ?? []).find((button) => button.dataset.menuCategory === navigation.returnTo);
@@ -126,6 +135,16 @@ export function MenuSection() {
         handleSelect(matched, navigate);
       }
     };
+    const selectDish = (dishId: string) => {
+      const category = visibleMenu.find((c) => c.items.some((item) => item.id === dishId));
+      if (!category) return;
+      setVegOnly(false);
+      handleSelect(category.id, true, dishId);
+    };
+    const customDish = (e: Event) => {
+      const detail = (e as CustomEvent<unknown>).detail;
+      if (typeof detail === "string") selectDish(detail);
+    };
     const custom = (e: Event) => {
       const detail = (e as CustomEvent<string | { categoryId: string; navigate: boolean }>).detail;
       if (typeof detail === "string") scrollToCategory(detail);
@@ -133,6 +152,10 @@ export function MenuSection() {
     };
     const hash = () => {
       const id = window.location.hash.slice(1);
+      if (id.startsWith("dish-")) {
+        selectDish(id.slice(5));
+        return;
+      }
       if (id === "alergenios") {
         const panel = document.getElementById(id);
         if (panel instanceof HTMLDetailsElement) panel.open = true;
@@ -140,9 +163,15 @@ export function MenuSection() {
       scrollToCategory(id, true);
     };
     window.addEventListener("select-menu-category", custom);
+    window.addEventListener("select-menu-dish", customDish);
     window.addEventListener("hashchange", hash);
-    if (window.location.hash) setTimeout(hash, 100);
-    return () => { window.removeEventListener("select-menu-category", custom); window.removeEventListener("hashchange", hash); };
+    const initialHash = window.location.hash ? window.setTimeout(hash, 100) : undefined;
+    return () => {
+      window.removeEventListener("select-menu-category", custom);
+      window.removeEventListener("select-menu-dish", customDish);
+      window.removeEventListener("hashchange", hash);
+      if (initialHash !== undefined) window.clearTimeout(initialHash);
+    };
   }, [handleSelect]);
 
   useEffect(() => {
@@ -335,5 +364,5 @@ function FastFoodItemCard({ item }: { item: MenuItem }) {
   const rawPrice = activeSize?.price ?? item.price ?? 0;
   const currentPrice = activeSize ? (getDishSizePrice(item.id, activeSize.id, rawPrice) ?? rawPrice) : (getDishPrice(item.id, rawPrice) ?? rawPrice);
   const handleAddToCart = () => { if (!isAvailable || settings.isOnlineOrderingPaused) return; addItem({id:item.id,name:dynamicName[lang],sizeName:activeSize?t(activeSize.label):undefined,price:currentPrice}); setAddedAnimation(true); setTimeout(()=>setAddedAnimation(false),1200); trackEvent("add_to_cart",{item:item.id,price:currentPrice}); };
-  return <div id={`dish-${item.id}`} className={cn("scroll-mt-28 flex flex-col justify-between rounded-lg border-3 border-black bg-surface p-4 shadow-fastfood transition-all",isAvailable?"hover:border-brand-yellow hover:bg-raised":"opacity-75 border-brand-red/40 bg-surface/80")}><div>{customImg&&<div className="cine-photo dish-photo -mx-4 -mt-4 mb-1 aspect-[5/4] overflow-hidden"><img src={customImg} alt={dynamicName[lang]} width={640} height={512} loading="lazy" decoding="async" fetchPriority="low" className="h-full w-full object-cover"/></div>}<div className="flex items-start justify-between gap-2"><h4 className="font-display text-xl uppercase tracking-wide text-white leading-tight">{dynamicName[lang]}</h4><div className="flex items-center gap-1 shrink-0">{!isAvailable?<span className="badge-stamp bg-brand-red text-white border-black px-1.5 py-0.5 text-[10px] font-black uppercase">{isPt?"Esgotado":"Sold Out"}</span>:item.vegetarian?<span className="badge-stamp bg-bolt text-black border-black px-1.5 py-0.5 text-[10px]"><Leaf className="size-2.5 mr-0.5"/>Veg</span>:null}</div></div>{dynamicDesc&&<p className="mt-1 text-xs text-cream/70 leading-relaxed font-medium">{dynamicDesc[lang]}</p>}{item.servedWith&&<p className="mt-1 text-[11px] font-black text-brand-yellow">+ {t(item.servedWith)}</p>}{item.knownAllergens?.length ? <p className="mt-2 text-sm leading-relaxed text-cream/90"><strong className="text-cream/80">{isPt?"Alergénios identificados":"Identified allergens"}:</strong> {item.knownAllergens.map((id)=>t(ALLERGEN_LABELS[id])).join(", ")}. {isPt?"Confirme outros alergénios e contaminação cruzada com o restaurante.":"Confirm other allergens and cross-contact with the restaurant."}</p> : <p className="mt-2 text-sm leading-relaxed text-cream/90">{isPt?"Alergénios: confirme com o restaurante antes de encomendar.":"Allergens: confirm with the restaurant before ordering."}</p>}{hasSizes&&item.sizes&&<div className="mt-3 flex gap-1.5">{item.sizes.map((size,idx)=>{const sizePrice=getDishSizePrice(item.id,size.id,size.price??0)??size.price??0;return <button key={size.id} type="button" onClick={()=>setSelectedSizeIndex(idx)} className={cn("flex-1 rounded border-2 py-1 text-[11px] font-black uppercase",selectedSizeIndex===idx?"border-black bg-brand-yellow text-black shadow-xs":"border-black/60 bg-surface-card text-muted hover:text-white")}>{t(size.label)}: {sizePrice>0?`${formatEuro(sizePrice)} €`:""}</button>})}</div>}</div><div className="mt-4 pt-3 border-t-2 border-line flex items-center justify-between gap-2"><div className="badge-stamp bg-brand-red text-white px-2.5 py-1 text-xl leading-none">{currentPrice>0?<Price value={currentPrice}/>:null}</div>{isAvailable?<button type="button" disabled={settings.isOnlineOrderingPaused} onClick={handleAddToCart} className={cn("flex items-center gap-1.5 rounded-md border-2 border-black px-3.5 py-1.5 text-xs font-black uppercase tracking-wider disabled:opacity-50",addedAnimation?"bg-bolt text-black":"bg-brand-yellow text-black shadow-fastfood-yellow")}>{addedAnimation?<><Check className="size-3.5"/>{isPt?"Adicionado!":"Added!"}</>:<><Plus className="size-3.5"/>{isPt?"Adicionar":"Add"}<span className="hidden sm:inline">{isPt?" ao pedido":" to order"}</span></>}</button>:<span className="text-xs font-black uppercase text-brand-red">{isPt?"Indisponível hoje":"Unavailable today"}</span>}</div></div>;
+  return <div id={`dish-${item.id}`} className={cn("scroll-mt-28 flex flex-col justify-between rounded-lg border-3 border-black bg-surface p-4 shadow-fastfood transition-all",isAvailable?"hover:border-brand-yellow hover:bg-raised":"opacity-75 border-brand-red/40 bg-surface/80")}><div>{customImg&&<div className="cine-photo dish-photo -mx-4 -mt-4 mb-1 aspect-[5/4] overflow-hidden"><img src={customImg} alt={dynamicName[lang]} width={640} height={512} loading="lazy" decoding="async" fetchPriority="low" className="h-full w-full object-cover"/></div>}<div className="flex items-start justify-between gap-2"><h4 tabIndex={-1} className="font-display text-xl uppercase tracking-wide text-white leading-tight">{dynamicName[lang]}</h4><div className="flex items-center gap-1 shrink-0">{!isAvailable?<span className="badge-stamp bg-brand-red text-white border-black px-1.5 py-0.5 text-[10px] font-black uppercase">{isPt?"Esgotado":"Sold Out"}</span>:item.vegetarian?<span className="badge-stamp bg-bolt text-black border-black px-1.5 py-0.5 text-[10px]"><Leaf className="size-2.5 mr-0.5"/>Veg</span>:null}</div></div>{dynamicDesc&&<p className="mt-1 text-xs text-cream/70 leading-relaxed font-medium">{dynamicDesc[lang]}</p>}{item.servedWith&&<p className="mt-1 text-[11px] font-black text-brand-yellow">+ {t(item.servedWith)}</p>}{item.knownAllergens?.length ? <p className="mt-2 text-sm leading-relaxed text-cream/90"><strong className="text-cream/80">{isPt?"Alergénios identificados":"Identified allergens"}:</strong> {item.knownAllergens.map((id)=>t(ALLERGEN_LABELS[id])).join(", ")}. {isPt?"Confirme outros alergénios e contaminação cruzada com o restaurante.":"Confirm other allergens and cross-contact with the restaurant."}</p> : <p className="mt-2 text-sm leading-relaxed text-cream/90">{isPt?"Alergénios: confirme com o restaurante antes de encomendar.":"Allergens: confirm with the restaurant before ordering."}</p>}{hasSizes&&item.sizes&&<div className="mt-3 flex gap-1.5">{item.sizes.map((size,idx)=>{const sizePrice=getDishSizePrice(item.id,size.id,size.price??0)??size.price??0;return <button key={size.id} type="button" onClick={()=>setSelectedSizeIndex(idx)} className={cn("flex-1 rounded border-2 py-1 text-[11px] font-black uppercase",selectedSizeIndex===idx?"border-black bg-brand-yellow text-black shadow-xs":"border-black/60 bg-surface-card text-muted hover:text-white")}>{t(size.label)}: {sizePrice>0?`${formatEuro(sizePrice)} €`:""}</button>})}</div>}</div><div className="mt-4 pt-3 border-t-2 border-line flex items-center justify-between gap-2"><div className="badge-stamp bg-brand-red text-white px-2.5 py-1 text-xl leading-none">{currentPrice>0?<Price value={currentPrice}/>:null}</div>{isAvailable?<button type="button" disabled={settings.isOnlineOrderingPaused} onClick={handleAddToCart} className={cn("flex items-center gap-1.5 rounded-md border-2 border-black px-3.5 py-1.5 text-xs font-black uppercase tracking-wider disabled:opacity-50",addedAnimation?"bg-bolt text-black":"bg-brand-yellow text-black shadow-fastfood-yellow")}>{addedAnimation?<><Check className="size-3.5"/>{isPt?"Adicionado!":"Added!"}</>:<><Plus className="size-3.5"/>{isPt?"Adicionar":"Add"}<span className="hidden sm:inline">{isPt?" ao pedido":" to order"}</span></>}</button>:<span className="text-xs font-black uppercase text-brand-red">{isPt?"Indisponível hoje":"Unavailable today"}</span>}</div></div>;
 }

@@ -1,8 +1,7 @@
 import { ArrowRight, Flame } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
-import { featured, getCategoryAnchor, type Localized } from "@/lib/restaurant";
+import { featured, type FeaturedDish } from "@/lib/restaurant";
 import { trackEvent } from "@/lib/analytics";
-import { scrollToElement } from "@/lib/scroll";
 import { useRestaurantData } from "@/lib/restaurant-context";
 
 export function Featured() {
@@ -10,15 +9,11 @@ export function Featured() {
   const { settings } = useRestaurantData();
   const isPt = lang === "pt";
 
-  const handleCardClick = (e: React.MouseEvent<HTMLAnchorElement>, categoryId: string, dishId: string, titleObj: Localized) => {
+  const handleCardClick = (e: React.MouseEvent<HTMLAnchorElement>, dish: FeaturedDish) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
-    trackEvent("dish_view", { itemId: dishId, itemName: t(titleObj), from: "featured" });
-    if (typeof window !== "undefined") {
-      window.dispatchEvent(
-        new CustomEvent("select-menu-category", { detail: categoryId }),
-      );
-      scrollToElement("menu-quick", 128);
-    }
+    trackEvent("dish_view", { itemId: dish.id, menuItemId: dish.menuItemId, itemName: t(dish.title), from: "featured" });
+    window.dispatchEvent(new CustomEvent("select-menu-dish", { detail: dish.menuItemId }));
   };
 
   return (
@@ -45,8 +40,8 @@ export function Featured() {
           {featured.map((dish, idx) => (
             <div key={dish.id} className="w-[78vw] max-w-[19rem] shrink-0 snap-start md:w-auto md:max-w-none">
               <a
-                href={`#${getCategoryAnchor(dish.categoryId)}`}
-                onClick={(e) => handleCardClick(e, dish.categoryId, dish.id, dish.title)}
+                href={`#dish-${dish.menuItemId}`}
+                onClick={(e) => handleCardClick(e, dish)}
                 className="group flex h-full flex-col overflow-hidden rounded-xl border-4 border-black bg-surface-card fastfood-card active:translate-x-0.5 active:translate-y-0.5 cursor-pointer"
               >
                 <div className="cine-soft relative aspect-[16/10] w-full overflow-hidden">
