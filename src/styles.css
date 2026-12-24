@@ -687,12 +687,12 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
 
 /* Best Kebab & Pizza — luz da sala.
    Referências fotográficas: guardanapos #D06F06, madeira #C78044/#DB984D,
-   pedra #A4825E, cadeiras #191716. Só a luz e as cores, sem alterar fotos, filme ou layout. */
+   pedra #A4825E, juntas #8C613A, cadeiras #191716, reflexo #F7B14F,
+   extintor #B0060C e folhas #385016. Só a luz e as cores, sem alterar fotos, filme ou layout. */
 :root {
-  --room-amber: #E3A04C;
-  --room-wood: #C78044;
-  --room-stone: #A4825E;
   --room-charcoal: #241D17;
+  --room-red: #B0060C;
+  --room-leaf: #385016;
 }
 html { background: var(--room-charcoal); }
 body::before {
@@ -717,15 +717,22 @@ body::before {
 }
 /* A sala é o ponto de encontro entre o céu do hero e o calor do restaurante. */
 #casa { background: linear-gradient(180deg,transparent 0%,rgba(79,45,24,.54) 20%,rgba(48,31,20,.62) 66%,rgba(64,39,22,.34) 86%,transparent 100%); }
-#casa .casa-card { background: rgba(57,38,24,.48); border-color: rgba(227,160,76,.32); }
+#casa .casa-card { background: radial-gradient(120% 90% at 15% 0%,rgba(164,112,62,.32),transparent 65%),linear-gradient(145deg,rgba(57,38,24,.53),rgba(31,21,15,.66)); border-color: rgba(227,160,76,.32); box-shadow:inset 0 1px 0 rgba(247,177,79,.16),0 22px 44px -22px rgba(0,0,0,.68); }
 #casa .casa-card figcaption { background:radial-gradient(130% 100% at 50% 0%,#FFF0D4,#E8C495 60%,#C78044); color:#241D17; }
 #casa > div > p { color:#FFF0D4; text-shadow:0 1px 5px rgba(36,29,23,.78); }
 #menu { background-image:radial-gradient(100% 42% at 45% 28%,rgba(98,58,27,.40),transparent 82%); }
 #menu .cat-panel { background-color:rgba(48,31,21,.58)!important; }
 main [id^="dish-"],main .fastfood-card {
-  background:linear-gradient(180deg,rgba(49,33,23,.54),rgba(42,27,19,.65))!important;
+  background:radial-gradient(110% 90% at 20% 0%,rgba(145,91,45,.28),transparent 65%),linear-gradient(155deg,rgba(49,33,23,.54),rgba(36,23,16,.68))!important;
   border-color:rgba(227,160,76,.24)!important;
 }
-#topo .hero-showcase-panel { background:linear-gradient(155deg,rgba(52,36,24,.90),rgba(30,22,17,.95))!important; border-color:rgba(232,196,149,.27)!important; }
-.menu-strip { background:rgba(241,213,169,.985); }
-.action-calha { background:linear-gradient(#2A211A,#191716)!important; }
+#topo .hero-showcase-panel { background:radial-gradient(95% 100% at 18% 0%,rgba(166,99,36,.19),transparent 65%),linear-gradient(155deg,rgba(52,36,24,.90),rgba(30,22,17,.95))!important; border-color:rgba(232,196,149,.27)!important; }
+.menu-strip { background:linear-gradient(115deg,#F5D6A3,#E8C495 60%,#DBB484); }
+.action-calha { background:radial-gradient(110% 90% at 24% 0%,rgba(165,96,39,.14),transparent 65%),linear-gradient(#2A211A,#191716)!important; }
+/* A luz que incide nas vigas e as juntas escuras, sem desenhar textura nem objetos. */
+header.bg-brand-black { background:linear-gradient(110deg,#191716,#2C2119 38%,#201811 74%,#191716); }
+header [data-house-banner] { background:linear-gradient(108deg,#E5A14B,#F1B45F 38%,#D28D38 100%); border-bottom-color:color-mix(in srgb,var(--room-red) 66%,#241D17); }
+/* Reflexo superior do tampo e tom de sombra na letra. Verde só num pormenor existente. */
+#topo .hero-title-accent { background:linear-gradient(165deg,#AA4A0C 0%,#B65812 32%,#98390C 72%,#84310D 100%); background-clip:text; -webkit-background-clip:text; color:transparent; }
+#topo .hero-halal svg { color:var(--room-leaf); }
+@media (forced-colors:active) { #topo .hero-title-accent { background:none; color:CanvasText; } }
