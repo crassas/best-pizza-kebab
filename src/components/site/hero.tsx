@@ -12,7 +12,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { SITE_REVIEWS } from "@/components/site/reviews";
+import { GOOGLE_REVIEW_COUNT, HeroReviews } from "@/components/site/reviews";
 import { useCartStore } from "@/lib/cart-store";
 import { useI18n } from "@/lib/i18n";
 import { ALL_DISHES, restaurant } from "@/lib/restaurant";
@@ -108,7 +108,7 @@ export function Hero() {
             <span className="hero-locality">Campanhã · </span>{t(live.label)}
           </a>
           <span aria-hidden="true" className="text-cream/30">·</span>
-          <a href="#avaliacoes" className="hero-rating inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />{isPt ? "4,9 · 184 críticas no Google" : "4.9 · 184 Google reviews"}</a>
+          <a href="#avaliacoes" className="hero-rating inline-flex items-center"><Star className="mr-1 size-3.5 fill-brand-red text-brand-red" />{isPt ? `4,9 · ${GOOGLE_REVIEW_COUNT} críticas no Google` : `4.9 · ${GOOGLE_REVIEW_COUNT} Google reviews`}</a>
           <span aria-hidden="true" className="text-cream/30">·</span>
           <span className="hero-halal inline-flex items-center"><ShieldCheck className="mr-1 size-3.5 text-brand-yellow" />Halal</span>
         </p>
@@ -178,6 +178,7 @@ export function Hero() {
                   if (panel instanceof HTMLDetailsElement) panel.open = true;
                 }}>{isPt ? "Alergénios" : "Allergens"} <ArrowDown className="size-3.5" aria-hidden="true" /></a>
               </nav>
+              <HeroReviews />
             </div>
             <motion.div
               className="hero-actions mt-3 w-full max-w-xl"
@@ -233,18 +234,6 @@ export function Hero() {
                   )}
                 </div>
               )}
-
-              <figure className="mt-5 flex items-start gap-3 border-l-4 border-brand-yellow pl-3">
-                <div className="flex shrink-0 gap-0.5 pt-0.5" aria-label="5/5">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} className="size-3.5 fill-brand-yellow text-brand-yellow" aria-hidden="true" />
-                  ))}
-                </div>
-                <blockquote className="min-w-0 text-sm leading-snug text-cream/85">
-                  <p>&ldquo;{lang === "pt" ? SITE_REVIEWS[1].text : SITE_REVIEWS[1].textEn}&rdquo;</p>
-                  <figcaption className="mt-1 text-xs font-bold text-cream/75">— <a href="https://www.google.com/maps/search/?api=1&query=Best%20Kebab%20%26%20Pizza%20Porto&query_place_id=ChIJZwseeQBlJA0RFqu3nPEOAvg" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">{SITE_REVIEWS[1].author}, Google</a></figcaption>
-                </blockquote>
-              </figure>
             </motion.div>
 
           </div>

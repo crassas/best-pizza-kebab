@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type TouchEvent } from "react";
 import { Star, ExternalLink } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { CheckeredRibbon } from "@/components/site/marquee-banner";
-import { SITE_REVIEWS } from "@/components/site/reviews";
+import { SITE_REVIEWS, GOOGLE_REVIEW_COUNT, GOOGLE_REVIEWS_URL, reviewText, reviewSource } from "@/components/site/reviews";
 import { maps } from "@/lib/restaurant";
 
 const AUTO_ADVANCE_MS = 5000;
@@ -43,12 +43,12 @@ export function FiveGuysWall() {
     return () => io.disconnect();
   }, []);
 
-  // Com "reduzir movimento" continua a rodar, mas só com um fade (sem desfocar nem mexer) e mais devagar.
+  // Respeita a preferência de movimento reduzido: apenas navegação manual.
   useEffect(() => {
-    if (count < 2 || paused || !inView) return;
+    if (count < 2 || paused || reducedMotion || !inView) return;
     const id = window.setTimeout(() => {
       setIndex((i) => (i + 1) % count);
-    }, reducedMotion ? AUTO_ADVANCE_MS + 2500 : AUTO_ADVANCE_MS);
+    }, AUTO_ADVANCE_MS);
     return () => window.clearTimeout(id);
   }, [index, count, paused, reducedMotion, inView]);
 
@@ -88,7 +88,7 @@ export function FiveGuysWall() {
             </div>
             <div className="av-plate-text flex flex-col items-start pl-3">
               <span className="av-score font-display text-2xl leading-none sm:text-3xl">4.9 / 5.0</span>
-              <span className="av-caption mt-1">Google Reviews</span>
+              <span className="av-caption mt-1">{GOOGLE_REVIEW_COUNT} {isPt ? "avaliações no Google" : "Google reviews"}</span>
             </div>
           </div>
 
@@ -114,10 +114,10 @@ export function FiveGuysWall() {
                       ))}
                     </div>
                     <blockquote className="av-quote mt-3">
-                      <p>“{isPt ? review.text : review.textEn}”</p>
+                      <p>{reviewText(review, isPt)}</p>
                     </blockquote>
                     <figcaption className="av-author mt-4">
-                      — {review.author}, Google
+                      — {review.author}, {reviewSource(review, isPt)}
                     </figcaption>
                   </figure>
                 );
@@ -142,7 +142,7 @@ export function FiveGuysWall() {
 
           <div className="av-links mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
             <a
-              href={maps.readReviews}
+              href={GOOGLE_REVIEWS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="av-link inline-flex items-center gap-1.5"
