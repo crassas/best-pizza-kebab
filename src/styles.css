@@ -5,8 +5,8 @@
 @import "./polish/local.css";
 @theme {
   --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif; --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-red:#E3A833; --color-brand-red-dark:#C98F22; --color-brand-yellow:#E7CDA0; --color-brand-yellow-light:#EAD9B5; --color-brand-black:#22201E; --color-brand-white:#ffffff;
-  --color-bg:#22201E; --color-surface:#2A2724; --color-surface-card:#2F2B27; --color-raised:#38332D; --color-cream:#F3E8D2; --color-cream-dim:#EAD9B5; --color-ink:#22201E; --color-muted:#BFB29A; --color-faint:#958A76; --color-orange:#e07a1f; --color-orange-hot:#f5841d; --color-red:#E3A833; --color-bolt:#34bb78; --color-whatsapp:#25d366; --color-uber:#06c167; --color-line:#3F3A34; --color-line-cream:#D8C59E;
+  --color-brand-red:#E3A04C; --color-brand-red-dark:#BD762D; --color-brand-yellow:#E8C495; --color-brand-yellow-light:#F1D5A9; --color-brand-black:#241D17; --color-brand-white:#ffffff;
+  --color-bg:#241D17; --color-surface:#2D241D; --color-surface-card:#35291F; --color-raised:#403126; --color-cream:#F3E8D2; --color-cream-dim:#EAD9B5; --color-ink:#22201E; --color-muted:#BFB29A; --color-faint:#958A76; --color-orange:#e07a1f; --color-orange-hot:#f5841d; --color-red:#E3A833; --color-bolt:#34bb78; --color-whatsapp:#25d366; --color-uber:#06c167; --color-line:#3F3A34; --color-line-cream:#D8C59E;
   --radius-sm:.25rem; --radius-md:.5rem; --radius-lg:.875rem; --radius-xl:1.25rem; --radius-2xl:1.75rem; --text-display:clamp(3rem,1.8rem + 4.5vw,5.5rem); --text-section:clamp(2.2rem,1.4rem + 2.5vw,3.6rem); --shadow-fastfood:0 8px 24px rgb(0 0 0 / .25); --shadow-fastfood-red:0 8px 24px rgb(0 0 0 / .25); --shadow-fastfood-yellow:0 8px 24px rgb(0 0 0 / .25);
 }
 @layer base { html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;color-scheme:dark;background:var(--color-bg);color:var(--color-cream)} body{margin:0;min-height:100dvh;font-family:var(--font-sans);background:var(--color-bg);color:var(--color-cream);overflow-x:hidden} h1,h2,h3,h4{text-wrap:balance;font-family:var(--font-display);letter-spacing:.03em} p{text-wrap:pretty} button:not(:disabled),[role="button"]:not(:disabled){cursor:pointer} :focus-visible{outline:3px solid var(--color-brand-yellow);outline-offset:2px} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.animate-marquee{animation:marqueeScroll 25s linear infinite!important;animation-play-state:running!important}.animate-marquee-fast{animation:marqueeScroll 24s linear infinite!important;animation-play-state:running!important}.animate-marquee-reverse{animation:marqueeScroll 28s linear infinite reverse!important;animation-play-state:running!important}} }
@@ -410,7 +410,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   margin-top: .045em;
   font-size: 1.28em;
   line-height: .87;
-  color: #D4002A;
+  color: #A1450C;
 }
 #topo .hero-meta {
   color: #22201E;
@@ -492,7 +492,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   text-shadow: none;
 }
 #topo .hero-showcase-panel > button.bg-brand-red {
-  background: #D4002A !important;
+  background: #A1450C !important;
   color: #FFF4E2 !important;
   border-color: transparent !important;
   box-shadow: none !important;
@@ -505,7 +505,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   color: #FFF4E2 !important;
   filter: none !important;
 }
-#topo .hero-showcase-panel > button.bg-brand-red:hover:not(:disabled) { background: #B70025 !important; }
+#topo .hero-showcase-panel > button.bg-brand-red:hover:not(:disabled) { background: #8C3709 !important; }
 @media (min-width: 1024px) {
   #topo .hero-grid {
     grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
@@ -684,3 +684,48 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
   #topo .hero-status { font-size: .85rem; }
   #topo .hero-halal { font-size: .85rem; }
 }
+
+/* Best Kebab & Pizza — luz da sala.
+   Referências fotográficas: guardanapos #D06F06, madeira #C78044/#DB984D,
+   pedra #A4825E, cadeiras #191716. Só a luz e as cores, sem alterar fotos, filme ou layout. */
+:root {
+  --room-amber: #E3A04C;
+  --room-wood: #C78044;
+  --room-stone: #A4825E;
+  --room-charcoal: #241D17;
+}
+html { background: var(--room-charcoal); }
+body::before {
+  background: radial-gradient(110% 50% at 88% 4%,rgba(227,160,76,.22),transparent 62%),
+              radial-gradient(90% 42% at 0% 52%,rgba(199,128,68,.18),transparent 66%),
+              radial-gradient(100% 45% at 100% 98%,rgba(164,130,94,.12),transparent 60%),var(--room-charcoal);
+}
+/* A película conserva o céu e o desembrulhar. Só recebe uma luz ambiente de âmbar. */
+.durum-film::after {
+  background: linear-gradient(to bottom,rgba(36,29,23,.85) 0%,rgba(93,56,29,.17) 14%,rgba(188,119,51,.13) 40%,rgba(72,40,22,.29) 82%,rgba(36,29,23,.85) 100%),
+              radial-gradient(130% 80% at 50% 45%,transparent 60%,rgba(44,29,18,.44) 100%);
+}
+#topo.hero-champagne::before {
+  background: linear-gradient(90deg,rgba(255,239,210,.94),rgba(243,204,147,.82) 29%,rgba(238,188,119,.60) 39%,rgba(220,154,78,.17) 57%,transparent 76%),
+              radial-gradient(ellipse at 48% 42%,rgba(255,232,186,.32),rgba(225,164,92,.18) 31%,transparent 66%);
+}
+@media (min-width:768px) and (max-width:1023px) {
+  #topo.hero-champagne::before { background: linear-gradient(90deg,rgba(255,239,210,.93),rgba(243,204,147,.78) 30%,rgba(238,188,119,.40) 48%,transparent 76%); }
+}
+@media (max-width:767px) {
+  #topo.hero-champagne::before { background: linear-gradient(180deg,rgba(255,239,210,.89) 0,rgba(243,204,147,.70) 18svh,rgba(238,188,119,.12) 32svh,rgba(238,188,119,.09) 49svh,rgba(248,222,184,.83) 68svh,rgba(255,237,204,.94) 83svh,rgba(248,222,184,.88) 92%,rgba(248,222,184,.18) 100%); }
+}
+/* A sala é o ponto de encontro entre o céu do hero e o calor do restaurante. */
+#casa { background: linear-gradient(180deg,transparent 0%,rgba(79,45,24,.54) 20%,rgba(48,31,20,.62) 66%,rgba(64,39,22,.34) 86%,transparent 100%); }
+#casa .casa-card { background: rgba(57,38,24,.48); border-color: rgba(227,160,76,.32); }
+#casa .casa-card figcaption { background:radial-gradient(130% 100% at 50% 0%,#FFF0D4,#E8C495 60%,#C78044); color:#241D17; }
+#casa > div > p { color:#FFF0D4; text-shadow:0 1px 5px rgba(36,29,23,.78); }
+#menu { background-image:radial-gradient(100% 42% at 45% 28%,rgba(98,58,27,.40),transparent 82%); }
+#menu .cat-panel { background-color:rgba(48,31,21,.58)!important; }
+main [id^="dish-"],main .fastfood-card {
+  background:linear-gradient(180deg,rgba(49,33,23,.54),rgba(42,27,19,.65))!important;
+  border-color:rgba(227,160,76,.24)!important;
+}
+#topo .hero-showcase-panel { background:linear-gradient(155deg,rgba(52,36,24,.90),rgba(30,22,17,.95))!important; border-color:rgba(232,196,149,.27)!important; }
+.menu-strip { background:rgba(241,213,169,.985); }
+.action-calha { background:linear-gradient(#2A211A,#191716)!important; }
