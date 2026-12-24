@@ -39,6 +39,12 @@ for(const [width,height] of [[320,568],[390,844],[1280,844]]) test(`real first r
   await page.goto(new URL('/?lang=en&contar=nao&analytics=exclude',origin).href);
   const english=page.getByRole('region',{name:'Featured reviews'}); await english.waitFor(); assert.match(await english.innerText(),/ate until we were satisfied/i);
   await english.getByRole('button',{name:'Next review'}).click(); await page.waitForFunction(()=>document.querySelector('.hero-review-carousel')?.innerText.includes('Hugo Nicha')); assert.match(await english.innerText(),/kind and friendly/i);
+  const source=english.getByRole('link',{name:/Google/});
+  await source.scrollIntoViewIfNeeded();
+  assert.ok(await source.evaluate(e=>{const r=e.getBoundingClientRect();const hit=(y)=>{const a=document.elementFromPoint(r.left+r.width/2,y);return a===e||e.contains(a)};return hit(r.top+r.height/2-20)&&hit(r.top+r.height/2+20);}), 'attribution has a full finger target without enlarging its lettering');
+  const wall=page.locator('#avaliacoes'); await wall.scrollIntoViewIfNeeded();
+  for(const button of await wall.locator('.av-dot').all()) assert.ok(await button.evaluate(e=>{const r=e.getBoundingClientRect();return r.width>=44&&r.height>=44;}));
+  await wall.getByRole('button',{name:'Review 2 of 5'}).click();await page.waitForFunction(()=>document.querySelector('#avaliacoes .av-slide.is-active')?.innerText.includes('Hugo Nicha'));
   assert.deepEqual(errors,[]);
  } finally {await ctx.close();}
 });
