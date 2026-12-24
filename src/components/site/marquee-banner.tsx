@@ -59,7 +59,11 @@ export function MarqueeBanner({
       ];
 
   if (!promoPhrases.length) return null;
+  const slogan = isPt ? "Um super kebab salva-te da fome." : "A super kebab saves you from hunger.";
   const phrases = [...promoPhrases, ...(customMessages.length ? customMessages : defaults)];
+  const isSlogan = (phrase: string) => phrase.trim().toLowerCase() === slogan.toLowerCase();
+  // Preserve the owner's existing messages and respect the banner's visibility and pause settings.
+  if (!settings.isOnlineOrderingPaused && !phrases.some(isSlogan)) phrases.push(slogan);
   const bg = {
     red: "bg-brand-red text-white border-y-2 border-black font-extrabold tracking-wider",
     white: "bg-white text-brand-red border-y-2 border-brand-red font-extrabold tracking-wider",
@@ -85,7 +89,7 @@ export function MarqueeBanner({
                 key={`${copyIndex}-${index}`}
                 className="flex items-center gap-4 text-sm sm:text-base md:text-lg font-display tracking-wider uppercase whitespace-nowrap"
               >
-                <span>{phrase}</span>
+                <span className={isSlogan(phrase) ? "font-sans normal-case" : undefined}>{isSlogan(phrase) ? slogan : phrase}</span>
                 <span className="inline-block size-2 rounded-full bg-current opacity-70" />
               </span>
             ))}
