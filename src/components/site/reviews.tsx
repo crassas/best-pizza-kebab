@@ -82,23 +82,26 @@ export function HeroReviews() {
   const { lang } = useI18n();
   const isPt = lang === "pt";
   const [index, setIndex] = useState(0);
-  const review = SITE_REVIEWS[index];
   const count = SITE_REVIEWS.length;
   const step = (direction: number) => setIndex(i => (i + direction + count) % count);
   return (
     <section className="hero-review-carousel" aria-label={isPt ? "Avaliações em destaque" : "Featured reviews"} aria-roledescription={isPt ? "carrossel" : "carousel"}>
-      <div className="hero-review-copy" data-review-active aria-live="polite" aria-atomic="true">
-        <p className="hero-review-quote">{reviewText(review, isPt, true)}</p>
-        <p className="hero-review-byline">
-          <span className="hero-review-stars" aria-label={isPt ? "5 de 5 estrelas" : "5 out of 5 stars"}>★★★★★</span>
-          <span>{review.author}</span>
-          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer">{reviewSource(review, isPt)}</a>
-        </p>
+      <div className="hero-review-slides" aria-live="polite" aria-atomic="true">
+        {SITE_REVIEWS.map((review, i) => (
+          <div className={`hero-review-copy${i === index ? " is-active" : ""}`} key={review.id} data-review-active={i === index ? "" : undefined} aria-hidden={i !== index}>
+            <p className="hero-review-quote">{reviewText(review, isPt, true)}</p>
+            <p className="hero-review-byline">
+              <span className="hero-review-stars" aria-label={isPt ? "5 de 5 estrelas" : "5 out of 5 stars"}>★★★★★</span>
+              <span>{review.author}</span>
+              <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" tabIndex={i === index ? undefined : -1}>{reviewSource(review, isPt)}</a>
+            </p>
+            <span className="sr-only">{isPt ? `Avaliação ${i + 1} de ${count}` : `Review ${i + 1} of ${count}`}</span>
+          </div>
+        ))}
       </div>
       <div className="hero-review-controls">
-        <button type="button" onClick={() => step(-1)} aria-label={isPt ? "Avaliação anterior" : "Previous review"}><ChevronLeft size={18} aria-hidden="true" /></button>
-        <button type="button" onClick={() => step(1)} aria-label={isPt ? "Próxima avaliação" : "Next review"}><ChevronRight size={18} aria-hidden="true" /></button>
-        <span className="hero-review-progress" aria-hidden="true">{index + 1}/{count}</span>
+        <button type="button" onClick={() => step(-1)} aria-label={isPt ? "Avaliação anterior" : "Previous review"}><ChevronLeft size={16} strokeWidth={1.7} aria-hidden="true" /></button>
+        <button type="button" onClick={() => step(1)} aria-label={isPt ? "Próxima avaliação" : "Next review"}><ChevronRight size={16} strokeWidth={1.7} aria-hidden="true" /></button>
       </div>
     </section>
   );
