@@ -15,7 +15,7 @@ import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } fr
 import { SITE_REVIEWS } from "@/components/site/reviews";
 import { useCartStore } from "@/lib/cart-store";
 import { useI18n } from "@/lib/i18n";
-import { ALL_DISHES } from "@/lib/restaurant";
+import { ALL_DISHES, restaurant } from "@/lib/restaurant";
 import { getManagedLiveStatus, useRestaurantData } from "@/lib/restaurant-context";
 import { scrollToElement } from "@/lib/scroll";
 import { trackEvent } from "@/lib/analytics";
@@ -59,6 +59,12 @@ export function Hero() {
   const isPt = lang === "pt";
   const live = getManagedLiveStatus(settings.openingHours);
   const links = settings.deliveryLinks;
+  const quickDish = ALL_DISHES.find((item) => item.id === "durum");
+  const quickPrice = quickDish && isDishAvailable(quickDish.id)
+    ? getDishPrice(quickDish.id, quickDish.price)
+    : null;
+  const showQuickDish = quickDish && quickPrice !== null && quickPrice > 0;
+
   const signature = SIGNATURE_DISHES[activeIndex];
   const dish = ALL_DISHES.find((item) => item.id === signature.id) ?? ALL_DISHES[0];
   const size = signature.sizeId
@@ -156,7 +162,16 @@ export function Hero() {
                 </button>}
               </div>
               <nav className="hero-shortcuts" aria-label={isPt ? "Atalhos do menu" : "Menu shortcuts"}>
-                <a href="#especialidades">{isPt ? "Especialidades" : "Specialties"} <ArrowDown className="size-3.5" aria-hidden="true" /></a>
+                {showQuickDish ? (
+                  <a className="hero-quick-price" href="#dish-durum" onClick={(event) => {
+                    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                    event.preventDefault();
+                    trackEvent("dish_view", { itemId: quickDish.id, from: "hero_quick_price" });
+                    window.dispatchEvent(new CustomEvent("select-menu-dish", { detail: quickDish.id }));
+                  }}>
+                    {getDishName(quickDish.id, quickDish.name)[lang]} · {formatEuro(quickPrice)} € <ArrowDown className="size-3.5" aria-hidden="true" />
+                  </a>
+                ) : <a href="#especialidades">{isPt ? "Especialidades" : "Specialties"} <ArrowDown className="size-3.5" aria-hidden="true" /></a>}
                 <a href="#alergenios" onClick={() => {
                   const panel = document.getElementById("alergenios");
                   if (panel instanceof HTMLDetailsElement) panel.open = true;
@@ -173,9 +188,9 @@ export function Hero() {
                 {isPt ? "Liga, encomenda e levanta na loja — ou passa cá e come aqui." : "Call, order ahead and pick up in store — or just walk in."}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-3">
-                <a href="tel:+351920163613" onClick={() => trackEvent("phone_click", { from: "hero_pickup" })} className="inline-flex items-center gap-2 rounded-full border-2 border-cream/40 px-5 py-2.5 text-base font-bold text-white hover:border-brand-yellow">
+                <a href={`tel:${links.phoneTel || restaurant.phoneTel}`} onClick={() => trackEvent("phone_click", { from: "hero_pickup" })} className="inline-flex items-center gap-2 rounded-full border-2 border-cream/40 px-5 py-2.5 text-base font-bold text-white hover:border-brand-yellow">
                   <Phone className="size-4 text-brand-yellow" />
-                  920 163 613
+                  {links.phoneDisplay || restaurant.phoneDisplay}
                 </a>
                 <a href="https://www.google.com/maps/dir/?api=1&destination=Rua%20de%20S%C3%A3o%20Roque%20da%20Lameira%202346%2C%204350-307%20Porto%2C%20Portugal&destination_place_id=ChIJZwseeQBlJA0RFqu3nPEOAvg" target="_blank" rel="noopener noreferrer" onClick={() => trackEvent("directions_click", { from: "hero_pickup" })} className="inline-flex items-center gap-2 rounded-full border-2 border-cream/40 px-5 py-2.5 text-base font-bold text-white hover:border-brand-yellow">
                   <MapPin className="size-4 text-brand-yellow" />

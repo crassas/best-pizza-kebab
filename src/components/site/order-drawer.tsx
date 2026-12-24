@@ -1,4 +1,6 @@
-import { Minus, Plus, Send, ShoppingBag, Trash2, X } from "lucide-react";
+import { Minus, Phone, Plus, Send, ShoppingBag, Trash2, X } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { restaurant } from "@/lib/restaurant";
 import { Price, formatEuro } from "@/components/site/price";
 import { trackEvent } from "@/lib/analytics";
 import { useCartStore } from "@/lib/cart-store";
@@ -9,16 +11,36 @@ export function OrderDrawer() {
   const { lang } = useI18n();
   const { settings, isDishAvailable } = useRestaurantData();
   const { items, isOpen, setOpen, updateQuantity, removeItem, clearCart, totalPrice } = useCartStore();
+  const panelRef = useRef<HTMLElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const restoreFocus = useRef(true);
+  useEffect(() => {
+    if (!isOpen) return;
+    const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const previousOverflow = document.body.style.overflow;
+    restoreFocus.current = true;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      if (restoreFocus.current) requestAnimationFrame(() => {
+        if (previous?.isConnected && previous !== document.body) previous.focus({ preventScroll: true });
+        else document.querySelector<HTMLElement>(".action-calha button:not([disabled])")?.focus({ preventScroll: true });
+      });
+    };
+  }, [isOpen]);
+
   if (!isOpen) return null;
 
   const isPt = lang === "pt";
   const total = totalPrice();
   const unavailableItems = items.filter((item) => !isDishAvailable(item.id));
-  const canSend = Boolean(items.length) && !settings.isOnlineOrderingPaused && unavailableItems.length === 0;
+  const number = (settings.deliveryLinks.whatsapp || restaurant.whatsapp).replace(/\D/g, "");
+  const phoneTel = settings.deliveryLinks.phoneTel || restaurant.phoneTel;
+  const phoneDisplay = settings.deliveryLinks.phoneDisplay || restaurant.phoneDisplay;
+  const canSend = Boolean(items.length) && !settings.isOnlineOrderingPaused && unavailableItems.length === 0 && Boolean(number);
 
-  const send = () => {
-    if (!canSend) return;
-
+  const draftUrl = () => {
     const lines = items.map(
       (item) =>
         `• ${item.quantity}x ${item.name}${item.sizeName ? ` (${item.sizeName})` : ""} — ${(item.price * item.quantity).toFixed(2)}€`,
@@ -30,8 +52,11 @@ export function OrderDrawer() {
       ? "O pedido fica sujeito a confirmação do restaurante."
       : "The order is subject to restaurant confirmation.";
     const text = `${intro}\n\n${lines.join("\n")}\n\nTotal: ${total.toFixed(2)}€\n\n${note}`;
-    const number = settings.deliveryLinks.whatsapp.replace(/\D/g, "");
+    return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  };
 
+  const trackHandoff = () => {
+    // This is an attempt to open a draft, not proof it reached the restaurant.
     trackEvent("order_send_whatsapp", {
       lang,
       item_count: items.reduce((sum, item) => sum + item.quantity, 0),
@@ -39,32 +64,51 @@ export function OrderDrawer() {
       total,
     });
 
-    window.open(
-      `https://wa.me/${number}?text=${encodeURIComponent(text)}`,
-      "_blank",
-      "noopener,noreferrer",
-    );
+  };
+
+  const goToMenu = () => {
+    restoreFocus.current = false;
+    setOpen(false);
+    window.dispatchEvent(new CustomEvent("select-menu-category", { detail: { categoryId: "all", navigate: true } }));
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("#menu-selection [data-menu-category]")?.focus({ preventScroll: true }));
   };
 
   return (
     <div className="fixed inset-0 z-70 flex justify-end bg-black/70" onClick={() => setOpen(false)}>
       <aside
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="order-drawer-title"
         className="h-full w-full max-w-md bg-brand-black border-l-4 border-black flex flex-col"
         onClick={(e) => e.stopPropagation()}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") { e.preventDefault(); setOpen(false); return; }
+          if (e.key !== "Tab") return;
+          const controls = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input:not([disabled]), [tabindex='0']") ?? []);
+          const first = controls[0], last = controls[controls.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
+        }}
       >
         <div className="flex items-center justify-between border-b-2 border-line p-4">
           <div className="flex items-center gap-2">
             <ShoppingBag className="size-5 text-brand-yellow" />
-            <h2 className="font-display text-2xl uppercase">{isPt ? "O meu pedido" : "My order"}</h2>
+            <h2 id="order-drawer-title" className="font-display text-2xl uppercase">{isPt ? "O meu pedido" : "My order"}</h2>
           </div>
-          <button onClick={() => setOpen(false)} aria-label={isPt ? "Fechar pedido" : "Close order"}>
+          <button ref={closeRef} type="button" className="flex min-h-11 min-w-11 items-center justify-center" onClick={() => setOpen(false)} aria-label={isPt ? "Fechar pedido" : "Close order"}>
             <X />
           </button>
         </div>
 
         <div className="flex-1 overflow-y-auto p-4 space-y-3">
           {!items.length ? (
-            <p className="text-muted">{isPt ? "O teu pedido está vazio." : "Your order is empty."}</p>
+            <div className="space-y-3">
+              <p className="text-muted">{isPt ? "O teu pedido está vazio." : "Your order is empty."}</p>
+              <button type="button" onClick={goToMenu} className="rounded-md border-2 border-black bg-brand-yellow px-4 py-2 font-bold text-black">
+                {isPt ? "Ver menu" : "View menu"}
+              </button>
+            </div>
           ) : (
             items.map((item) => {
               const available = isDishAvailable(item.id);
@@ -93,14 +137,18 @@ export function OrderDrawer() {
                   <div className="mt-3 flex items-center gap-2">
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity - 1, item.sizeName)}
-                      className="size-8 rounded-md border border-line"
+                      type="button"
+                      aria-label={isPt ? `Diminuir quantidade de ${item.name}` : `Decrease quantity of ${item.name}`}
+                      className="size-11 rounded-md border border-line"
                     >
                       <Minus className="mx-auto size-3" />
                     </button>
                     <span className="min-w-6 text-center font-bold">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity + 1, item.sizeName)}
-                      className="size-8 rounded-md border border-line"
+                      type="button"
+                      aria-label={isPt ? `Aumentar quantidade de ${item.name}` : `Increase quantity of ${item.name}`}
+                      className="size-11 rounded-md border border-line"
                     >
                       <Plus className="mx-auto size-3" />
                     </button>
@@ -133,29 +181,39 @@ export function OrderDrawer() {
 
           <div className="rounded-lg border-2 border-line bg-surface-card p-3 text-xs leading-relaxed text-cream/80">
             {isPt
-              ? "Confirma os artigos e o total. Ao tocar em Enviar pedido, o pedido segue para o restaurante para confirmação."
-              : "Check the items and total. Tap Send order to send the order to the restaurant for confirmation."}
+              ? "Confere os artigos e o total. Abre a mensagem no WhatsApp e toca em Enviar nessa aplicação."
+              : "Check the items and total. Open the message in WhatsApp and tap Send there."}
           </div>
 
-          <button
-            disabled={!canSend}
-            onClick={send}
-            className="flex w-full items-center justify-center gap-2 rounded-xl border-3 border-black bg-brand-red py-3 font-display text-xl font-black uppercase text-white shadow-fastfood disabled:opacity-40"
-          >
-            <Send className="size-5 text-brand-yellow" />
-            {isPt ? "Enviar pedido" : "Send order"}
-          </button>
+          {canSend ? (
+            <a href={draftUrl()} target="_blank" rel="noopener noreferrer" onClick={trackHandoff}
+              className="flex w-full items-center justify-center gap-2 rounded-xl border-3 border-black bg-brand-red py-3 font-display text-xl font-black uppercase text-white shadow-fastfood">
+              <Send className="size-5 text-brand-yellow" aria-hidden="true" />
+              {isPt ? "Continuar no WhatsApp" : "Continue in WhatsApp"}
+            </a>
+          ) : (
+            <button type="button" disabled className="flex w-full items-center justify-center gap-2 rounded-xl border-3 border-black bg-brand-red py-3 font-display text-xl font-black uppercase text-white shadow-fastfood opacity-40">
+              <Send className="size-5 text-brand-yellow" aria-hidden="true" />
+              {isPt ? "Continuar no WhatsApp" : "Continue in WhatsApp"}
+            </button>
+          )}
 
           <p className="text-[11px] leading-relaxed text-muted">
             {isPt
-              ? "O envio não confirma automaticamente o pedido. O restaurante confirma antes da preparação."
-              : "Sending does not automatically confirm the order. The restaurant confirms it before preparation."}
+              ? "O pedido só fica confirmado quando o restaurante responder. O valor apresentado é para recolha na loja."
+              : "Your order is only confirmed when the restaurant replies. The displayed total is for in-store pickup."}
           </p>
 
+          <a href={`tel:${phoneTel}`} onClick={() => trackEvent("phone_click", { from: "order_review" })} className="flex min-h-11 items-center justify-center gap-2 text-sm font-bold text-brand-yellow underline">
+            <Phone className="size-4" aria-hidden="true" />{isPt ? "Preferes ligar?" : "Prefer to call?"} {phoneDisplay}
+          </a>
           {items.length > 0 && (
-            <button onClick={clearCart} className="w-full text-xs text-muted hover:text-white">
+            <div className="flex flex-col gap-2">
+            <button type="button" onClick={() => setOpen(false)} className="w-full min-h-10 text-sm font-bold text-white">{isPt ? "Continuar a escolher" : "Keep choosing"}</button>
+            <button type="button" onClick={clearCart} className="w-full text-xs text-muted hover:text-white">
               {isPt ? "Limpar pedido" : "Clear order"}
             </button>
+            </div>
           )}
         </div>
       </aside>

@@ -98,6 +98,7 @@ export type MenuCategory = {
 
 export type FeaturedDish = {
   id: string;
+  menuItemId: string;
   categoryId: string;
   title: Localized;
   image: string;
@@ -380,6 +381,7 @@ export const googleReviewLinks: GoogleReviewLink[] = [
 export const featured: FeaturedDish[] = [
   {
     id: "pizza-kebab-special",
+    menuItemId: "special-kebab",
     categoryId: "pizza",
     title: L("Pizza Kebab Special", "Pizza Kebab Special"),
     image: "/images/uploaded/pizza_kebab_special.png",
@@ -387,6 +389,7 @@ export const featured: FeaturedDish[] = [
   },
   {
     id: "menu-doner",
+    menuItemId: "doner-kebab-menu",
     categoryId: "kebabs",
     title: L("Menu Döner", "Döner Menu"),
     image: "/images/uploaded/menu_doner.png",
@@ -394,6 +397,7 @@ export const featured: FeaturedDish[] = [
   },
   {
     id: "durum-kebab",
+    menuItemId: "durum",
     categoryId: "kebabs",
     title: L("Durum Kebab", "Durum Kebab"),
     image: "/images/uploaded/durum_kebab.png",
@@ -401,6 +405,7 @@ export const featured: FeaturedDish[] = [
   },
   {
     id: "menu-falafel",
+    menuItemId: "durum-falafel-menu",
     categoryId: "kebabs",
     title: L("Menu Dürüm de Falafel", "Falafel Dürüm Menu"),
     image: "/images/uploaded/menu_durum_de_falafel.png",

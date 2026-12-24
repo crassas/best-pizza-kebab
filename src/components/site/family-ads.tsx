@@ -165,9 +165,7 @@ export function FamilyAds() {
       scrollToElement("menu-quick", 128);
       return;
     }
-    const category = packId === "chicken-mix-box" ? "chicken" : "kebabs";
-    window.dispatchEvent(new CustomEvent("select-menu-category", { detail: category }));
-    window.setTimeout(() => scrollToElement(`dish-${packId}`, 105), 280);
+    window.dispatchEvent(new CustomEvent("select-menu-dish", { detail: packId }));
   };
 
   return (

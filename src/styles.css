@@ -654,6 +654,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
 #topo .hero-shortcuts { display: flex; align-items: center; gap: 1rem; }
 #topo .hero-shortcuts a { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: .35rem; color: #22201E; font-size: .95rem; font-weight: 750; text-decoration: underline; text-underline-offset: .22em; }
 #topo .hero-shortcuts a[href="#especialidades"] { display: none; }
+#topo .hero-shortcuts a.hero-quick-price { display: none; }
 #topo .hero-meta a { text-decoration: none; min-height: 44px; }
 #topo .hero-meta a.hero-status { text-decoration: underline; text-underline-offset: .22em; }
 #topo .hero-meta a:hover, #topo .hero-shortcuts a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -666,7 +667,7 @@ img[src*="real-falafel"]{object-position:45% 62%!important}
 @media (max-width: 767px) {
   #topo .hero-primary { order: 3; display: block; margin-top: .45rem; }
   #topo .hero-shortcuts { justify-content: center; gap: 1.5rem; }
-  #topo .hero-shortcuts a[href="#especialidades"] { display: inline-flex; }
+  #topo .hero-shortcuts a[href="#especialidades"], #topo .hero-shortcuts a.hero-quick-price { display: inline-flex; }
   #topo .hero-lead { order: 4; margin-top: .25rem; }
   #topo .hero-actions { order: 5; margin-top: .65rem; }
   #topo .hero-showcase { order: 6; }

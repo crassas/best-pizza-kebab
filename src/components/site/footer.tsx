@@ -143,7 +143,7 @@ export function Footer() {
                     </span>
                   </div>
 
-                  <a href={`tel:${phoneTel}`} className="footer-row flex items-center gap-3">
+                  <a href={`tel:${phoneTel}`} onClick={() => trackEvent("phone_click", { from: "footer" })} className="footer-row flex items-center gap-3">
                     <span className="footer-iconbox">
                       <Phone className="size-4" />
                     </span>
@@ -159,6 +159,7 @@ export function Footer() {
                 <div className="mt-3">
                   <a
                     href={waUrl}
+                    onClick={() => trackEvent("whatsapp_inquiry_click", { from: "footer", topic: "general", lang })}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="footer-pill footer-wa"
