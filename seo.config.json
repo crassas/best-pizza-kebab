@@ -4,10 +4,10 @@
     "name": "Best Kebab & Pizza",
     "url": "https://bestpizzaandkebab.pt/",
     "lang": "pt-PT",
-    "title": "Best Kebab & Pizza Campanhã, Porto — 4,9★ (184 críticas)",
-    "description": "Kebab e pizza em Campanhã, Porto — Rua de São Roque da Lameira 2346. Doner, durum, falafel e menus family. 4,9★ em 184 críticas. Liga: 920 163 613.",
-    "ogTitle": "Best Kebab & Pizza Campanhã, Porto — 4,9★ (184 críticas)",
-    "ogDescription": "Kebab e pizza em Campanhã, Porto — Rua de São Roque da Lameira 2346. Doner, durum, falafel e menus family. 4,9★ em 184 críticas. Liga: 920 163 613.",
+    "title": "Best Kebab & Pizza Campanhã, Porto — 4,9★ (185 críticas)",
+    "description": "Kebab e pizza em Campanhã, Porto — Rua de São Roque da Lameira 2346. Doner, durum, falafel e menus family. 4,9★ em 185 críticas. Liga: 920 163 613.",
+    "ogTitle": "Best Kebab & Pizza Campanhã, Porto — 4,9★ (185 críticas)",
+    "ogDescription": "Kebab e pizza em Campanhã, Porto — Rua de São Roque da Lameira 2346. Doner, durum, falafel e menus family. 4,9★ em 185 críticas. Liga: 920 163 613.",
     "ogImage": "https://bestpizzaandkebab.pt/og.jpg",
     "ogType": "restaurant"
   },
@@ -19,7 +19,7 @@
     "aggregateRating": {
       "@type": "AggregateRating",
       "ratingValue": 4.9,
-      "reviewCount": 184
+      "reviewCount": 185
     },
     "address": {
       "streetAddress": "Rua de São Roque da Lameira 2346",
