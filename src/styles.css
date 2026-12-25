@@ -1171,3 +1171,54 @@ main > #casa::before {
   #menu .dish-rail-position {display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.73rem;line-height:1.2;color:#D8C59E;}
   #menu .dish-rail-count {color:#F1D5A9;font-size:.87rem;font-weight:700;font-variant-numeric:tabular-nums;}
 }
+
+
+/* ===== Carta fotográfica: a comida é a matéria do cartão, não da parede ===== */
+#menu #menu-selection .cat-panel.flat-m {
+  background:linear-gradient(150deg,#302b26,#211f1c)!important;
+  border-color:rgba(231,195,148,.24)!important;
+}
+#menu #menu-selection .cat-head {
+  position:relative;
+  isolation:isolate;
+  border-radius:1rem;
+  padding:12px;
+  min-height:84px;
+  background:#24211e;
+}
+#menu #menu-selection .cat-head::before,
+#menu #menu-selection [id^="dish-"]::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-position:center,right center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  filter:blur(7px);
+}
+#menu #menu-selection .cat-head::before {
+  background-image:linear-gradient(90deg,rgba(23,21,19,.78),rgba(23,21,19,.54) 58%,rgba(23,21,19,.31)),var(--category-card-photo,none);
+  clip-path:inset(0 round 1rem);
+}
+#menu #menu-selection [id^="dish-"] {
+  position:relative;
+  isolation:isolate;
+  background:#24211e!important;
+  border-color:rgba(231,195,148,.26)!important;
+}
+#menu #menu-selection [id^="dish-"]::before {
+  background-image:linear-gradient(105deg,rgba(24,22,20,.89) 0%,rgba(24,22,20,.78) 44%,rgba(24,22,20,.57) 100%),var(--dish-card-photo,var(--category-card-photo,none));
+  clip-path:inset(0 round 1.5rem);
+}
+#menu #menu-selection [id^="dish-"] h4 {color:#fff3dd!important;}
+#menu #menu-selection [id^="dish-"] p {color:#f3e8d2;}
+#menu #menu-selection [id^="dish-"] > div:last-child {border-color:rgba(241,215,179,.20);}
+@media(max-width:639px) {
+  #menu #menu-selection .cat-head {padding:10px;min-height:76px;}
+}
+@media(forced-colors:active) {
+  #menu #menu-selection .cat-head::before,
+  #menu #menu-selection [id^="dish-"]::before {display:none;}
+}
