@@ -1000,3 +1000,65 @@ footer.site-footer {
     background:radial-gradient(ellipse 135% 57% at 8% 7%,rgba(220,162,100,.24),transparent 85%),linear-gradient(180deg,#694832,#513725 35%,#493123);
   }
 }
+
+
+/* ===== Material da casa: madeira real do balcão =====
+   A fotografia 04_dono_restaurante.webp tem tábuas claras no quadrante superior esquerdo.
+   O CSS mostra apenas esse recorte (sem pessoa, candeeiro ou balcão); nenhum asset novo.
+   A textura é pontual, a luminosidade champanhe permanece; o hero fica fora do âmbito. */
+main > #casa {
+  position:relative;
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse 96% 72% at 15% 13%,rgba(255,244,218,.76),rgba(255,239,209,.17) 58%,transparent 82%),
+    radial-gradient(ellipse 72% 68% at 100% 42%,rgba(156,91,34,.21),transparent 82%),
+    linear-gradient(180deg,#EED2A8 0%,#E6C294 55%,#C09064 100%);
+}
+main > #casa::before {
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:0;
+  right:0;
+  width:min(52%,540px);
+  height:min(360px,100%);
+  pointer-events:none;
+  background:
+    linear-gradient(150deg,rgba(251,222,174,.19),rgba(223,163,91,.12)),
+    url("/images/optimized/04_dono_restaurante.webp") left top / 500% auto no-repeat;
+  opacity:.40;
+  -webkit-mask-image:radial-gradient(ellipse 110% 100% at 100% 0%,#000 0%,#000 22%,transparent 83%);
+  mask-image:radial-gradient(ellipse 110% 100% at 100% 0%,#000 0%,#000 22%,transparent 83%);
+}
+#casa > div {position:relative;z-index:1;}
+#casa .casa-card {
+  background:
+    linear-gradient(142deg,rgba(253,226,181,.24),rgba(127,75,35,.30)),
+    url("/images/optimized/04_dono_restaurante.webp") left top / 500% auto no-repeat,
+    #BF8D54;
+  border-color:rgba(107,67,33,.32);
+  box-shadow:inset 0 1px 0 rgba(255,244,213,.62),inset -1px -1px 0 rgba(97,57,32,.20),0 12px 24px -16px rgba(68,39,22,.55);
+}
+#casa > div > div:last-child {
+  position:relative;
+  isolation:isolate;
+}
+#casa > div > div:last-child::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0 0 0 auto;
+  width:min(42%,420px);
+  pointer-events:none;
+  background:url("/images/optimized/04_dono_restaurante.webp") left top / 500% auto no-repeat;
+  opacity:.24;
+  -webkit-mask-image:radial-gradient(ellipse 106% 100% at 100% 50%,#000 0%,transparent 87%);
+  mask-image:radial-gradient(ellipse 106% 100% at 100% 50%,#000 0%,transparent 87%);
+}
+@media (max-width:767px) {
+  main > #casa {
+    background:radial-gradient(ellipse 140% 72% at 8% 11%,rgba(255,244,218,.64),transparent 82%),linear-gradient(180deg,#EED2A8,#E6C294 55%,#C09064);
+  }
+  main > #casa::before {width:74%;height:230px;opacity:.40;}
+  #casa > div > div:last-child::before {width:64%;height:180px;}
+}
