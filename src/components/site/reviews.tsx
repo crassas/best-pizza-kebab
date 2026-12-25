@@ -17,8 +17,17 @@ type SiteReview = {
   kind: "quote" | "translation" | "summary";
 };
 
-// Uma citação traduzida, dois resumos identificados e as duas avaliações já existentes.
+// Avaliações reais; Andrii em primeiro, em inglês conforme o original de 25/12/2026.
 export const SITE_REVIEWS: SiteReview[] = [
+    {
+      id: "andrii",
+      text: "The best durum in the city! Full of meat, veggies and taste!",
+      textEn: "The best durum in the city! Full of meat, veggies and taste!",
+      author: "Andrii Veremiienko",
+      short: "The best durum in the city!",
+      shortEn: "The best durum in the city!",
+      kind: "quote",
+    },
     {
       id: "cho",
       text: "comemos até ficarmos satisfeitos",
