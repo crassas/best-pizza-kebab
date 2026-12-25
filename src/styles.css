@@ -1002,63 +1002,65 @@ footer.site-footer {
 }
 
 
-/* ===== Material da casa: madeira real do balcão =====
-   A fotografia 04_dono_restaurante.webp tem tábuas claras no quadrante superior esquerdo.
-   O CSS mostra apenas esse recorte (sem pessoa, candeeiro ou balcão); nenhum asset novo.
-   A textura é pontual, a luminosidade champanhe permanece; o hero fica fora do âmbito. */
+/* ===== Material da casa: madeira real, campo contínuo =====
+   A mesma fotografia fornece o veio e a cor às superfícies e molduras.
+   Um campo de luz amplo mantém a leitura e liga visualmente a galeria à sala. */
 main > #casa {
   position:relative;
   isolation:isolate;
   background:
-    radial-gradient(ellipse 96% 72% at 15% 13%,rgba(255,244,218,.76),rgba(255,239,209,.17) 58%,transparent 82%),
-    radial-gradient(ellipse 72% 68% at 100% 42%,rgba(156,91,34,.21),transparent 82%),
-    linear-gradient(180deg,#EED2A8 0%,#E6C294 55%,#C09064 100%);
+    radial-gradient(ellipse 96% 72% at 15% 13%,rgba(255,235,196,.50),transparent 82%),
+    linear-gradient(180deg,#E7B77F 0%,#D9A36C 60%,#C09064 100%);
 }
 main > #casa::before {
   content:"";
   position:absolute;
   z-index:0;
   top:0;
-  right:0;
-  width:min(78%,860px);
-  height:min(620px,100%);
+  left:0;
+  width:100%;
+  height:min(850px,100%);
   pointer-events:none;
   background:
-    linear-gradient(150deg,rgba(251,222,174,.10),rgba(223,163,91,.06)),
+    radial-gradient(ellipse 95% 85% at 10% 12%,rgba(255,237,201,.40),rgba(255,224,177,.08) 57%,transparent 90%),
     url("/images/optimized/04_dono_restaurante.webp") left top / 365% auto no-repeat;
-  opacity:.72;
-  -webkit-mask-image:radial-gradient(ellipse 120% 115% at 100% 0%,#000 0%,#000 30%,transparent 94%);
-  mask-image:radial-gradient(ellipse 120% 115% at 100% 0%,#000 0%,#000 30%,transparent 94%);
+  opacity:.88;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.68) 63%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 34%,rgba(0,0,0,.68) 63%,transparent 100%);
 }
 #casa > div {position:relative;z-index:1;}
 #casa .casa-card {
   background:
-    linear-gradient(142deg,rgba(253,226,181,.24),rgba(127,75,35,.30)),
+    linear-gradient(142deg,rgba(255,235,199,.11),rgba(161,99,44,.08)),
     url("/images/optimized/04_dono_restaurante.webp") left top / 500% auto no-repeat,
-    #BF8D54;
-  border-color:rgba(107,67,33,.32);
-  box-shadow:inset 0 1px 0 rgba(255,244,213,.62),inset -1px -1px 0 rgba(97,57,32,.20),0 12px 24px -16px rgba(68,39,22,.55);
+    #E2AE73;
+  border-color:rgba(143,91,45,.24);
+  box-shadow:inset 0 1px 0 rgba(255,244,213,.50),inset -1px -1px 0 rgba(143,91,45,.10),0 10px 24px -19px rgba(80,48,25,.48);
 }
 #casa > div > div:last-child {
   position:relative;
   isolation:isolate;
+  border-color:rgba(112,67,34,.22);
 }
 #casa > div > div:last-child::before {
   content:"";
   position:absolute;
   z-index:-1;
   inset:0 0 0 auto;
-  width:min(60%,620px);
+  width:100%;
   pointer-events:none;
-  background:url("/images/optimized/04_dono_restaurante.webp") left top / 500% auto no-repeat;
-  opacity:.43;
-  -webkit-mask-image:radial-gradient(ellipse 106% 100% at 100% 50%,#000 0%,transparent 87%);
-  mask-image:radial-gradient(ellipse 106% 100% at 100% 50%,#000 0%,transparent 87%);
+  background:url("/images/optimized/04_dono_restaurante.webp") left top / 365% auto no-repeat;
+  opacity:.44;
+  -webkit-mask-image:radial-gradient(ellipse 105% 110% at 76% 50%,#000 0%,transparent 92%);
+  mask-image:radial-gradient(ellipse 105% 110% at 76% 50%,#000 0%,transparent 92%);
+}
+@media (min-width:768px) and (max-width:1023px) {
+  main > #casa::before {height:min(740px,100%);background-size:auto,400% auto;}
 }
 @media (max-width:767px) {
   main > #casa {
-    background:radial-gradient(ellipse 140% 72% at 8% 11%,rgba(255,244,218,.64),transparent 82%),linear-gradient(180deg,#EED2A8,#E6C294 55%,#C09064);
+    background:radial-gradient(ellipse 140% 72% at 8% 11%,rgba(255,235,196,.43),transparent 82%),linear-gradient(180deg,#E7B77F,#D9A36C 60%,#C09064);
   }
-  main > #casa::before {width:100%;height:300px;opacity:.65;background-size:auto,400% auto;}
-  #casa > div > div:last-child::before {width:86%;height:230px;}
+  main > #casa::before {height:min(620px,100%);opacity:.84;background-size:auto,750% auto;}
+  #casa > div > div:last-child::before {background-size:500% auto;}
 }
