@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { Price, formatEuro } from "@/components/site/price";
 import { motion, useReducedMotion, type Variants } from "motion/react";
 import { ArrowLeft, ArrowRight, Check, CupSoda, Leaf, Plus, Search, Soup, UtensilsCrossed, Wine, X } from "lucide-react";
@@ -295,7 +296,7 @@ export function MenuSection() {
                 const image = optimizedMenuImage(CATEGORY_IMAGES[category.id]);
                   const FallbackIcon = CATEGORY_FALLBACK_ICONS[category.id as keyof typeof CATEGORY_FALLBACK_ICONS] ?? UtensilsCrossed;
                 return (
-                  <div key={category.id} id={getCategoryAnchor(category.id)} className="cat-panel flat-m rounded-2xl bg-surface-card p-4 sm:p-7 overflow-hidden [content-visibility:auto] [contain-intrinsic-size:700px]">
+                  <div key={category.id} id={getCategoryAnchor(category.id)} style={image ? { "--category-card-photo": `url("${image}")` } as CSSProperties : undefined} className="cat-panel flat-m rounded-2xl bg-surface-card p-4 sm:p-7 overflow-hidden [content-visibility:auto] [contain-intrinsic-size:700px]">
                     <div className="hidden sm:block checker-red-white sm:h-3 w-full border-b-2 border-black sm:-mt-7 sm:-mx-7 mb-6 sm:w-[calc(100%+3.5rem)]"/>
                     <div className="cat-head flex items-center gap-4 pb-4 mb-4">
                       <div className="flex items-center gap-3">
@@ -308,7 +309,7 @@ export function MenuSection() {
                         </div>
                       </div>
                     </div>
-                    {items.length>1&&<p className="mb-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted sm:hidden"><ArrowLeft className="size-3.5" aria-hidden="true"/>{isPt?"Desliza para os dois lados":"Swipe either way"}<ArrowRight className="size-3.5" aria-hidden="true"/></p>}<div className="dish-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">{items.map((item)=><div key={item.id} className="w-[84%] shrink-0 snap-start sm:w-auto [&>div]:h-full"><FastFoodItemCard item={item}/></div>)}</div>
+                    <DishRail categoryId={category.id} items={items} isPt={isPt} />
                   </div>
                 );
               })}
@@ -348,6 +349,49 @@ export function MenuSection() {
   );
 }
 
+function DishRail({ categoryId, items, isPt }: { categoryId: string; items: MenuItem[]; isPt: boolean }) {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const count = items.length;
+  const railId = `menu-dishes-${categoryId}`;
+  const syncPosition = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail || rail.scrollWidth <= rail.clientWidth + 1) { setActive(0); return; }
+    const start = rail.getBoundingClientRect().left + (parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0);
+    let closest = 0, distance = Infinity;
+    Array.from(rail.children).forEach((card, i) => {
+      const d = Math.abs(card.getBoundingClientRect().left - start);
+      if (d < distance) { closest = i; distance = d; }
+    });
+    setActive(closest);
+  }, []);
+  useEffect(() => {
+    syncPosition();
+    const rail = railRef.current;
+    if (!rail || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(syncPosition);
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [count, syncPosition]);
+  const move = (delta: number) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const target = rail.children[Math.max(0, Math.min(count - 1, active + delta))];
+    if (!target) return;
+    const padding = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+    const left = rail.scrollLeft + target.getBoundingClientRect().left - rail.getBoundingClientRect().left - padding;
+    rail.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  return <>
+    {count > 1 && <div className="dish-rail-controls sm:hidden">
+      <button type="button" aria-controls={railId} aria-label={isPt ? "Prato anterior" : "Previous dish"} disabled={active <= 0} onClick={() => move(-1)}><ArrowLeft size={18} aria-hidden="true" /></button>
+      <div className="dish-rail-position"><span className="dish-rail-count" aria-live="polite">{Math.min(active + 1, count)} / {count}</span><span>{isPt ? "Desliza para explorar" : "Swipe to explore"}</span></div>
+      <button type="button" aria-controls={railId} aria-label={isPt ? "Prato seguinte" : "Next dish"} disabled={active >= count - 1} onClick={() => move(1)}><ArrowRight size={18} aria-hidden="true" /></button>
+    </div>}
+    <div id={railId} ref={railRef} onScroll={syncPosition} className="dish-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">{items.map((item)=><div key={item.id} className="w-[84%] shrink-0 snap-start sm:w-auto [&>div]:h-full"><FastFoodItemCard item={item}/></div>)}</div>
+  </>;
+}
+
 function FastFoodItemCard({ item }: { item: MenuItem }) {
   const { lang, t } = useI18n();
   const { addItem } = useCartStore();
@@ -364,5 +408,5 @@ function FastFoodItemCard({ item }: { item: MenuItem }) {
   const rawPrice = activeSize?.price ?? item.price ?? 0;
   const currentPrice = activeSize ? (getDishSizePrice(item.id, activeSize.id, rawPrice) ?? rawPrice) : (getDishPrice(item.id, rawPrice) ?? rawPrice);
   const handleAddToCart = () => { if (!isAvailable || settings.isOnlineOrderingPaused) return; addItem({id:item.id,name:dynamicName[lang],sizeName:activeSize?t(activeSize.label):undefined,price:currentPrice}); setAddedAnimation(true); setTimeout(()=>setAddedAnimation(false),1200); trackEvent("add_to_cart",{item:item.id,price:currentPrice}); };
-  return <div id={`dish-${item.id}`} className={cn("scroll-mt-28 flex flex-col justify-between rounded-lg border-3 border-black bg-surface p-4 shadow-fastfood transition-all",isAvailable?"hover:border-brand-yellow hover:bg-raised":"opacity-75 border-brand-red/40 bg-surface/80")}><div>{customImg&&<div className="cine-photo dish-photo -mx-4 -mt-4 mb-1 aspect-[5/4] overflow-hidden"><img src={customImg} alt={dynamicName[lang]} width={640} height={512} loading="lazy" decoding="async" fetchPriority="low" className="h-full w-full object-cover"/></div>}<div className="flex items-start justify-between gap-2"><h4 tabIndex={-1} className="font-display text-xl uppercase tracking-wide text-white leading-tight">{dynamicName[lang]}</h4><div className="flex items-center gap-1 shrink-0">{!isAvailable?<span className="badge-stamp bg-brand-red text-white border-black px-1.5 py-0.5 text-[10px] font-black uppercase">{isPt?"Esgotado":"Sold Out"}</span>:item.vegetarian?<span className="badge-stamp bg-bolt text-black border-black px-1.5 py-0.5 text-[10px]"><Leaf className="size-2.5 mr-0.5"/>Veg</span>:null}</div></div>{dynamicDesc&&<p className="mt-1 text-xs text-cream/70 leading-relaxed font-medium">{dynamicDesc[lang]}</p>}{item.servedWith&&<p className="mt-1 text-[11px] font-black text-brand-yellow">+ {t(item.servedWith)}</p>}{item.knownAllergens?.length ? <p className="mt-2 text-sm leading-relaxed text-cream/90"><strong className="text-cream/80">{isPt?"Alergénios identificados":"Identified allergens"}:</strong> {item.knownAllergens.map((id)=>t(ALLERGEN_LABELS[id])).join(", ")}. {isPt?"Confirme outros alergénios e contaminação cruzada com o restaurante.":"Confirm other allergens and cross-contact with the restaurant."}</p> : <p className="mt-2 text-sm leading-relaxed text-cream/90">{isPt?"Alergénios: confirme com o restaurante antes de encomendar.":"Allergens: confirm with the restaurant before ordering."}</p>}{hasSizes&&item.sizes&&<div className="mt-3 flex gap-1.5">{item.sizes.map((size,idx)=>{const sizePrice=getDishSizePrice(item.id,size.id,size.price??0)??size.price??0;return <button key={size.id} type="button" onClick={()=>setSelectedSizeIndex(idx)} className={cn("flex-1 rounded border-2 py-1 text-[11px] font-black uppercase",selectedSizeIndex===idx?"border-black bg-brand-yellow text-black shadow-xs":"border-black/60 bg-surface-card text-muted hover:text-white")}>{t(size.label)}: {sizePrice>0?`${formatEuro(sizePrice)} €`:""}</button>})}</div>}</div><div className="mt-4 pt-3 border-t-2 border-line flex items-center justify-between gap-2"><div className="badge-stamp bg-brand-red text-white px-2.5 py-1 text-xl leading-none">{currentPrice>0?<Price value={currentPrice}/>:null}</div>{isAvailable?<button type="button" disabled={settings.isOnlineOrderingPaused} onClick={handleAddToCart} className={cn("flex items-center gap-1.5 rounded-md border-2 border-black px-3.5 py-1.5 text-xs font-black uppercase tracking-wider disabled:opacity-50",addedAnimation?"bg-bolt text-black":"bg-brand-yellow text-black shadow-fastfood-yellow")}>{addedAnimation?<><Check className="size-3.5"/>{isPt?"Adicionado!":"Added!"}</>:<><Plus className="size-3.5"/>{isPt?"Adicionar":"Add"}<span className="hidden sm:inline">{isPt?" ao pedido":" to order"}</span></>}</button>:<span className="text-xs font-black uppercase text-brand-red">{isPt?"Indisponível hoje":"Unavailable today"}</span>}</div></div>;
+  return <div id={`dish-${item.id}`} style={customImg ? { "--dish-card-photo": `url("${customImg}")` } as CSSProperties : undefined} className={cn("scroll-mt-28 flex flex-col justify-between rounded-lg border-3 border-black bg-surface p-4 shadow-fastfood transition-all",isAvailable?"hover:border-brand-yellow hover:bg-raised":"opacity-75 border-brand-red/40 bg-surface/80")}><div>{customImg&&<div className="cine-photo dish-photo -mx-4 -mt-4 mb-1 aspect-[5/4] overflow-hidden"><img src={customImg} alt={dynamicName[lang]} width={640} height={512} loading="lazy" decoding="async" fetchPriority="low" className="h-full w-full object-cover"/></div>}<div className="flex items-start justify-between gap-2"><h4 tabIndex={-1} className="font-display text-xl uppercase tracking-wide text-white leading-tight">{dynamicName[lang]}</h4><div className="flex items-center gap-1 shrink-0">{!isAvailable?<span className="badge-stamp bg-brand-red text-white border-black px-1.5 py-0.5 text-[10px] font-black uppercase">{isPt?"Esgotado":"Sold Out"}</span>:item.vegetarian?<span className="badge-stamp bg-bolt text-black border-black px-1.5 py-0.5 text-[10px]"><Leaf className="size-2.5 mr-0.5"/>Veg</span>:null}</div></div>{dynamicDesc&&<p className="mt-1 text-xs text-cream/70 leading-relaxed font-medium">{dynamicDesc[lang]}</p>}{item.servedWith&&<p className="mt-1 text-[11px] font-black text-brand-yellow">+ {t(item.servedWith)}</p>}{item.knownAllergens?.length ? <p className="mt-2 text-sm leading-relaxed text-cream/90"><strong className="text-cream/80">{isPt?"Alergénios identificados":"Identified allergens"}:</strong> {item.knownAllergens.map((id)=>t(ALLERGEN_LABELS[id])).join(", ")}. {isPt?"Confirme outros alergénios e contaminação cruzada com o restaurante.":"Confirm other allergens and cross-contact with the restaurant."}</p> : <p className="mt-2 text-sm leading-relaxed text-cream/90">{isPt?"Alergénios: confirme com o restaurante antes de encomendar.":"Allergens: confirm with the restaurant before ordering."}</p>}{hasSizes&&item.sizes&&<div className="mt-3 flex gap-1.5">{item.sizes.map((size,idx)=>{const sizePrice=getDishSizePrice(item.id,size.id,size.price??0)??size.price??0;return <button key={size.id} type="button" onClick={()=>setSelectedSizeIndex(idx)} className={cn("flex-1 rounded border-2 py-1 text-[11px] font-black uppercase",selectedSizeIndex===idx?"border-black bg-brand-yellow text-black shadow-xs":"border-black/60 bg-surface-card text-muted hover:text-white")}>{t(size.label)}: {sizePrice>0?`${formatEuro(sizePrice)} €`:""}</button>})}</div>}</div><div className="mt-4 pt-3 border-t-2 border-line flex items-center justify-between gap-2"><div className="badge-stamp bg-brand-red text-white px-2.5 py-1 text-xl leading-none">{currentPrice>0?<Price value={currentPrice}/>:null}</div>{isAvailable?<button type="button" disabled={settings.isOnlineOrderingPaused} onClick={handleAddToCart} className={cn("flex items-center gap-1.5 rounded-md border-2 border-black px-3.5 py-1.5 text-xs font-black uppercase tracking-wider disabled:opacity-50",addedAnimation?"bg-bolt text-black":"bg-brand-yellow text-black shadow-fastfood-yellow")}>{addedAnimation?<><Check className="size-3.5"/>{isPt?"Adicionado!":"Added!"}</>:<><Plus className="size-3.5"/>{isPt?"Adicionar":"Add"}<span className="hidden sm:inline">{isPt?" ao pedido":" to order"}</span></>}</button>:<span className="text-xs font-black uppercase text-brand-red">{isPt?"Indisponível hoje":"Unavailable today"}</span>}</div></div>;
 }
