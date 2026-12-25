@@ -1158,3 +1158,16 @@ main > #casa::before {
   #menu .dish-rail .dish-photo {margin-inline:-12px;margin-top:-12px;}
   #menu .cat-head .size-14 {width:44px;height:44px;}
 }
+
+/* ===== Acabamento premium: foco ótico e navegação real ===== */
+#menu .cat-head h3 {width:fit-content;max-width:100%;}
+#menu .cat-head h3:focus-visible {outline:2px solid #F1D5A9;outline-offset:3px;border-radius:4px;}
+#menu .dish-rail-controls {display:none;}
+@media(max-width:639px) {
+  #menu .dish-rail-controls {display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;margin:0 4px 8px;}
+  #menu .dish-rail-controls button {width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(232,196,149,.35);border-radius:50%;background:linear-gradient(145deg,#493326,#302218);color:#F1D5A9;box-shadow:inset 0 1px 0 rgba(255,230,190,.13);}
+  #menu .dish-rail-controls button:disabled {opacity:.38;box-shadow:none;}
+  #menu .dish-rail-controls button:focus-visible {outline:2px solid #F1D5A9;outline-offset:2px;}
+  #menu .dish-rail-position {display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;font-size:.73rem;line-height:1.2;color:#D8C59E;}
+  #menu .dish-rail-count {color:#F1D5A9;font-size:.87rem;font-weight:700;font-variant-numeric:tabular-nums;}
+}
