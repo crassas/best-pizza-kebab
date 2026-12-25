@@ -6,7 +6,8 @@
     "binding": "ASSETS",
     "run_worker_first": [
       "/gestao/clientes",
-      "/gestao/clientes/*"
+      "/gestao/clientes/*",
+      "/api/order-intent"
     ]
   },
   "compatibility_date": "2026-09-11",
@@ -17,5 +18,15 @@
   "main": "worker/customer-counter.mjs",
   "compatibility_flags": [
     "nodejs_compat"
+  ],
+  "ratelimits": [
+    {
+      "name": "CUSTOMER_INTENT_LIMITER",
+      "namespace_id": "2026122501",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
   ]
 }
