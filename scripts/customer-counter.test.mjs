@@ -7,14 +7,14 @@ const url='https://example.test/gestao/clientes';
 const auth='Basic '+btoa('gestao:'+password);
 const id='00000000-0000-4000-8000-000000000001';
 const calls=[];
-const handler=createHandler(async(_env,query,params)=>{calls.push({query,params});return [];});
-function post(overrides={},headers={}) {return new Request(url,{method:'POST',headers:{authorization:auth,origin:'https://example.test','content-type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams({action:'add',id,channel:'counter',source:'google',people:'2',amount:'4,99',paid:'yes',...overrides})});}
+const handler=createHandler(async(_env,query,params)=>{calls.push({query,params});return /RETURNING id/i.test(query)?[{id}]:[];});
+function post(overrides={},headers={}) {return new Request(url,{method:'POST',headers:{authorization:auth,origin:'https://example.test','content-type':'application/x-www-form-urlencoded',...headers},body:new URLSearchParams({action:'add',id,channel:'counter',source:'google',people:'2',amount:'4,99',paid:'yes',product0:'durum|',quantity0:'2',...overrides})});}
 test('public assets unchanged',async()=>assert.equal(await (await handler.fetch(new Request('https://example.test/'),env)).text(),'public asset'));
 test('missing config fails closed',async()=>assert.equal((await handler.fetch(new Request(url),{})).status,503));
 test('unauthorized and bad auth do not query',async()=>{const n=calls.length;assert.equal((await handler.fetch(new Request(url),env)).status,401);assert.equal((await handler.fetch(new Request(url,{headers:{authorization:'Basic zzz'}}),env)).status,401);assert.equal(calls.length,n);});
 test('private HTML is no-store/noindex and usable',async()=>{const r=await handler.fetch(new Request(url,{headers:{authorization:auth}}),env);assert.equal(r.status,200);assert.match(r.headers.get('cache-control'),/no-store/);assert.match(r.headers.get('x-robots-tag'),/noindex/);const s=await r.text();assert.match(s,/Registar venda paga/);assert.match(s,/Ainda não existem vendas/);});
-test('record uses parameterized SQL and integer cents',async()=>{const r=await handler.fetch(post(),env);assert.equal(r.status,303);assert.match(calls.at(-1).query,/ON CONFLICT\(id\) DO NOTHING/);assert.deepEqual(calls.at(-1).params,[id,'counter','google',2,499]);});
-test('unknown in-store count and amount remain null',async()=>{assert.equal((await handler.fetch(post({channel:'delivery',people:'',amount:''}),env)).status,303);assert.deepEqual(calls.at(-1).params,[id,'delivery','google',null,null]);});
+test('record uses parameterized SQL and integer cents',async()=>{const r=await handler.fetch(post(),env);assert.equal(r.status,303);assert.match(calls.at(-1).query,/ON CONFLICT DO NOTHING/);assert.deepEqual(calls.at(-1).params,[id,'counter','google',2,499,JSON.stringify([{productId:'durum',variantId:'',quantity:2}])]);});
+test('unknown in-store count and amount remain null',async()=>{assert.equal((await handler.fetch(post({channel:'delivery',people:'',amount:''}),env)).status,303);assert.deepEqual(calls.at(-1).params,[id,'delivery','google',null,null,JSON.stringify([{productId:'durum',variantId:'',quantity:2}])]);});
 test('delivery cannot be counted as physical visit',async()=>assert.equal((await handler.fetch(post({channel:'delivery'}),env)).status,400));
 test('unpaid, bad quantity, bad source and malformed amount rejected',async()=>{const n=calls.length;for(const values of [{paid:'no'},{people:'0'},{people:'999'},{source:'constructor'},{amount:'4,999'},{amount:'1000000'},{id:'invalid'}])assert.equal((await handler.fetch(post(values),env)).status,400);assert.equal(calls.length,n);});
 test('cross-origin POST denied',async()=>assert.equal((await handler.fetch(post({}, {origin:'https://other.test'}),env)).status,403));
