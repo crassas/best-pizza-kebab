@@ -308,7 +308,7 @@ export function MenuSection() {
                         </div>
                       </div>
                     </div>
-                    {items.length>1&&<p className="mb-3 flex items-center justify-center gap-1.5 text-xs font-semibold text-muted sm:hidden"><ArrowLeft className="size-3.5" aria-hidden="true"/>{isPt?"Desliza para os dois lados":"Swipe either way"}<ArrowRight className="size-3.5" aria-hidden="true"/></p>}<div className="dish-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">{items.map((item)=><div key={item.id} className="w-[84%] shrink-0 snap-start sm:w-auto [&>div]:h-full"><FastFoodItemCard item={item}/></div>)}</div>
+                    <DishRail categoryId={category.id} items={items} isPt={isPt} />
                   </div>
                 );
               })}
@@ -346,6 +346,49 @@ export function MenuSection() {
       </div>
     </section>
   );
+}
+
+function DishRail({ categoryId, items, isPt }: { categoryId: string; items: MenuItem[]; isPt: boolean }) {
+  const railRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const count = items.length;
+  const railId = `menu-dishes-${categoryId}`;
+  const syncPosition = useCallback(() => {
+    const rail = railRef.current;
+    if (!rail || rail.scrollWidth <= rail.clientWidth + 1) { setActive(0); return; }
+    const start = rail.getBoundingClientRect().left + (parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0);
+    let closest = 0, distance = Infinity;
+    Array.from(rail.children).forEach((card, i) => {
+      const d = Math.abs(card.getBoundingClientRect().left - start);
+      if (d < distance) { closest = i; distance = d; }
+    });
+    setActive(closest);
+  }, []);
+  useEffect(() => {
+    syncPosition();
+    const rail = railRef.current;
+    if (!rail || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(syncPosition);
+    observer.observe(rail);
+    return () => observer.disconnect();
+  }, [count, syncPosition]);
+  const move = (delta: number) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const target = rail.children[Math.max(0, Math.min(count - 1, active + delta))];
+    if (!target) return;
+    const padding = parseFloat(getComputedStyle(rail).scrollPaddingLeft) || 0;
+    const left = rail.scrollLeft + target.getBoundingClientRect().left - rail.getBoundingClientRect().left - padding;
+    rail.scrollTo({ left, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+  return <>
+    {count > 1 && <div className="dish-rail-controls sm:hidden">
+      <button type="button" aria-controls={railId} aria-label={isPt ? "Prato anterior" : "Previous dish"} disabled={active <= 0} onClick={() => move(-1)}><ArrowLeft size={18} aria-hidden="true" /></button>
+      <div className="dish-rail-position"><span className="dish-rail-count" aria-live="polite">{Math.min(active + 1, count)} / {count}</span><span>{isPt ? "Desliza para explorar" : "Swipe to explore"}</span></div>
+      <button type="button" aria-controls={railId} aria-label={isPt ? "Prato seguinte" : "Next dish"} disabled={active >= count - 1} onClick={() => move(1)}><ArrowRight size={18} aria-hidden="true" /></button>
+    </div>}
+    <div id={railId} ref={railRef} onScroll={syncPosition} className="dish-rail -mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto overscroll-x-contain px-5 pb-2 no-scrollbar sm:mx-0 sm:grid sm:snap-none sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">{items.map((item)=><div key={item.id} className="w-[84%] shrink-0 snap-start sm:w-auto [&>div]:h-full"><FastFoodItemCard item={item}/></div>)}</div>
+  </>;
 }
 
 function FastFoodItemCard({ item }: { item: MenuItem }) {
