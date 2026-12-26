@@ -4,6 +4,7 @@ export interface CartItem {
   id: string;
   name: string;
   sizeName?: string;
+  sizeId?: string;
   price: number;
   quantity: number;
 }
@@ -28,11 +29,11 @@ export const useCartStore = create<CartStore>((set, get) => ({
     if (typeof navigator !== "undefined") navigator.vibrate?.(12);
     set((state) => {
       const existingIndex = state.items.findIndex(
-        (i) => i.id === newItem.id && i.sizeName === newItem.sizeName
+        (i) => i.id === newItem.id && (i.sizeId ?? i.sizeName) === (newItem.sizeId ?? newItem.sizeName)
       );
       if (existingIndex > -1) {
         const updated = [...state.items];
-        updated[existingIndex].quantity += 1;
+        updated[existingIndex] = { ...updated[existingIndex], quantity: updated[existingIndex].quantity + 1 };
         return { items: updated, isOpen: true };
       }
       return {
@@ -44,7 +45,7 @@ export const useCartStore = create<CartStore>((set, get) => ({
   removeItem: (id, sizeName) => {
     set((state) => ({
       items: state.items.filter(
-        (i) => !(i.id === id && i.sizeName === sizeName)
+        (i) => !(i.id === id && (i.sizeId ?? i.sizeName) === sizeName)
       ),
     }));
   },
@@ -53,13 +54,13 @@ export const useCartStore = create<CartStore>((set, get) => ({
       if (quantity <= 0) {
         return {
           items: state.items.filter(
-            (i) => !(i.id === id && i.sizeName === sizeName)
+            (i) => !(i.id === id && (i.sizeId ?? i.sizeName) === sizeName)
           ),
         };
       }
       return {
         items: state.items.map((i) => {
-          if (i.id === id && i.sizeName === sizeName) {
+          if (i.id === id && (i.sizeId ?? i.sizeName) === sizeName) {
             return { ...i, quantity };
           }
           return i;
@@ -72,3 +73,4 @@ export const useCartStore = create<CartStore>((set, get) => ({
   totalCount: () => get().items.reduce((sum, item) => sum + item.quantity, 0),
   totalPrice: () => get().items.reduce((sum, item) => sum + item.price * item.quantity, 0),
 }));
+

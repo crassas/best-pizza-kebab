@@ -1,1 +1,32 @@
-{"$schema":"./node_modules/wrangler/config-schema.json","assets":{"directory":"./dist","not_found_handling":"404-page"},"compatibility_date":"2026-09-11","name":"best-pizza-kebab","observability":{"enabled":true}}
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/gestao/clientes",
+      "/gestao/clientes/*",
+      "/api/order-intent"
+    ]
+  },
+  "compatibility_date": "2026-09-11",
+  "name": "best-pizza-kebab",
+  "observability": {
+    "enabled": true
+  },
+  "main": "worker/customer-counter.mjs",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "ratelimits": [
+    {
+      "name": "CUSTOMER_INTENT_LIMITER",
+      "namespace_id": "2026122501",
+      "simple": {
+        "limit": 12,
+        "period": 60
+      }
+    }
+  ]
+}
