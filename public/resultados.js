@@ -18,6 +18,8 @@
   };
   window.contarResultado = contar;
   contar("visita");
+  // Quem chega pela ficha do Google traz ?utm_campaign=ficha no endereço. Soma à parte e a visita continua a contar.
+  if (new URLSearchParams(location.search).get("utm_campaign") === "ficha") contar("visita-ficha");
   const tipo = (h) =>
     /^tel:/i.test(h) ? "telefone" :
     /wa\.me\/|whatsapp\.com\//i.test(h) ? "whatsapp" :
