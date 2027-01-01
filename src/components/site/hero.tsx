@@ -86,6 +86,7 @@ export function Hero() {
       id: dish.id,
       name: name[lang],
       sizeName: size ? t(size.label) : undefined,
+      sizeId: size?.id,
       price,
     });
     trackEvent("add_to_cart", { item: dish.id, from: "hero_showcase", price });
@@ -323,3 +324,4 @@ export function Hero() {
     </section>
   );
 }
+

@@ -1,5 +1,5 @@
 import { Minus, Phone, Plus, Send, ShoppingBag, Trash2, X } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { restaurant } from "@/lib/restaurant";
 import { Price, formatEuro } from "@/components/site/price";
 import { trackEvent } from "@/lib/analytics";
@@ -11,6 +11,8 @@ export function OrderDrawer() {
   const { lang } = useI18n();
   const { settings, isDishAvailable } = useRestaurantData();
   const { items, isOpen, setOpen, updateQuantity, removeItem, clearCart, totalPrice } = useCartStore();
+  const [pickupDelay, setPickupDelay] = useState("");
+  const orderReference = useMemo(() => globalThis.crypto?.randomUUID?.() ?? "", [items, pickupDelay]);
   const panelRef = useRef<HTMLElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const restoreFocus = useRef(true);
@@ -51,11 +53,28 @@ export function OrderDrawer() {
     const note = isPt
       ? "O pedido fica sujeito a confirmação do restaurante."
       : "The order is subject to restaurant confirmation.";
-    const text = `${intro}\n\n${lines.join("\n")}\n\nTotal: ${total.toFixed(2)}€\n\n${note}`;
+    const pickup = pickupDelay
+      ? (isPt ? `Recolha pretendida: daqui a ${pickupDelay} minutos (a confirmar).` : `Requested pickup: in ${pickupDelay} minutes (to be confirmed).`)
+      : (isPt ? "Recolha: assim que estiver pronto (a confirmar)." : "Pickup: as soon as ready (to be confirmed).");
+    const reference = orderReference ? `\nRef: ${orderReference}` : "";
+    const text = `${intro}\n\n${lines.join("\n")}\n\nTotal: ${total.toFixed(2)}€\n${pickup}${reference}\n\n${note}`;
     return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
   };
 
   const trackHandoff = () => {
+    // A reference is shared with the WhatsApp draft. Neither this request nor a click proves a sale.
+    if (orderReference) {
+      void fetch("/api/order-intent", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        keepalive: true,
+        body: JSON.stringify({
+          id: orderReference,
+          pickupDelayMinutes: pickupDelay ? Number(pickupDelay) : null,
+          items: items.map(item => ({productId:item.id, variantId:item.sizeId ?? "", quantity:item.quantity})),
+        }),
+      }).catch(() => { /* WhatsApp and telephone remain usable if logging fails. */ });
+    }
     // This is an attempt to open a draft, not proof it reached the restaurant.
     trackEvent("order_send_whatsapp", {
       lang,
@@ -85,7 +104,7 @@ export function OrderDrawer() {
         onKeyDown={(e) => {
           if (e.key === "Escape") { e.preventDefault(); setOpen(false); return; }
           if (e.key !== "Tab") return;
-          const controls = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input:not([disabled]), [tabindex='0']") ?? []);
+          const controls = Array.from(panelRef.current?.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), [tabindex='0']") ?? []);
           const first = controls[0], last = controls[controls.length - 1];
           if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus(); }
           else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus(); }
@@ -114,7 +133,7 @@ export function OrderDrawer() {
               const available = isDishAvailable(item.id);
               return (
                 <div
-                  key={`${item.id}-${item.sizeName || ""}`}
+                  key={`${item.id}-${item.sizeId ?? item.sizeName ?? ""}`}
                   className={`rounded-xl border-2 bg-surface-card p-3 shadow-fastfood ${available ? "border-black" : "border-brand-red"}`}
                 >
                   <div className="flex justify-between gap-2">
@@ -132,7 +151,7 @@ export function OrderDrawer() {
                     </div>
                     <button type="button" onClick={() => {
                       closeRef.current?.focus({ preventScroll: true });
-                      removeItem(item.id, item.sizeName);
+                      removeItem(item.id, item.sizeId ?? item.sizeName);
                     }} aria-label={isPt ? `Remover ${item.name}` : `Remove ${item.name}`}>
                       <Trash2 className="size-4 text-brand-red" />
                     </button>
@@ -141,7 +160,7 @@ export function OrderDrawer() {
                     <button
                       onClick={() => {
                         if (item.quantity <= 1) closeRef.current?.focus({ preventScroll: true });
-                        updateQuantity(item.id, item.quantity - 1, item.sizeName);
+                        updateQuantity(item.id, item.quantity - 1, item.sizeId ?? item.sizeName);
                       }}
                       type="button"
                       aria-label={isPt ? `Diminuir quantidade de ${item.name}` : `Decrease quantity of ${item.name}`}
@@ -151,7 +170,7 @@ export function OrderDrawer() {
                     </button>
                     <span className="min-w-6 text-center font-bold">{item.quantity}</span>
                     <button
-                      onClick={() => updateQuantity(item.id, item.quantity + 1, item.sizeName)}
+                      onClick={() => updateQuantity(item.id, item.quantity + 1, item.sizeId ?? item.sizeName)}
                       type="button"
                       aria-label={isPt ? `Aumentar quantidade de ${item.name}` : `Increase quantity of ${item.name}`}
                       className="size-11 rounded-md border border-line"
@@ -162,6 +181,17 @@ export function OrderDrawer() {
                 </div>
               );
             })
+          )}
+          {items.length > 0 && (
+            <div className="rounded-xl border border-line bg-surface-card p-3 space-y-2">
+              <label htmlFor="pickup-time" className="block font-bold text-white">{isPt ? "Quando queres levantar o pedido?" : "When would you like to pick up?"}</label>
+              <select id="pickup-time" value={pickupDelay} onChange={(e) => setPickupDelay(e.target.value)}
+                className="w-full min-h-11 rounded-md border border-line bg-brand-black px-2 text-white">
+                <option value="">{isPt ? "Assim que estiver pronto" : "As soon as ready"}</option>
+                {[15,30,45,60,90].map(minutes => <option key={minutes} value={minutes}>{isPt ? `Daqui a ${minutes} minutos` : `In ${minutes} minutes`}</option>)}
+              </select>
+              <p className="text-xs leading-relaxed text-cream/80">{isPt ? "A hora é um pedido, não uma marcação garantida. O restaurante confirma a disponibilidade pelo WhatsApp. Os artigos e a referência ajudam a identificar o pedido." : "This is a preferred time, not a guaranteed booking. The restaurant confirms availability by WhatsApp. Items and reference help identify your order."}</p>
+            </div>
           )}
         </div>
 
@@ -226,3 +256,4 @@ export function OrderDrawer() {
     </div>
   );
 }
+

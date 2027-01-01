@@ -66,6 +66,7 @@ console.log("[build-target] Generating optimized WebP image assets.");
 await run(process.execPath, ["scripts/optimize-public-images.mjs"]);
 
 if (isCloudflare) {
+  await run(process.execPath, ["scripts/generate-order-catalog.mjs"]);
   console.log("[build-target] Cloudflare detected — building compiled SPA assets to dist/.");
   await run("vite", ["build", "--config", "vite.cloudflare.config.ts"]);
   await verifyCloudflareSeoAssets();
